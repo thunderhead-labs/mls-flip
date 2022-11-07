@@ -1,0 +1,96 @@
+package types
+
+import (
+  "math/big"
+  "net/http"
+  "encoding/json"
+  "bytes"
+  "io/ioutil"
+)
+
+type ChainflipIndexer struct {
+  ApiUrl string `json:"api_url"`
+}
+
+func NewChainflipIndexer(apiUrl string) *ChainflipIndexer {
+  return &ChainflipIndexer{
+    ApiUrl: apiUrl,
+  }
+}
+
+// jsonrpc request
+type GetBalancePayload struct {
+  Address string `json:"address"`
+  EthereumHeight int64 `json:"ethereum_height"`
+  ChainflipHeight uint64 `json:"chainflip_height"`
+}
+
+type JSONRPCRequest struct {
+  Jsonrpc string `json:"jsonrpc"`
+  Method string `json:"method"`
+  Params any `json:"params"`
+  Id int64 `json:"id"`
+}
+
+// jsonrpc response
+type JSONRPCResponse struct {
+  Jsonrpc string `json:"jsonrpc"`
+  Result interface{} `json:"result"`
+  Id int64 `json:"id"`
+}
+
+// jsonrpc response
+type GetBalanceResponse struct {
+  Address string `json:"address"`
+  StakedBalance *big.Int `json:"staked_balance"`
+  Rewards *big.Int `json:"rewards"`
+}
+
+func (c *ChainflipIndexer) GetBalance(address string, ethereumHeight int64, chainflipHeight uint64) (*big.Int, error) {
+  // send and jsonrpc request to the chainflip indexer
+  jsonrpcUrl := c.ApiUrl + "api/v1/jsonrpc"
+
+  getBalancePayload := &GetBalancePayload{
+    Address: address,
+    EthereumHeight: ethereumHeight,
+    ChainflipHeight: chainflipHeight,
+  }
+
+  // create the jsonrpc request
+  payload := &JSONRPCRequest{
+    Jsonrpc: "2.0",
+    Method: "get_balance",
+    Params: getBalancePayload,
+    Id: 1,
+  }
+
+  payloadBytes, err := json.Marshal(payload)
+  if err != nil {
+    return nil, err
+  }
+
+  resp, err := http.Post(jsonrpcUrl, "application/json", bytes.NewBuffer(payloadBytes))
+  if err != nil {
+    return nil, err
+  }
+
+  defer resp.Body.Close()
+
+  body, err := ioutil.ReadAll(resp.Body)
+  if err != nil {
+    return nil, err
+  }
+
+  var jsonrpcResponse JSONRPCResponse
+  err = json.Unmarshal(body, &jsonrpcResponse)
+  if err != nil {
+    return nil, err
+  }
+
+  // get the balance
+  balanceResponse := jsonrpcResponse.Result.(map[string]interface{})
+  s := balanceResponse["staked_balance"].(float64)
+  stakedBalance := big.NewInt(int64(s))
+
+  return stakedBalance, nil
+}
