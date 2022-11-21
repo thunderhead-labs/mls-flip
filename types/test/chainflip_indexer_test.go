@@ -1,15 +1,17 @@
-package types
+package test 
 
 import (
   "testing"
   "net/http"
   "encoding/json"
   "math/big"
+
+  "github.com/thunderhead-labs/stflip/types"
 )
 
 func GetBalance(w http.ResponseWriter, r *http.Request) {
   // unmarshal request and get the GetBalancePayload
-  var request JSONRPCRequest
+  var request types.JSONRPCRequest
   err := json.NewDecoder(r.Body).Decode(&request)
   if err != nil {
     return
@@ -19,9 +21,9 @@ func GetBalance(w http.ResponseWriter, r *http.Request) {
   payload := request.Params.(map[string]interface{})
   address := payload["address"].(string)
 
-  response := &JSONRPCResponse{
+  response := &types.JSONRPCResponse{
     Jsonrpc: "2.0",
-    Result: GetBalanceResponse{
+    Result: types.GetBalanceResponse{
       Address: address,
       StakedBalance: big.NewInt(10000),
       Rewards: big.NewInt(1000),
@@ -52,9 +54,9 @@ func CreateTestServer() {
   go server.ListenAndServe()
 }
 
-func CreateTestIndexer() *ChainflipIndexer {
+func CreateTestIndexer() *types.ChainflipIndexer {
   CreateTestServer()
-  return &ChainflipIndexer{
+  return &types.ChainflipIndexer{
     "http://localhost:8080/",
   }
 }

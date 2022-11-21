@@ -65,6 +65,10 @@ func (b *Burner) Validate(height uint64) error {
 }
 
 func (b *Burner) GetBurns(height uint64) error {
+  return nil
+}
+
+func (b *Burner) ConfirmBurns(height uint64) (*big.Int, error) {
   callOpts := &bind.CallOpts{
     Pending: false,
     From: common.Address{},
@@ -75,12 +79,12 @@ func (b *Burner) GetBurns(height uint64) error {
   err := b.Validate(height)
 
   if err != nil {
-    return err
+    return nil, err
   }
 
   state, err := models.States().One(b.MLS.Ctx, b.MLS.DB)
   if err != nil {
-    return err
+    return nil, err
   }
 
   underlying := new(big.Int)
@@ -88,7 +92,7 @@ func (b *Burner) GetBurns(height uint64) error {
 
   totalPendingBurns, err := b.BurnerContract.TotalPendingBurns(callOpts)
   if err != nil {
-    return err
+    return nil, err
   }
 
   underlying.Sub(underlying, totalPendingBurns)
@@ -96,13 +100,8 @@ func (b *Burner) GetBurns(height uint64) error {
   state.Underlying = underlying.String()
   _, err = state.Update(b.MLS.Ctx, b.MLS.DB, boil.Infer())
   if err != nil {
-    return err
+    return nil, err
   }
 
-  return nil
+  return totalPendingBurns, nil
 }
-
-func (b *Burner) ConfirmBurns(height uint64) error {
-  return nil
-}
-

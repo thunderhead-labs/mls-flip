@@ -14,11 +14,13 @@ import (
   "github.com/volatiletech/sqlboiler/v4/boil"
 )
 
+type MinterConfig struct {}
+
 type Minter struct {
   MLS *types.MLS
 }
 
-func NewMinter(mls *types.MLS) *Minter {
+func NewMinter(mls *types.MLS, config *MinterConfig) *Minter {
   return &Minter{
     MLS: mls,
   }
@@ -64,6 +66,7 @@ func (m *Minter) GetMints(height uint64) error {
     break
   }
 
+  // TODO: think about pending_mints and pending_burns, and how this interacts
   state.Underlying = underlying.String()
   _, err = state.Update(m.MLS.Ctx, m.MLS.DB, boil.Infer())
   if err != nil {
@@ -73,6 +76,6 @@ func (m *Minter) GetMints(height uint64) error {
   return nil
 }
 
-func (m *Minter) ConfirmMints(height uint64) error {
-  return nil
+func (m *Minter) ConfirmMints(height uint64) (*big.Int, error) {
+  return nil, nil
 }

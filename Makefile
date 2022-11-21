@@ -5,5 +5,4 @@ compile_soldity:
 	abigen --abi=./contracts/build/__contracts_Burner_sol_Burner.abi --bin=./contracts/build/__contracts_Burner_sol_Burner.bin --pkg=burner --out=./contracts/burner/burner.go
 
 run_tests:
-	echo "Running tests..."
-	go test -v ./...
+	go test -v ./types/test

@@ -18,8 +18,15 @@ var (
   logger = log.New(os.Stderr)
 )
 
+type Config struct {
+  MLSConfig *mTypes.MLSConfig `json:"mls_config"`
+  BurnerConfig *types.BurnerConfig `json:"burner_config"`
+  MinterConfig *types.MinterConfig `json:"minter_config"`
+  OracleConfig *types.OracleConfig `json:"oracle_config"`
+}
+
 // load the MLS configuration from the path
-func LoadConfig(path string) (*mTypes.MLSConfig, error) {
+func LoadConfig(path string) (*Config, error) {
   file, err := os.Open(path)
   if err != nil {
     return nil, err
@@ -28,7 +35,7 @@ func LoadConfig(path string) (*mTypes.MLSConfig, error) {
   defer file.Close()
 
   decoder := json.NewDecoder(file)
-  config := &mTypes.MLSConfig{}
+  config := &Config{}
   err = decoder.Decode(config)
   if err != nil {
     return nil, err
@@ -55,11 +62,11 @@ func main() {
     logger.Fatal(err)
   }
 
-  minter := types.NewMinter(nil)
+  minter := types.NewMinter(nil, &types.MinterConfig{})
 
   // get burnerconfig
   burnerConfig := types.BurnerConfig{
-    BurnerAddress: config.BurnerConfig.(map[string]interface{})["burner_address"].(string),
+    BurnerAddress: config.BurnerConfig.BurnerAddress,
   }
 
   burner := types.NewBurner(nil, &burnerConfig)
@@ -67,10 +74,12 @@ func main() {
   var m mTypes.Minter = minter
   var b mTypes.Burner = burner
 
-  mls := mTypes.NewMLS(ctx, config, db, logger, m, b)
+  // TODO: implement oracle
+  mls := mTypes.NewMLS(ctx, config.MLSConfig, logger, m, b, nil)
 
   minter.MLS = mls
   burner.MLS = mls
 
   mls.InitializeState()
+  mls.Start()
 }
