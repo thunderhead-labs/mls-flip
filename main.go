@@ -4,14 +4,12 @@ import (
   "os"
   "encoding/json"
   "context"
-  "database/sql"
 
   mTypes "github.com/thunderhead-labs/mls/types"
-  "github.com/thunderhead-labs/mls/models"
 
-  "github.com/Mandala/go-log"
-  _ "github.com/mattn/go-sqlite3"
   "github.com/thunderhead-labs/stflip/types"
+
+  "github.com/urfave/cli/v2"
 )
 
 var (
@@ -45,41 +43,75 @@ func LoadConfig(path string) (*Config, error) {
 }
 
 func main() {
-  configPath := os.Args[1]
-  ctx := context.Background()
-
-  // create sqlite database
-  db, err := sql.Open("sqlite3", "mls.db")
-  if err != nil {
-    logger.Fatal(err)
+  // two commands: start, and initialize
+  app := &cli.App{
+    Flags: []cli.Flag{
+      &cli.StringFlag{
+        Name: "config",
+        Value: "config.json",
+        Usage: "path to the configuration file",
+      },
+    },
+    Name: "stflip",
+    Usage: "stflip is a tool for managing the stflip protocol",
+    Commands: []*cli.Command{
+      {
+        Name: "start",
+        Usage: "start the stflip protocol",
+        Action: func(c *cli.Context) error {
+          configPath := c.String("config")
+          start(configPath)
+          return nil
+        },
+      },
+      {
+        Name: "initialize",
+        Usage: "initialize the stflip protocol",
+        Action: func(c *cli.Context) error {
+          configPath := c.String("config")
+          initialize(configPath)
+          return nil
+        },
+      },
+    },
   }
+}
 
-  // execute "schema.sql" to create the tables
-  db.Exec(models.Schema)
+func start(configPath string) {
+  ctx := context.Background()
 
   config, err := LoadConfig(configPath)
   if err != nil {
     logger.Fatal(err)
   }
 
-  minter := types.NewMinter(nil, &types.MinterConfig{})
-
-  // get burnerconfig
-  burnerConfig := types.BurnerConfig{
-    BurnerAddress: config.BurnerConfig.BurnerAddress,
-  }
-
+  minter := types.NewMinter(nil, &config.MinterConfig)
   burner := types.NewBurner(nil, &burnerConfig)
+  oracle := types.NewOracle(nil, &oracleConfig)
 
   var m mTypes.Minter = minter
   var b mTypes.Burner = burner
+  var o mTypes.Oracle = oracle
 
   // TODO: implement oracle
-  mls := mTypes.NewMLS(ctx, config.MLSConfig, logger, m, b, nil)
+  mls := mTypes.NewMLS(ctx, config.MLSConfig, logger, m, b, o)
 
-  minter.MLS = mls
-  burner.MLS = mls
+  m.MLS = mls
+  b.MLS = mls
+  o.MLS = mls
 
   mls.InitializeState()
   mls.Start()
 }
+
+func initialize(configPath string) {
+  ctx := context.Background()
+
+  config, err := LoadConfig(configPath)
+  if err != nil {
+    logger.Fatal(err)
+  }
+
+  mls := mTypes.NewMLS(ctx, config.MLSConfig, logger, nil, nil, nil)
+
+
