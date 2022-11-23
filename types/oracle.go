@@ -35,24 +35,29 @@ type Oracle struct {
   ChainflipIndexer *ChainflipIndexer
 }
 
-func NewOracle(mls *mTypes.MLS, config *OracleConfig) (*Oracle, error) {
-  node, err := gsrpc.NewSubstrateAPI(config.NodeURL)
-  if err != nil {
-    return nil, err
-  }
-
-  flip, err := erc20.NewErc20(common.HexToAddress(config.FlipAddress), mls.PrimaryNode)
-  if err != nil {
-    return nil, err
-  }
-
+func NewOracle(config *OracleConfig) *Oracle {
   return &Oracle {
-    MLS: mls,
-    Node: node,
     Config: config,
-    FlipContract: flip,
-    ChainflipIndexer: NewChainflipIndexer(config.ApiURL),
-  }, nil
+  }
+}
+
+func (o *Oracle) Initialize(mls *mTypes.MLS) error {
+  node, err := gsrpc.NewSubstrateAPI(o.Config.NodeURL)
+  if err != nil {
+    return err
+  }
+
+  flip, err := erc20.NewErc20(common.HexToAddress(o.Config.FlipAddress), mls.PrimaryNode)
+  if err != nil {
+    return err
+  }
+
+  o.MLS = mls
+  o.Node = node
+  o.FlipContract = flip
+  o.ChainflipIndexer = NewChainflipIndexer(o.Config.ApiURL)
+
+  return nil
 }
 
 func getTimestamp(block substrateTypes.Block) (uint64, error) {

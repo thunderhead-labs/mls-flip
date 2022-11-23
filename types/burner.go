@@ -21,24 +21,23 @@ type BurnerConfig struct {
 type Burner struct {
   MLS *types.MLS
   BurnerContract *burnerContract.Burner
-  BurnerConfig *BurnerConfig
+  Config *BurnerConfig
 }
 
-func NewBurner(mls *types.MLS, config *BurnerConfig) *Burner {
+func NewBurner(config *BurnerConfig) *Burner {
   return &Burner {
-    MLS: mls,
-    BurnerConfig: config,
+    Config: config,
   }
 }
 
-func (b *Burner) Initialize() error {
-  burnerAddress := common.HexToAddress(b.BurnerConfig.BurnerAddress)
-  burnerContract, err := burnerContract.NewBurner(burnerAddress, b.MLS.PrimaryNode)
+func (b *Burner) Initialize(mls *types.MLS) error {
+  burnerAddress := common.HexToAddress(b.Config.BurnerAddress)
+  burnerContract, err := burnerContract.NewBurner(burnerAddress, mls.PrimaryNode)
   if err != nil {
     return err
   }
   b.BurnerContract = burnerContract
-
+  b.MLS = mls
 
   return nil
 }
@@ -57,8 +56,8 @@ func (b *Burner) Validate(height uint64) error {
     return err
   }
 
-  if burner.Hex() != b.BurnerConfig.BurnerAddress {
-    return fmt.Errorf("BurnerAddress does not match the Burner on the MLSContract")
+  if burner.Hex() != b.Config.BurnerAddress {
+    return fmt.Errorf("BurnerAddress does not match the Burner on the MLSContract. BurnerAddress: %s, MLSContract.Burner: %s", b.Config.BurnerAddress, burner.Hex())
   }
 
   return nil

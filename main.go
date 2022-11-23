@@ -5,6 +5,8 @@ import (
   "encoding/json"
   "context"
 
+  "github.com/mandala/go-log"
+
   mTypes "github.com/thunderhead-labs/mls/types"
 
   "github.com/thunderhead-labs/stflip/types"
@@ -75,6 +77,13 @@ func main() {
       },
     },
   }
+
+  err := app.Run(os.Args)
+  if err != nil {
+    logger.Fatal(err)
+  }
+
+  return
 }
 
 func start(configPath string) {
@@ -85,20 +94,30 @@ func start(configPath string) {
     logger.Fatal(err)
   }
 
-  minter := types.NewMinter(nil, &config.MinterConfig)
-  burner := types.NewBurner(nil, &burnerConfig)
-  oracle := types.NewOracle(nil, &oracleConfig)
+  minter := types.NewMinter(config.MinterConfig)
+  burner := types.NewBurner(config.BurnerConfig)
+  oracle := types.NewOracle(config.OracleConfig)
 
-  var m mTypes.Minter = minter
-  var b mTypes.Burner = burner
-  var o mTypes.Oracle = oracle
+  mls := mTypes.NewMLS(ctx, config.MLSConfig, logger, minter, burner, oracle)
 
-  // TODO: implement oracle
-  mls := mTypes.NewMLS(ctx, config.MLSConfig, logger, m, b, o)
+  err = minter.Initialize(mls)
+  if err != nil {
+    logger.Fatal(err)
+  }
 
-  m.MLS = mls
-  b.MLS = mls
-  o.MLS = mls
+  err = burner.Initialize(mls)
+  if err != nil {
+    logger.Fatal(err)
+  }
+
+  err = oracle.Initialize(mls)
+  if err != nil {
+    logger.Fatal(err)
+  }
+
+  mls.Minter = minter
+  mls.Burner = burner
+  mls.Oracle = oracle
 
   mls.InitializeState()
   mls.Start()
@@ -113,5 +132,6 @@ func initialize(configPath string) {
   }
 
   mls := mTypes.NewMLS(ctx, config.MLSConfig, logger, nil, nil, nil)
-
+  mls.InitializeState()
+}
 

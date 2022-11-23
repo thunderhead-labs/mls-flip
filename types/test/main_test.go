@@ -29,8 +29,15 @@ func TestMain(t *testing.T) {
     t.Fatal(err)
   }
 
+  minter := types.NewMinter(&types.MinterConfig{})
+  burner := types.NewBurner(&types.BurnerConfig{})
+  oracle := types.NewOracle(&types.OracleConfig{
+    NodeURL: "wss://perseverance-rpc.chainflip.io",
+    ApiURL: "http://localhost:8080",
+  })
+
   logger := test.NewTestLogger(t)
-  m := mTypes.NewMLS(ctx, config, logger, nil, nil, nil)
+  m := mTypes.NewMLS(ctx, config, logger, minter, burner, oracle)
   m.InitializeState()
   
   auth := bind.NewKeyedTransactor(m.RebaserKey)
@@ -43,7 +50,15 @@ func TestMain(t *testing.T) {
   // deploy burner and flip (erc20)
   flipAddress, burnerAddress, err := InitializeBurnerContracts(m.PrimaryNode, common.HexToAddress(config.MLSAddress))
 
+  oracle.Config.FlipAddress = flipAddress.Hex()
+  burner.Config.BurnerAddress = burnerAddress.Hex()
+
   t.Run("TestMinter", func(t *testing.T) {
+    err := minter.Initialize(m)
+    if err != nil {
+      t.Fatal(err)
+    }
+
     tx, err := m.MLSContract.Mint(auth, rebaserAddress, new(big.Int).Exp(big.NewInt(10), big.NewInt(24), nil))
     if err != nil {
       t.Fatal(err)
@@ -62,9 +77,6 @@ func TestMain(t *testing.T) {
     if state.Underlying != "0" {
       t.Fatal("expected underlying to be 0")
     }
-
-    minter := types.NewMinter(m, nil)
-    m.Minter = minter
 
     r, _ := m.PrimaryNode.TransactionReceipt(ctx, tx.Hash())
     height := r.BlockNumber.Uint64()
@@ -87,8 +99,10 @@ func TestMain(t *testing.T) {
   })
 
   t.Run("TestBurner", func(t *testing.T) {
-    t.Log("burner", burnerAddress.Hex())
-    
+    err := burner.Initialize(m)
+    if err != nil {
+      t.Fatal(err)
+    }
 
     tx, err := m.MLSContract.SetBurner(auth, burnerAddress)
     if err != nil {
@@ -100,15 +114,6 @@ func TestMain(t *testing.T) {
       t.Fatal(err)
     }
 
-    BurnerConfig := types.BurnerConfig{
-      BurnerAddress: burnerAddress.Hex(),
-    }
-
-    b := types.NewBurner(m, &BurnerConfig)
-    m.Burner = b
-
-    err = b.Initialize()
-
     tx, err = m.MLSContract.Approve(auth, burnerAddress, new(big.Int).Exp(big.NewInt(10), big.NewInt(24), nil))
     if err != nil {
       t.Fatal(err)
@@ -119,7 +124,7 @@ func TestMain(t *testing.T) {
       t.Fatal(err)
     }
 
-    tx, err = b.BurnerContract.Burn(auth, new(big.Int).Exp(big.NewInt(10), big.NewInt(18), nil))
+    tx, err = burner.BurnerContract.Burn(auth, new(big.Int).Exp(big.NewInt(10), big.NewInt(18), nil))
     if err != nil {
       t.Fatal(err)
     }
@@ -132,12 +137,12 @@ func TestMain(t *testing.T) {
     r, _ := m.PrimaryNode.TransactionReceipt(ctx, tx.Hash())
     height := r.BlockNumber.Uint64()
 
-    err = b.Validate(height)
+    err = burner.Validate(height)
     if err != nil {
       t.Fatal(err)
     }
 
-    pendingBurns, err := b.ConfirmBurns(height)
+    pendingBurns, err := burner.ConfirmBurns(height)
     if err != nil {
       t.Fatal(err)
     }
@@ -148,22 +153,14 @@ func TestMain(t *testing.T) {
   })
 
   t.Run("TestOracle", func(t *testing.T) {
-    CreateTestServer()
-
-    oracleConfig := types.OracleConfig{
-      FlipAddress: flipAddress.Hex(),
-      NodeURL: "wss://perseverance-rpc.chainflip.io",
-      ApiURL: "http://localhost:8080",
-    }
-
-    o, err := types.NewOracle(m, &oracleConfig)
+    err := oracle.Initialize(m)
     if err != nil {
       t.Fatal(err)
     }
 
-    m.Oracle = o
-  
-    tx, err := o.FlipContract.Mint(auth, new(big.Int).Exp(big.NewInt(10), big.NewInt(18), nil))
+    CreateTestServer()
+
+    tx, err := oracle.FlipContract.Mint(auth, new(big.Int).Exp(big.NewInt(10), big.NewInt(18), nil))
     if err != nil {
       t.Fatal(err)
     }
@@ -195,7 +192,7 @@ func TestMain(t *testing.T) {
 
     height := latestBlock.Number().Uint64()
 
-    balance, err := o.GetBalances(height)
+    balance, err := oracle.GetBalances(height)
     if err != nil {
       t.Fatal(err)
     }

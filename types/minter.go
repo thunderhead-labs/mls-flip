@@ -18,12 +18,18 @@ type MinterConfig struct {}
 
 type Minter struct {
   MLS *types.MLS
+  Config *MinterConfig
 }
 
-func NewMinter(mls *types.MLS, config *MinterConfig) *Minter {
+func NewMinter(config *MinterConfig) *Minter {
   return &Minter{
-    MLS: mls,
+    Config: config,
   }
+}
+
+func (m *Minter) Initialize(mls *types.MLS) error {
+  m.MLS = mls
+  return nil
 }
 
 // this updates the state's underlying for all the mints since the last rebase
