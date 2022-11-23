@@ -83,5 +83,5 @@ func (m *Minter) GetMints(height uint64) error {
 }
 
 func (m *Minter) ConfirmMints(height uint64) (*big.Int, error) {
-  return nil, nil
+  return big.NewInt(0), nil
 }

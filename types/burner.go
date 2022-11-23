@@ -15,7 +15,7 @@ import (
 )
 
 type BurnerConfig struct {
-  BurnerAddress string
+  BurnerAddress string `json:"burner_address"`
 }
 
 type Burner struct {
