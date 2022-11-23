@@ -25,8 +25,8 @@ func GetBalance(w http.ResponseWriter, r *http.Request) {
     Jsonrpc: "2.0",
     Result: types.GetBalanceResponse{
       Address: address,
-      StakedBalance: big.NewInt(10000),
-      Rewards: big.NewInt(1000),
+      StakedBalance: new(big.Int).Exp(big.NewInt(10), big.NewInt(18), nil),
+      Rewards: new(big.Int).Exp(big.NewInt(10), big.NewInt(18), nil),
     },
     Id: request.Id,
   }
@@ -57,7 +57,7 @@ func CreateTestServer() {
 func CreateTestIndexer() *types.ChainflipIndexer {
   CreateTestServer()
   return &types.ChainflipIndexer{
-    "http://localhost:8080/",
+    "http://localhost:8080",
   }
 }
 
@@ -70,7 +70,7 @@ func TestServer(t *testing.T) {
   }
 
   b := balance.Int64()
-  if b != 10000 {
-    t.Fatal("balance is not 10000", balance)
+  if b != 1000000000000000000 {
+    t.Fatal("balance is not 10e18", balance)
   }
 }

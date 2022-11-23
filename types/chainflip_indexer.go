@@ -6,6 +6,7 @@ import (
   "encoding/json"
   "bytes"
   "io/ioutil"
+  "fmt"
 )
 
 type ChainflipIndexer struct {
@@ -48,7 +49,7 @@ type GetBalanceResponse struct {
 
 func (c *ChainflipIndexer) GetBalance(address string, ethereumHeight int64, chainflipHeight uint64) (*big.Int, error) {
   // send and jsonrpc request to the chainflip indexer
-  jsonrpcUrl := c.ApiUrl + "api/v1/jsonrpc"
+  jsonrpcUrl := c.ApiUrl + "/api/v1/jsonrpc"
 
   getBalancePayload := &GetBalancePayload{
     Address: address,
@@ -66,11 +67,13 @@ func (c *ChainflipIndexer) GetBalance(address string, ethereumHeight int64, chai
 
   payloadBytes, err := json.Marshal(payload)
   if err != nil {
+    fmt.Println("error marshalling jsonrpc request")
     return nil, err
   }
 
   resp, err := http.Post(jsonrpcUrl, "application/json", bytes.NewBuffer(payloadBytes))
   if err != nil {
+    fmt.Println("error sending jsonrpc request")
     return nil, err
   }
 
@@ -78,12 +81,15 @@ func (c *ChainflipIndexer) GetBalance(address string, ethereumHeight int64, chai
 
   body, err := ioutil.ReadAll(resp.Body)
   if err != nil {
+    fmt.Println("error reading jsonrpc response")
     return nil, err
   }
 
   var jsonrpcResponse JSONRPCResponse
   err = json.Unmarshal(body, &jsonrpcResponse)
   if err != nil {
+    fmt.Println(string(body))
+    fmt.Println("error unmarshalling jsonrpc response")
     return nil, err
   }
 

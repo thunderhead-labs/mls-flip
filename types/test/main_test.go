@@ -14,10 +14,14 @@ import (
   "github.com/thunderhead-labs/mls/models"
   "github.com/thunderhead-labs/mls/test"
   mTypes "github.com/thunderhead-labs/mls/types"
+
+  "github.com/volatiletech/null/v8"
+  "github.com/volatiletech/sqlboiler/v4/boil"
 )
 
 func TestMain(t *testing.T) {
-  ctx := context.Background()
+  ctx, cancel := context.WithCancel(context.Background())
+  defer cancel()
 
   // run subtests
   config, err := test.SetupTestMLSEnvironment(ctx)
@@ -35,6 +39,9 @@ func TestMain(t *testing.T) {
   publicKey := m.RebaserKey.PublicKey
   // convert to address
   rebaserAddress := crypto.PubkeyToAddress(publicKey)
+
+  // deploy burner and flip (erc20)
+  flipAddress, burnerAddress, err := InitializeBurnerContracts(m.PrimaryNode, common.HexToAddress(config.MLSAddress))
 
   t.Run("TestMinter", func(t *testing.T) {
     tx, err := m.MLSContract.Mint(auth, rebaserAddress, new(big.Int).Exp(big.NewInt(10), big.NewInt(24), nil))
@@ -80,7 +87,6 @@ func TestMain(t *testing.T) {
   })
 
   t.Run("TestBurner", func(t *testing.T) {
-    _, burnerAddress, err := InitializeBurnerContracts(m.PrimaryNode, common.HexToAddress(config.MLSAddress))
     t.Log("burner", burnerAddress.Hex())
     
 
@@ -140,6 +146,66 @@ func TestMain(t *testing.T) {
       t.Fatal("pendingBurns != 10^18")
     }
   })
+
+  t.Run("TestOracle", func(t *testing.T) {
+    CreateTestServer()
+
+    oracleConfig := types.OracleConfig{
+      FlipAddress: flipAddress.Hex(),
+      NodeURL: "wss://perseverance-rpc.chainflip.io",
+      ApiURL: "http://localhost:8080",
+    }
+
+    o, err := types.NewOracle(m, &oracleConfig)
+    if err != nil {
+      t.Fatal(err)
+    }
+
+    m.Oracle = o
   
+    tx, err := o.FlipContract.Mint(auth, new(big.Int).Exp(big.NewInt(10), big.NewInt(18), nil))
+    if err != nil {
+      t.Fatal(err)
+    }
+
+    _, err = bind.WaitMined(ctx, m.PrimaryNode, tx)
+    if err != nil {
+      t.Fatal(err)
+    }
+
+    // create new holder in the db
+    var holder models.Holder
+    holder.Address = null.StringFrom(rebaserAddress.Hex())
+    err = holder.Insert(m.Ctx, m.DB, boil.Infer())
+    if err != nil {
+      t.Fatal(err)
+    }
+
+    var node models.Node
+    node.Address = null.StringFrom("asdfas") // the test server always returns 10*e18 for balance and 10*e18 for rewards
+    err = node.Insert(m.Ctx, m.DB, boil.Infer())
+    if err != nil {
+      t.Fatal(err)
+    }
+
+    latestBlock, err := m.PrimaryNode.BlockByNumber(ctx, nil)
+    if err != nil {
+      t.Fatal(err)
+    }
+
+    height := latestBlock.Number().Uint64()
+
+    balance, err := o.GetBalances(height)
+    if err != nil {
+      t.Fatal(err)
+    }
+
+    // balance should be 2e18
+    if balance.Cmp(new(big.Int).Mul(new(big.Int).Exp(big.NewInt(10), big.NewInt(18), nil), big.NewInt(2))) != 0 {
+      t.Fatal("balance != 2e18", balance)
+    }
+  }) 
+  
+  cancel()
   return
 }

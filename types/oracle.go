@@ -2,17 +2,21 @@ package types
 
 import (
   "math/big"
-  "fmt"
   "math"
+  "bytes"
+  "context"
+  "fmt"
 
   "github.com/thunderhead-labs/mls/models"
   mTypes "github.com/thunderhead-labs/mls/types"
 
-  "github.com/centrifuge/go-substrate-rpc-client"
-  substrateTypes "github.com/centrifuge/go-substrate-rpc-client/types"
+  "github.com/centrifuge/go-substrate-rpc-client/v4"
+  substrateTypes "github.com/centrifuge/go-substrate-rpc-client/v4/types"
+  "github.com/centrifuge/go-substrate-rpc-client/v4/scale"
 
   "github.com/thunderhead-labs/stflip/contracts/erc20"
 
+  "github.com/ethereum/go-ethereum/ethclient"
   "github.com/ethereum/go-ethereum/common"
   "github.com/ethereum/go-ethereum/accounts/abi/bind"
 )
@@ -47,102 +51,127 @@ func NewOracle(mls *mTypes.MLS, config *OracleConfig) (*Oracle, error) {
     Node: node,
     Config: config,
     FlipContract: flip,
+    ChainflipIndexer: NewChainflipIndexer(config.ApiURL),
   }, nil
 }
 
 func getTimestamp(block substrateTypes.Block) (uint64, error) {
   // iterate through the extrinsics and find the timestamp
   for _, extrinsic := range block.Extrinsics {
-    fmt.Println(extrinsic)
-    // if extrinsic.Method == "timestamp.set" {
-      // timestamp := new(big.Int)
-      // timestamp.SetBytes(extrinsic.Args[0].([]byte))
-      // return timestamp.Int64(), nil
-    // }
+    // fmt.Println(extrinsic)
+    var u substrateTypes.UCompact
+
+    buf := bytes.NewBuffer(extrinsic.Method.Args)
+
+    dec := scale.NewDecoder(buf)
+
+    err := dec.Decode(&u)
+    if err != nil {
+      return 0, err
+    }
+
+    return uint64(u.Int64()/1000), nil
   }
   return 0, nil
 }
 
-// return the chainflip block with a timestamp closest to the ethereum block
-func (o *Oracle) GetMatchingBlock(ethereumBlock int64) (uint64, error) {
-  // get the timestamp of the ethereum block
-
-  block, err := o.MLS.PrimaryNode.BlockByNumber(o.MLS.Ctx, big.NewInt(ethereumBlock))
+func getAverageBlockTime(rpc *gsrpc.SubstrateAPI) (float64, error) {
+  // get the latest block
+  latestBlockHash, err := rpc.RPC.Chain.GetBlockHashLatest()
+  latestBlock, err := rpc.RPC.Chain.GetBlock(latestBlockHash)
   if err != nil {
     return 0, err
   }
 
-  timestamp := block.Time()
-
-  latestBlockHash, err := o.Node.RPC.Chain.GetBlockHashLatest()
-  latest, err := o.Node.RPC.Chain.GetBlock(latestBlockHash)
+  // get the block 10000 blocks before the latest block
+  latestBlockNumber := uint64(latestBlock.Block.Header.Number)
+  previousBlockNumber := latestBlockNumber - 10000
+  previousBlockHash, err:= rpc.RPC.Chain.GetBlockHash(previousBlockNumber)
+  previousBlock, err := rpc.RPC.Chain.GetBlock(previousBlockHash)
   if err != nil {
     return 0, err
   }
 
-  latestBlockNumber := float64(latest.Block.Header.Number)
-  previousBlockNumber := uint64(math.Min(latestBlockNumber - 10000, 0))
-
-  previousBlockHash, err:= o.Node.RPC.Chain.GetBlockHash(previousBlockNumber)
+  // get the timestamp of the latest block
+  latestTimestamp, err := getTimestamp(latestBlock.Block)
   if err != nil {
     return 0, err
   }
 
-  previousBlock, err := o.Node.RPC.Chain.GetBlock(previousBlockHash)
-  if err != nil {
-    return 0, err
-  }
-
+  // get the timestamp of the previous block
   previousTimestamp, err := getTimestamp(previousBlock.Block)
   if err != nil {
     return 0, err
   }
 
-  latestTimestamp, err := getTimestamp(latest.Block)
+  // calculate the average block time
+  averageBlockTime := float64(latestTimestamp - previousTimestamp) / 10000
+
+  return averageBlockTime/1000, nil
+}
+
+func getMatchingBlock(ctx context.Context, rpc *gsrpc.SubstrateAPI, eth *ethclient.Client, height int64) (int64, error) {
+  block, err := eth.BlockByNumber(ctx, big.NewInt(height))
   if err != nil {
     return 0, err
   }
 
-  avgBlockTime := (latestTimestamp - previousTimestamp) / 10000
+  averageBlockTime, err := getAverageBlockTime(rpc)
+  if err != nil {
+    return 0, err
+  }
 
-  // get a block with a timestamp within 60 seconds of the ethereum block
+  // get latest block
+  estBlockHash, err := rpc.RPC.Chain.GetBlockHashLatest()
+  if err != nil {
+    return 0, err
+  }
+
+  estBlock, err := rpc.RPC.Chain.GetBlock(estBlockHash)
+  if err != nil {
+    return 0, err
+  }
+  
+  estTimestamp, err := getTimestamp(estBlock.Block)
+  if err != nil {
+    return 0, err
+  }
+
   for {
-    t, err := getTimestamp(previousBlock.Block)
+    if math.Abs(float64(block.Time()) - float64(estTimestamp)) < 60000 {
+      return int64(estBlock.Block.Header.Number), nil
+    } 
+
+    timeDifference := float64(block.Time()) - float64(estTimestamp)
+    blockDifference := int64(timeDifference / averageBlockTime)
+    estBlockNumber := int64(estBlock.Block.Header.Number) - blockDifference
+    fmt.Println(estBlockNumber, block.Time(), estTimestamp, timeDifference, blockDifference)
+    estBlockHash, err := rpc.RPC.Chain.GetBlockHash(uint64(estBlockNumber))
     if err != nil {
       return 0, err
     }
 
-    estimation := uint64(previousBlock.Block.Header.Number) + (timestamp - t) / avgBlockTime
-
-    blockHash, err := o.Node.RPC.Chain.GetBlockHash(estimation)
+    estBlock, err = rpc.RPC.Chain.GetBlock(estBlockHash)
     if err != nil {
       return 0, err
     }
 
-    block, err := o.Node.RPC.Chain.GetBlock(blockHash)
+    estTimestamp, err = getTimestamp(estBlock.Block)
     if err != nil {
       return 0, err
-    }
-
-    t, err = getTimestamp(block.Block)
-    if err != nil {
-      return 0, err
-    }
-
-    if math.Abs(float64(t) - float64(timestamp)) < 60 {
-      return estimation, nil
-    } else {
-      previousBlock = block
-      continue
     }
   }
+  return 0, nil
 }
 
-func (o *Oracle) GetBalances(height int64) (*big.Int, error) {
+
+func (o *Oracle) GetBalances(h uint64) (*big.Int, error) {
+  height := big.NewInt(int64(h))
+
   callOpts := &bind.CallOpts{
     Pending: false,
     From: common.Address{},
-    BlockNumber: big.NewInt(height),
+    BlockNumber: height,
     Context: o.MLS.Ctx,
   }
   balance := new(big.Int)
@@ -153,10 +182,12 @@ func (o *Oracle) GetBalances(height int64) (*big.Int, error) {
   }
 
   for _, holder := range holders {
+    o.MLS.Logger.Info("Getting balance for holder", "holder", holder.Address)
     holderBalance, err := o.FlipContract.BalanceOf(callOpts, common.HexToAddress(holder.Address.String))
     if err != nil {
       return nil, err
     }
+    o.MLS.Logger.Info("Balance for holder", "holder", holder.Address, "balance", holderBalance)
 
     balance.Add(balance, holderBalance)
   }
@@ -166,13 +197,14 @@ func (o *Oracle) GetBalances(height int64) (*big.Int, error) {
     return nil, err
   }
 
-  chainflipHeight, err := o.GetMatchingBlock(height)
+  chainflipHeight, err := getMatchingBlock(o.MLS.Ctx, o.Node, o.MLS.PrimaryNode, int64(h))
   if err != nil {
+    o.MLS.Logger.Info("error getting matching block", err)
     return nil, err
   }
 
   for _, node := range nodes {
-    nodeBalance, err := o.ChainflipIndexer.GetBalance(node.Address.String, height, chainflipHeight)
+    nodeBalance, err := o.ChainflipIndexer.GetBalance(node.Address.String, height.Int64(), uint64(chainflipHeight))
     if err != nil {
       return nil, err
     }
