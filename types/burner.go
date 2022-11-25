@@ -94,7 +94,13 @@ func (b *Burner) ConfirmBurns(height uint64) (*big.Int, error) {
     return nil, err
   }
 
-  underlying.Sub(underlying, totalPendingBurns)
+  u, err := b.MLS.MLSContract.FragmentToYam(callOpts, totalPendingBurns)
+  if err != nil {
+    return nil, err
+  }
+
+  b.MLS.Logger.Info("Burner: ConfirmBurns", "height", height, "totalPendingBurns", totalPendingBurns, "u", u)
+  underlying.Sub(underlying, u)
 
   state.Underlying = underlying.String()
   _, err = state.Update(b.MLS.Ctx, b.MLS.DB, boil.Infer())

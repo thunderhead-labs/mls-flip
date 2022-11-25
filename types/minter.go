@@ -7,6 +7,7 @@ import (
   "github.com/ethereum/go-ethereum/common"
   "github.com/ethereum/go-ethereum/crypto"
   "github.com/ethereum/go-ethereum"
+  "github.com/ethereum/go-ethereum/accounts/abi/bind"
 
   "github.com/thunderhead-labs/mls/models"
   "github.com/thunderhead-labs/mls/types"
@@ -60,19 +61,33 @@ func (m *Minter) GetMints(height uint64) error {
   if err != nil {
     m.MLS.Logger.Fatal(err)
   }
+
+  m.MLS.Logger.Info(fmt.Sprintf("Found %d mints between %d and %d", len(logs), state.Height, height))
+
   for _, vLog := range logs {
     event, err := m.MLS.MLSContract.ParseMint(vLog)
     if err != nil {
       m.MLS.Logger.Fatal(err)
     }
 
-    m.MLS.Logger.Info(fmt.Sprintf("Mint event: %v", event))
-    underlying.Add(underlying, event.Amount)
+    // get txhash of mint
+    m.MLS.Logger.Info(fmt.Sprintf("Mint event: %v", vLog.TxHash.Hex()))
 
-    break
+    callOpts := &bind.CallOpts{
+      Pending: false,
+      From: common.Address{},
+      BlockNumber: big.NewInt(int64(vLog.BlockNumber)),
+      Context: m.MLS.Ctx,
+    }
+
+    amount, err := m.MLS.MLSContract.FragmentToYam(callOpts, event.Amount)
+    if err != nil {
+      m.MLS.Logger.Fatal(err)
+    }
+
+    underlying.Add(underlying, amount)
   }
 
-  // TODO: think about pending_mints and pending_burns, and how this interacts
   state.Underlying = underlying.String()
   _, err = state.Update(m.MLS.Ctx, m.MLS.DB, boil.Infer())
   if err != nil {

@@ -5,7 +5,6 @@ import (
   "math"
   "bytes"
   "context"
-  "fmt"
 
   "github.com/thunderhead-labs/mls/models"
   mTypes "github.com/thunderhead-labs/mls/types"
@@ -112,7 +111,7 @@ func getAverageBlockTime(rpc *gsrpc.SubstrateAPI) (float64, error) {
   // calculate the average block time
   averageBlockTime := float64(latestTimestamp - previousTimestamp) / 10000
 
-  return averageBlockTime/1000, nil
+  return averageBlockTime, nil
 }
 
 func getMatchingBlock(ctx context.Context, rpc *gsrpc.SubstrateAPI, eth *ethclient.Client, height int64) (int64, error) {
@@ -149,8 +148,7 @@ func getMatchingBlock(ctx context.Context, rpc *gsrpc.SubstrateAPI, eth *ethclie
 
     timeDifference := float64(block.Time()) - float64(estTimestamp)
     blockDifference := int64(timeDifference / averageBlockTime)
-    estBlockNumber := int64(estBlock.Block.Header.Number) - blockDifference
-    fmt.Println(estBlockNumber, block.Time(), estTimestamp, timeDifference, blockDifference)
+    estBlockNumber := int64(estBlock.Block.Header.Number) + blockDifference
     estBlockHash, err := rpc.RPC.Chain.GetBlockHash(uint64(estBlockNumber))
     if err != nil {
       return 0, err

@@ -93,8 +93,8 @@ func TestMain(t *testing.T) {
       t.Fatal(err)
     }
 
-    if state.Underlying != "1000000000000000000000000" {
-      t.Fatal("expected underlying to be 1000000000000000000000000")
+    if state.Underlying != "1000000000000000000000000000000" {
+      t.Fatal("expected underlying to be 1000000000000000000000000000000")
     }
   })
 
