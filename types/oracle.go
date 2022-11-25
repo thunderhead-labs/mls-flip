@@ -179,7 +179,7 @@ func (o *Oracle) GetBalances(h uint64) (*big.Int, error) {
   }
   balance := new(big.Int)
 
-  holders, err := models.Holders().All(o.MLS.Ctx, o.MLS.DB)
+  holders, err := models.Holders().All(o.MLS.Ctx, o.MLS.CurrentTx)
   if err != nil {
     return nil, err
   }
@@ -195,7 +195,7 @@ func (o *Oracle) GetBalances(h uint64) (*big.Int, error) {
     balance.Add(balance, holderBalance)
   }
 
-  nodes, err := models.Nodes().All(o.MLS.Ctx, o.MLS.DB)
+  nodes, err := models.Nodes().All(o.MLS.Ctx, o.MLS.CurrentTx)
   if err != nil {
     return nil, err
   }

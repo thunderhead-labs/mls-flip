@@ -81,7 +81,7 @@ func (b *Burner) ConfirmBurns(height uint64) (*big.Int, error) {
     return nil, err
   }
 
-  state, err := models.States().One(b.MLS.Ctx, b.MLS.DB)
+  state, err := models.States().One(b.MLS.Ctx, b.MLS.CurrentTx)
   if err != nil {
     return nil, err
   }
@@ -103,7 +103,7 @@ func (b *Burner) ConfirmBurns(height uint64) (*big.Int, error) {
   underlying.Sub(underlying, u)
 
   state.Underlying = underlying.String()
-  _, err = state.Update(b.MLS.Ctx, b.MLS.DB, boil.Infer())
+  _, err = state.Update(b.MLS.Ctx, b.MLS.CurrentTx, boil.Infer())
   if err != nil {
     return nil, err
   }

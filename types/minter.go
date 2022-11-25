@@ -35,7 +35,7 @@ func (m *Minter) Initialize(mls *types.MLS) error {
 
 // this updates the state's underlying for all the mints since the last rebase
 func (m *Minter) GetMints(height uint64) error {
-  state, err := models.States().One(m.MLS.Ctx, m.MLS.DB)
+  state, err := models.States().One(m.MLS.Ctx, m.MLS.CurrentTx)
   if err != nil {
     return err
   }
@@ -89,7 +89,7 @@ func (m *Minter) GetMints(height uint64) error {
   }
 
   state.Underlying = underlying.String()
-  _, err = state.Update(m.MLS.Ctx, m.MLS.DB, boil.Infer())
+  _, err = state.Update(m.MLS.Ctx, m.MLS.CurrentTx, boil.Infer())
   if err != nil {
     return err
   }

@@ -39,6 +39,12 @@ func TestMain(t *testing.T) {
   logger := test.NewTestLogger(t)
   m := mTypes.NewMLS(ctx, config, logger, minter, burner, oracle)
   m.InitializeState()
+
+  // we are manually creating a tx because MLS doesn't create one by default
+  m.CurrentTx, err = m.DB.Begin()
+  if err != nil {
+    t.Fatal(err)
+  }
   
   auth := bind.NewKeyedTransactor(m.RebaserKey)
   auth.Context = ctx
@@ -69,7 +75,7 @@ func TestMain(t *testing.T) {
       t.Fatal(err)
     }
 
-    state, err := models.States().One(m.Ctx, m.DB)
+    state, err := models.States().One(m.Ctx, m.CurrentTx)
     if err != nil {
       t.Fatal(err)
     }
@@ -88,7 +94,7 @@ func TestMain(t *testing.T) {
       t.Fatal(err)
     }
 
-    state, err = models.States().One(m.Ctx, m.DB)
+    state, err = models.States().One(m.Ctx, m.CurrentTx)
     if err != nil {
       t.Fatal(err)
     }
@@ -173,14 +179,14 @@ func TestMain(t *testing.T) {
     // create new holder in the db
     var holder models.Holder
     holder.Address = null.StringFrom(rebaserAddress.Hex())
-    err = holder.Insert(m.Ctx, m.DB, boil.Infer())
+    err = holder.Insert(m.Ctx, m.CurrentTx, boil.Infer())
     if err != nil {
       t.Fatal(err)
     }
 
     var node models.Node
     node.Address = null.StringFrom("asdfas") // the test server always returns 10*e18 for balance and 10*e18 for rewards
-    err = node.Insert(m.Ctx, m.DB, boil.Infer())
+    err = node.Insert(m.Ctx, m.CurrentTx, boil.Infer())
     if err != nil {
       t.Fatal(err)
     }
@@ -203,6 +209,11 @@ func TestMain(t *testing.T) {
     }
   }) 
   
+  err = m.CurrentTx.Commit()
+  if err != nil {
+    t.Fatal(err)
+  }
+
   cancel()
   return
 }
