@@ -6,6 +6,8 @@ import (
 
   "github.com/ethereum/go-ethereum/common"
   "github.com/ethereum/go-ethereum/accounts/abi/bind"
+  "github.com/ethereum/go-ethereum/crypto"
+  "github.com/ethereum/go-ethereum"
 
   "github.com/thunderhead-labs/mls/models"
   "github.com/thunderhead-labs/mls/types"
@@ -68,13 +70,6 @@ func (b *Burner) GetBurns(height uint64) error {
 }
 
 func (b *Burner) ConfirmBurns(height uint64) (*big.Int, error) {
-  callOpts := &bind.CallOpts{
-    Pending: false,
-    From: common.Address{},
-    BlockNumber: big.NewInt(int64(height)),
-    Context: b.MLS.Ctx,
-  }
-
   err := b.Validate(height)
 
   if err != nil {
@@ -89,21 +84,72 @@ func (b *Burner) ConfirmBurns(height uint64) (*big.Int, error) {
   underlying := new(big.Int)
   underlying.SetString(state.Underlying, 10)
 
-  totalPendingBurns, err := b.BurnerContract.TotalPendingBurns(callOpts)
-  if err != nil {
-    return nil, err
+  eventSignature := []byte("Burn(address,uint256)")
+  eventHash := crypto.Keccak256Hash(eventSignature)
+
+  contractAddress := common.HexToAddress(b.MLS.Config.MLSAddress)
+
+  query := ethereum.FilterQuery{
+    FromBlock: big.NewInt(state.Height),
+    ToBlock: big.NewInt(int64(height)),
+    Addresses: []common.Address{contractAddress},
+    Topics: [][]common.Hash{
+      []common.Hash{eventHash},
+    },
   }
 
-  u, err := b.MLS.MLSContract.FragmentToYam(callOpts, totalPendingBurns)
+  b.MLS.Logger.Info(fmt.Sprintf("querying for burns from %d to %d", state.Height, height))
+  logs, err := b.MLS.PrimaryNode.FilterLogs(b.MLS.Ctx, query)
   if err != nil {
-    return nil, err
+    b.MLS.Logger.Fatal(err)
   }
 
-  b.MLS.Logger.Info("Burner: ConfirmBurns", "height", height, "totalPendingBurns", totalPendingBurns, "u", u)
-  underlying.Sub(underlying, u)
+  b.MLS.Logger.Info(fmt.Sprintf("Found %d burns between %d and %d", len(logs), state.Height, height))
+
+  for _, vLog := range logs {
+    event, err := b.MLS.MLSContract.ParseMint(vLog)
+    if err != nil {
+      b.MLS.Logger.Fatal(err)
+    }
+
+    // get txhash of burn
+    b.MLS.Logger.Info(fmt.Sprintf("Burn event: %v", vLog.TxHash.Hex()))
+
+    callOpts := &bind.CallOpts{
+      Pending: false,
+      From: common.Address{},
+      BlockNumber: big.NewInt(int64(vLog.BlockNumber)),
+      Context: b.MLS.Ctx,
+    }
+
+    amount, err := b.MLS.MLSContract.FragmentToYam(callOpts, event.Amount)
+    if err != nil {
+      b.MLS.Logger.Fatal(err)
+    }
+
+    underlying.Sub(underlying, amount)
+  }
 
   state.Underlying = underlying.String()
   _, err = state.Update(b.MLS.Ctx, b.MLS.CurrentTx, boil.Infer())
+  if err != nil {
+    return nil, err
+  }
+
+  state.Underlying = underlying.String()
+  _, err = state.Update(b.MLS.Ctx, b.MLS.CurrentTx, boil.Infer())
+  if err != nil {
+    return nil, err
+  }
+
+  callOpts := &bind.CallOpts{
+    Pending: false,
+    From: common.Address{},
+    BlockNumber: big.NewInt(int64(height)),
+    Context: b.MLS.Ctx,
+  }
+
+  totalPendingBurns, err := b.BurnerContract.TotalPendingBurns(callOpts)
   if err != nil {
     return nil, err
   }

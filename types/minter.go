@@ -57,6 +57,7 @@ func (m *Minter) GetMints(height uint64) error {
     },
   }
 
+  m.MLS.Logger.Info(fmt.Sprintf("querying for mints from %d to %d", state.Height, height))
   logs, err := m.MLS.PrimaryNode.FilterLogs(m.MLS.Ctx, query)
   if err != nil {
     m.MLS.Logger.Fatal(err)
