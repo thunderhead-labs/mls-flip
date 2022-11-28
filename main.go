@@ -4,6 +4,9 @@ import (
   "os"
   "encoding/json"
   "context"
+  "database/sql"
+  "strings"
+  "io/ioutil"
 
   "github.com/mandala/go-log"
 
@@ -75,6 +78,53 @@ func main() {
           return nil
         },
       },
+      { // add utility commands here
+        Name: "util",
+        Usage: "utility commands",
+        Subcommands: []*cli.Command{
+          {
+            Name: "import-holders",
+            Usage: "import holders from a txt file",
+            Flags: []cli.Flag{
+              &cli.StringFlag{
+                Name: "file",
+                Value: "holders.txt",
+                Usage: "path to the file containing the holders",
+              },
+            },
+            Action: func(c *cli.Context) error {
+              configPath := c.String("config")
+              filePath := c.String("file")
+                
+              // read file and split by newlines, create a slice of addresses
+              file, err := ioutil.ReadFile(filePath)
+              if err != nil {
+                return err
+              }
+
+              db, err := loadDatabase(configPath)
+              if err != nil {
+                return err
+              }
+
+              addresses := strings.Split(string(file), "\n")
+
+              for _, address := range addresses {
+                if address == "" {
+                  continue
+                }
+                // insert into the database
+                _, err := db.Exec("INSERT INTO holder (address) VALUES (?)", address)
+                if err != nil {
+                  return err
+                }
+              }
+
+              return nil
+            },
+          },
+        },
+      },
     },
   }
 
@@ -119,7 +169,7 @@ func start(configPath string) {
   mls.Burner = burner
   mls.Oracle = oracle
 
-  mls.InitializeState()
+  // mls.InitializeState()
   mls.Start()
 }
 
@@ -135,3 +185,18 @@ func initialize(configPath string) {
   mls.InitializeState()
 }
 
+
+func loadDatabase(configPath string) (*sql.DB, error) {
+  // load the database from the config path (db_path)
+  config, err := LoadConfig(configPath)
+  if err != nil {
+    return nil, err
+  }
+
+  db, err := sql.Open("sqlite3", config.MLSConfig.DBPath)
+  if err != nil {
+    return nil, err
+  }
+
+  return db, nil
+}
