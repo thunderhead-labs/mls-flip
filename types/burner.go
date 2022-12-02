@@ -84,7 +84,7 @@ func (b *Burner) ConfirmBurns(height uint64) (*big.Int, error) {
   underlying := new(big.Int)
   underlying.SetString(state.Underlying, 10)
 
-  eventSignature := []byte("Burn(address,uint256)")
+  eventSignature := []byte("Burn(address,uint256,address)")
   eventHash := crypto.Keccak256Hash(eventSignature)
 
   contractAddress := common.HexToAddress(b.MLS.Config.MLSAddress)
@@ -107,7 +107,7 @@ func (b *Burner) ConfirmBurns(height uint64) (*big.Int, error) {
   b.MLS.Logger.Info(fmt.Sprintf("Found %d burns between %d and %d", len(logs), state.Height, height))
 
   for _, vLog := range logs {
-    event, err := b.MLS.MLSContract.ParseMint(vLog)
+    event, err := b.MLS.MLSContract.ParseBurn(vLog)
     if err != nil {
       b.MLS.Logger.Fatal(err)
     }

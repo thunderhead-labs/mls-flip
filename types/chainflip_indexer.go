@@ -36,7 +36,7 @@ type JSONRPCRequest struct {
 // jsonrpc response
 type JSONRPCResponse struct {
   Jsonrpc string `json:"jsonrpc"`
-  Result interface{} `json:"result"`
+  Result any `json:"result"`
   Id int64 `json:"id"`
 }
 
@@ -47,7 +47,7 @@ type GetBalanceResponse struct {
   Rewards *big.Int `json:"rewards"`
 }
 
-func (c *ChainflipIndexer) GetBalance(address string, ethereumHeight int64, chainflipHeight uint64) (*big.Int, error) {
+func (c *ChainflipIndexer) GetBalance(address string, ethereumHeight int64, chainflipHeight uint64) (*big.Int, *big.Int, error) {
   // send and jsonrpc request to the chainflip indexer
   jsonrpcUrl := c.ApiUrl + "/api/v1/jsonrpc"
 
@@ -68,13 +68,13 @@ func (c *ChainflipIndexer) GetBalance(address string, ethereumHeight int64, chai
   payloadBytes, err := json.Marshal(payload)
   if err != nil {
     fmt.Println("error marshalling jsonrpc request")
-    return nil, err
+    return nil, nil, err
   }
 
   resp, err := http.Post(jsonrpcUrl, "application/json", bytes.NewBuffer(payloadBytes))
   if err != nil {
     fmt.Println("error sending jsonrpc request")
-    return nil, err
+    return nil, nil, err
   }
 
   defer resp.Body.Close()
@@ -82,21 +82,22 @@ func (c *ChainflipIndexer) GetBalance(address string, ethereumHeight int64, chai
   body, err := ioutil.ReadAll(resp.Body)
   if err != nil {
     fmt.Println("error reading jsonrpc response")
-    return nil, err
+    return nil, nil, err
   }
 
   var jsonrpcResponse JSONRPCResponse
+  jsonrpcResponse.Result = &GetBalanceResponse{}
   err = json.Unmarshal(body, &jsonrpcResponse)
   if err != nil {
     fmt.Println(string(body))
     fmt.Println("error unmarshalling jsonrpc response")
-    return nil, err
+    return nil, nil, err
   }
 
   // get the balance
-  balanceResponse := jsonrpcResponse.Result.(map[string]interface{})
-  s := balanceResponse["staked_balance"].(float64)
-  stakedBalance := big.NewInt(int64(s))
+  fmt.Println(string(body), chainflipHeight)
+  // convert jsonrpcResponse.Result into a GetBalanceResponse
+  result := jsonrpcResponse.Result.(*GetBalanceResponse)
 
-  return stakedBalance, nil
+  return result.StakedBalance, result.Rewards, nil
 }

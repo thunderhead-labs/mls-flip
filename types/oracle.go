@@ -142,7 +142,7 @@ func getMatchingBlock(ctx context.Context, rpc *gsrpc.SubstrateAPI, eth *ethclie
   }
 
   for {
-    if math.Abs(float64(block.Time()) - float64(estTimestamp)) < 60000 {
+    if math.Abs(float64(block.Time()) - float64(estTimestamp)) < 60 {
       return int64(estBlock.Block.Header.Number), nil
     } 
 
@@ -207,13 +207,25 @@ func (o *Oracle) GetBalances(h uint64) (*big.Int, error) {
   }
 
   for _, node := range nodes {
-    nodeBalance, err := o.ChainflipIndexer.GetBalance(node.Address.String, height.Int64(), uint64(chainflipHeight))
+    nodeBalance, rewards, err := o.ChainflipIndexer.GetBalance(node.Address.String, height.Int64(), uint64(chainflipHeight))
     if err != nil {
       return nil, err
+    }
+
+    if rewards.Cmp(big.NewInt(0)) < 0 {
+      balance.Add(balance, rewards)
+    } else {
+      f := new(big.Float).SetInt(rewards)
+      f = f.Mul(f, big.NewFloat(o.MLS.Config.RewardShare))
+      // convert f back to big.Int
+      i, _ := f.Int(nil)
+
+      balance.Add(balance, i)
     }
 
     balance.Add(balance, nodeBalance)
   }
 
+  o.MLS.Logger.Info("Total balance", "balance", balance)
   return balance, nil
 }

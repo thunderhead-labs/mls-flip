@@ -123,6 +123,47 @@ func main() {
               return nil
             },
           },
+          {
+            Name: "import-nodes",
+            Usage: "import nodes from a txt file",
+            Flags: []cli.Flag{
+              &cli.StringFlag{
+                Name: "file",
+                Value: "nodes.txt",
+                Usage: "path to the file containing the nodes",
+              },
+            },
+            Action: func(c *cli.Context) error {
+              configPath := c.String("config")
+              filePath := c.String("file")
+                
+              // read file and split by newlines, create a slice of addresses
+              file, err := ioutil.ReadFile(filePath)
+              if err != nil {
+                return err
+              }
+
+              db, err := loadDatabase(configPath)
+              if err != nil {
+                return err
+              }
+
+              addresses := strings.Split(string(file), "\n")
+
+              for _, address := range addresses {
+                if address == "" {
+                  continue
+                }
+                // insert into the database
+                _, err := db.Exec("INSERT INTO node (address) VALUES (?)", address)
+                if err != nil {
+                  return err
+                }
+              }
+
+              return nil
+            },
+          },
         },
       },
     },

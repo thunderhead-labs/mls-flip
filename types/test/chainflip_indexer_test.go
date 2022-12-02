@@ -64,7 +64,7 @@ func CreateTestIndexer() *types.ChainflipIndexer {
 func TestServer(t *testing.T) {
   indexer := CreateTestIndexer()
 
-  balance, err := indexer.GetBalance("0x123", 100, 100)
+  balance, _, err := indexer.GetBalance("0x123", 100, 100)
   if err != nil {
     t.Fatal(err)
   }
