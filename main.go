@@ -7,9 +7,9 @@ import (
   "database/sql"
   "strings"
   "io/ioutil"
+  "log"
 
-  "github.com/mandala/go-log"
-
+  "github.com/thunderhead-labs/mls/utils"
   mTypes "github.com/thunderhead-labs/mls/types"
 
   "github.com/thunderhead-labs/stflip/types"
@@ -17,15 +17,12 @@ import (
   "github.com/urfave/cli/v2"
 )
 
-var (
-  logger = log.New(os.Stderr)
-)
-
 type Config struct {
   MLSConfig *mTypes.MLSConfig `json:"mls_config"`
   BurnerConfig *types.BurnerConfig `json:"burner_config"`
   MinterConfig *types.MinterConfig `json:"minter_config"`
   OracleConfig *types.OracleConfig `json:"oracle_config"`
+  LoggerConfig *utils.LoggerConfig `json:"logger_config"`
 }
 
 // load the MLS configuration from the path
@@ -171,7 +168,7 @@ func main() {
 
   err := app.Run(os.Args)
   if err != nil {
-    logger.Fatal(err)
+    log.Fatal(err)
   }
 
   return
@@ -182,12 +179,13 @@ func start(configPath string) {
 
   config, err := LoadConfig(configPath)
   if err != nil {
-    logger.Fatal(err)
+    log.Fatal(err)
   }
 
   minter := types.NewMinter(config.MinterConfig)
   burner := types.NewBurner(config.BurnerConfig)
   oracle := types.NewOracle(config.OracleConfig)
+  logger := utils.NewLogger(config.LoggerConfig)
 
   mls := mTypes.NewMLS(ctx, config.MLSConfig, logger, minter, burner, oracle)
 
@@ -198,12 +196,12 @@ func start(configPath string) {
 
   err = burner.Initialize(mls)
   if err != nil {
-    logger.Fatal(err)
+    log.Fatal(err)
   }
 
   err = oracle.Initialize(mls)
   if err != nil {
-    logger.Fatal(err)
+    log.Fatal(err)
   }
 
   mls.Minter = minter
@@ -219,8 +217,10 @@ func initialize(configPath string) {
 
   config, err := LoadConfig(configPath)
   if err != nil {
-    logger.Fatal(err)
+    log.Fatal(err)
   }
+
+  logger := utils.NewLogger(config.LoggerConfig)
 
   mls := mTypes.NewMLS(ctx, config.MLSConfig, logger, nil, nil, nil)
   mls.InitializeState()
