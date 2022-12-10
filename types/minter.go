@@ -9,10 +9,8 @@ import (
   "github.com/ethereum/go-ethereum"
   "github.com/ethereum/go-ethereum/accounts/abi/bind"
 
-  "github.com/thunderhead-labs/mls/models"
   "github.com/thunderhead-labs/mls/types"
-
-  "github.com/volatiletech/sqlboiler/v4/boil"
+  "github.com/thunderhead-labs/mls/utils"
 )
 
 type MinterConfig struct {}
@@ -35,13 +33,12 @@ func (m *Minter) Initialize(mls *types.MLS) error {
 
 // this updates the state's underlying for all the mints since the last rebase
 func (m *Minter) GetMints(height uint64) error {
-  state, err := models.States().One(m.MLS.Ctx, m.MLS.CurrentTx)
-  if err != nil {
+  var state types.State
+  if err := m.MLS.CurrentTx.First(&state, 1).Error; err != nil {
     return err
   }
 
-  underlying := new(big.Int)
-  underlying.SetString(state.Underlying, 10)
+  underlying := big.Int(state.Underlying)
 
   eventSignature := []byte("Mint(address,uint256)")
   eventHash := crypto.Keccak256Hash(eventSignature)
@@ -86,14 +83,16 @@ func (m *Minter) GetMints(height uint64) error {
       m.MLS.Logger.Fatal(err)
     }
 
-    underlying.Add(underlying, amount)
+    underlying.Add(&underlying, amount)
   }
 
-  state.Underlying = underlying.String()
-  _, err = state.Update(m.MLS.Ctx, m.MLS.CurrentTx, boil.Infer())
-  if err != nil {
+  state.Underlying = utils.BigInt(underlying)
+
+  if err = m.MLS.CurrentTx.Save(&state).Error; err != nil {
     return err
   }
+
+  m.MLS.Logger.Info(fmt.Sprintf("Updated underlying to %s", underlying.String()))
   
   return nil
 }

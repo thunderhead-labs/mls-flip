@@ -6,7 +6,6 @@ import (
   "bytes"
   "context"
 
-  "github.com/thunderhead-labs/mls/models"
   mTypes "github.com/thunderhead-labs/mls/types"
 
   "github.com/centrifuge/go-substrate-rpc-client/v4"
@@ -18,6 +17,8 @@ import (
   "github.com/ethereum/go-ethereum/ethclient"
   "github.com/ethereum/go-ethereum/common"
   "github.com/ethereum/go-ethereum/accounts/abi/bind"
+
+  "gorm.io/gorm"
 )
 
 type OracleConfig struct {
@@ -32,6 +33,16 @@ type Oracle struct {
   Config *OracleConfig
   FlipContract *erc20.Erc20
   ChainflipIndexer *ChainflipIndexer
+}
+
+type Holder struct {
+  gorm.Model
+  Address string `gorm:"not null"`
+}
+
+type Node struct {
+  gorm.Model
+  Address string `gorm:"not null"`
 }
 
 func NewOracle(config *OracleConfig) *Oracle {
@@ -55,6 +66,14 @@ func (o *Oracle) Initialize(mls *mTypes.MLS) error {
   o.Node = node
   o.FlipContract = flip
   o.ChainflipIndexer = NewChainflipIndexer(o.Config.ApiURL)
+
+  if err := o.MLS.CurrentTx.AutoMigrate(&Holder{}); err != nil {
+    return err
+  }
+
+  if err := o.MLS.CurrentTx.AutoMigrate(&Node{}); err != nil {
+    return err
+  }
 
   return nil
 }
@@ -164,7 +183,6 @@ func getMatchingBlock(ctx context.Context, rpc *gsrpc.SubstrateAPI, eth *ethclie
       return 0, err
     }
   }
-  return 0, nil
 }
 
 
@@ -179,14 +197,14 @@ func (o *Oracle) GetBalances(h uint64) (*big.Int, error) {
   }
   balance := new(big.Int)
 
-  holders, err := models.Holders().All(o.MLS.Ctx, o.MLS.CurrentTx)
-  if err != nil {
+  var holders []Holder
+  if err := o.MLS.CurrentTx.Find(&holders).Error; err != nil {
     return nil, err
   }
 
   for _, holder := range holders {
     o.MLS.Logger.Info("Getting balance for holder", "holder", holder.Address)
-    holderBalance, err := o.FlipContract.BalanceOf(callOpts, common.HexToAddress(holder.Address.String))
+    holderBalance, err := o.FlipContract.BalanceOf(callOpts, common.HexToAddress(holder.Address))
     if err != nil {
       return nil, err
     }
@@ -195,8 +213,8 @@ func (o *Oracle) GetBalances(h uint64) (*big.Int, error) {
     balance.Add(balance, holderBalance)
   }
 
-  nodes, err := models.Nodes().All(o.MLS.Ctx, o.MLS.CurrentTx)
-  if err != nil {
+  var nodes []Node
+  if err := o.MLS.CurrentTx.Find(&nodes).Error; err != nil {
     return nil, err
   }
 
@@ -207,7 +225,7 @@ func (o *Oracle) GetBalances(h uint64) (*big.Int, error) {
   }
 
   for _, node := range nodes {
-    nodeBalance, rewards, err := o.ChainflipIndexer.GetBalance(node.Address.String, height.Int64(), uint64(chainflipHeight))
+    nodeBalance, rewards, err := o.ChainflipIndexer.GetBalance(node.Address, height.Int64(), uint64(chainflipHeight))
     if err != nil {
       return nil, err
     }

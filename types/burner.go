@@ -9,10 +9,9 @@ import (
   "github.com/ethereum/go-ethereum/crypto"
   "github.com/ethereum/go-ethereum"
 
-  "github.com/thunderhead-labs/mls/models"
   "github.com/thunderhead-labs/mls/types"
+  "github.com/thunderhead-labs/mls/utils"
 
-  "github.com/volatiletech/sqlboiler/v4/boil"
   burnerContract "github.com/thunderhead-labs/stflip/contracts/burner"
 )
 
@@ -76,13 +75,12 @@ func (b *Burner) ConfirmBurns(height uint64) (*big.Int, error) {
     return nil, err
   }
 
-  state, err := models.States().One(b.MLS.Ctx, b.MLS.CurrentTx)
-  if err != nil {
+  var state types.State
+  if err := b.MLS.CurrentTx.First(&state, 1).Error; err != nil {
     return nil, err
   }
 
-  underlying := new(big.Int)
-  underlying.SetString(state.Underlying, 10)
+  underlying := big.Int(state.Underlying)
 
   eventSignature := []byte("Burn(address,uint256,address)")
   eventHash := crypto.Keccak256Hash(eventSignature)
@@ -127,18 +125,11 @@ func (b *Burner) ConfirmBurns(height uint64) (*big.Int, error) {
       b.MLS.Logger.Fatal(err)
     }
 
-    underlying.Sub(underlying, amount)
+    underlying.Sub(&underlying, amount)
   }
 
-  state.Underlying = underlying.String()
-  _, err = state.Update(b.MLS.Ctx, b.MLS.CurrentTx, boil.Infer())
-  if err != nil {
-    return nil, err
-  }
-
-  state.Underlying = underlying.String()
-  _, err = state.Update(b.MLS.Ctx, b.MLS.CurrentTx, boil.Infer())
-  if err != nil {
+  state.Underlying = utils.BigInt(underlying)
+  if err := b.MLS.CurrentTx.Save(&state).Error; err != nil {
     return nil, err
   }
 

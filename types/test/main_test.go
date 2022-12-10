@@ -11,12 +11,8 @@ import (
 
   "github.com/thunderhead-labs/stflip/types"
 
-  "github.com/thunderhead-labs/mls/models"
   "github.com/thunderhead-labs/mls/test"
   mTypes "github.com/thunderhead-labs/mls/types"
-
-  "github.com/volatiletech/null/v8"
-  "github.com/volatiletech/sqlboiler/v4/boil"
 )
 
 func TestMain(t *testing.T) {
@@ -40,11 +36,12 @@ func TestMain(t *testing.T) {
   m := mTypes.NewMLS(ctx, config, logger, minter, burner, oracle)
   m.InitializeState()
 
-  // we are manually creating a tx because MLS doesn't create one by default
-  m.CurrentTx, err = m.DB.Begin()
-  if err != nil {
-    t.Fatal(err)
+  tx := m.DB.Begin()
+  if tx.Error != nil {
+    t.Fatal(tx.Error)
   }
+
+  m.CurrentTx = tx
   
   auth := bind.NewKeyedTransactor(m.RebaserKey)
   auth.Context = ctx
@@ -75,15 +72,6 @@ func TestMain(t *testing.T) {
       t.Fatal(err)
     }
 
-    state, err := models.States().One(m.Ctx, m.CurrentTx)
-    if err != nil {
-      t.Fatal(err)
-    }
-
-    if state.Underlying != "0" {
-      t.Fatal("expected underlying to be 0")
-    }
-
     r, _ := m.PrimaryNode.TransactionReceipt(ctx, tx.Hash())
     height := r.BlockNumber.Uint64()
 
@@ -94,13 +82,14 @@ func TestMain(t *testing.T) {
       t.Fatal(err)
     }
 
-    state, err = models.States().One(m.Ctx, m.CurrentTx)
-    if err != nil {
+    var state mTypes.State
+    if err := m.CurrentTx.First(&state).Error; err != nil {
       t.Fatal(err)
     }
 
-    if state.Underlying != "1000000000000000000000000000000" {
-      t.Fatal("expected underlying to be 1000000000000000000000000000000")
+    b := big.Int(state.Underlying)
+    if b.String() != "1000000000000000000000000000000" {
+      t.Fatal("expected underlying to be 1000000000000000000000000000000, got", b.String())
     }
   })
 
@@ -176,18 +165,17 @@ func TestMain(t *testing.T) {
       t.Fatal(err)
     }
 
-    // create new holder in the db
-    var holder models.Holder
-    holder.Address = null.StringFrom(rebaserAddress.Hex())
-    err = holder.Insert(m.Ctx, m.CurrentTx, boil.Infer())
-    if err != nil {
+    holder := types.Holder{
+      Address: rebaserAddress.Hex(),
+    }
+    if err := m.CurrentTx.Create(&holder).Error; err != nil {
       t.Fatal(err)
     }
 
-    var node models.Node
-    node.Address = null.StringFrom("asdfas") // the test server always returns 10*e18 for balance and 10*e18 for rewards
-    err = node.Insert(m.Ctx, m.CurrentTx, boil.Infer())
-    if err != nil {
+    node := types.Node{
+      Address: "asdfas",
+    }
+    if err := m.CurrentTx.Create(&node).Error; err != nil {
       t.Fatal(err)
     }
 
@@ -209,8 +197,7 @@ func TestMain(t *testing.T) {
     }
   }) 
   
-  err = m.CurrentTx.Commit()
-  if err != nil {
+  if err = m.CurrentTx.Commit().Error; err != nil {
     t.Fatal(err)
   }
 

@@ -57,7 +57,7 @@ func CreateTestServer() {
 func CreateTestIndexer() *types.ChainflipIndexer {
   CreateTestServer()
   return &types.ChainflipIndexer{
-    "http://localhost:8080",
+    ApiUrl: "http://localhost:8080",
   }
 }
 
