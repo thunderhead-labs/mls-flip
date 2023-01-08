@@ -398,6 +398,14 @@ contract Burner {
       }
     }
 
+    function getAllBurns()
+        external
+        view
+        returns (burn_[] memory)
+    {
+        return burns;
+    }
+
     function subtract(uint a, uint b) 
       public 
       pure 
@@ -409,3 +417,4 @@ contract Burner {
       }
     }
 }
+
