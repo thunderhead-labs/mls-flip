@@ -4,12 +4,10 @@ go 1.18
 
 replace github.com/thunderhead-labs/stflip => ./stflip
 
-replace github.com/thunderhead-labs/mls v1.0.0 => ../MLS
-
 require (
 	github.com/centrifuge/go-substrate-rpc-client/v4 v4.0.0
 	github.com/ethereum/go-ethereum v1.10.16
-	github.com/thunderhead-labs/mls v1.0.0
+	github.com/thunderhead-labs/mls v0.0.0-20230102175541-f412baf7c3e5
 	github.com/urfave/cli/v2 v2.23.5
 	gorm.io/gorm v1.24.2
 )
