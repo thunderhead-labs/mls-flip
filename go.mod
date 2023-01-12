@@ -2,8 +2,6 @@ module github.com/thunderhead-labs/stflip
 
 go 1.18
 
-replace github.com/thunderhead-labs/stflip => ./stflip
-
 require (
 	github.com/centrifuge/go-substrate-rpc-client/v4 v4.0.0
 	github.com/ethereum/go-ethereum v1.10.16
