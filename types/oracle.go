@@ -5,6 +5,7 @@ import (
   "math"
   "bytes"
   "context"
+  "fmt"
 
   mTypes "github.com/thunderhead-labs/mls/types"
 
@@ -230,7 +231,10 @@ func (o *Oracle) GetBalances(h uint64) (*big.Int, error) {
       return nil, err
     }
 
-    if rewards.Cmp(big.NewInt(0)) < 0 {
+    o.MLS.Logger.Info(fmt.Sprintf("Node %s has balance %s and rewards %s", node.Address, nodeBalance, rewards))
+
+    // check if the balance is below 0
+    if rewards.Cmp(big.NewInt(0)) == -1 {
       balance.Add(balance, rewards)
     } else {
       f := new(big.Float).SetInt(rewards)

@@ -7,6 +7,7 @@ import (
   "bytes"
   "io/ioutil"
   "fmt"
+  "errors"
 )
 
 type ChainflipIndexer struct {
@@ -38,6 +39,12 @@ type JSONRPCResponse struct {
   Jsonrpc string `json:"jsonrpc"`
   Result any `json:"result"`
   Id int64 `json:"id"`
+  Error *JSONRPCError `json:"error"`
+}
+
+type JSONRPCError struct {
+  Code int64 `json:"code"`
+  Message string `json:"message"`
 }
 
 // jsonrpc response
@@ -92,6 +99,11 @@ func (c *ChainflipIndexer) GetBalance(address string, ethereumHeight int64, chai
     fmt.Println(string(body))
     fmt.Println("error unmarshalling jsonrpc response")
     return nil, nil, err
+  }
+
+  if jsonrpcResponse.Error != nil {
+    fmt.Println("error in jsonrpc response")
+    return nil, nil, errors.New(jsonrpcResponse.Error.Message)
   }
 
   // get the balance
