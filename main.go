@@ -56,6 +56,7 @@ func main() {
     },
     Name: "stflip",
     Usage: "stflip is a tool for managing the stflip protocol",
+    Version: "0.0.1",
     Commands: []*cli.Command{
       {
         Name: "start",
@@ -111,7 +112,7 @@ func main() {
                   continue
                 }
                 // insert into the database
-                _, err := db.Exec("INSERT INTO holder (address) VALUES (?)", address)
+                _, err := db.Exec("INSERT INTO holders (address) VALUES (?)", address)
                 if err != nil {
                   return err
                 }
@@ -152,7 +153,7 @@ func main() {
                   continue
                 }
                 // insert into the database
-                _, err := db.Exec("INSERT INTO node (address) VALUES (?)", address)
+                _, err := db.Exec("INSERT INTO nodes (address) VALUES (?)", address)
                 if err != nil {
                   return err
                 }
@@ -189,6 +190,8 @@ func start(configPath string) {
 
   mls := mTypes.NewMLS(ctx, config.MLSConfig, logger, minter, burner, oracle)
 
+  mls.CurrentTx = mls.DB.Begin()
+
   err = minter.Initialize(mls)
   if err != nil {
     logger.Fatal(err)
@@ -204,11 +207,9 @@ func start(configPath string) {
     log.Fatal(err)
   }
 
-  mls.Minter = minter
-  mls.Burner = burner
-  mls.Oracle = oracle
+  mls.CurrentTx.Commit()
 
-  // mls.InitializeState()
+  mls.InitializeState()
   mls.Start()
 }
 
