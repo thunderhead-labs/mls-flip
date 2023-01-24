@@ -95,7 +95,7 @@ func TestRebase(t *testing.T) {
 	}
 
 	amt := new(big.Int).Exp(big.NewInt(10), big.NewInt(18), nil)
-	amt.Mul(amt, big.NewInt(5))
+	amt.Mul(amt, big.NewInt(2))
 
 	_, err = m.MLSContract.Mint(auth, test.TestAddress, amt)
 	if err != nil {
@@ -158,9 +158,26 @@ func TestRebase(t *testing.T) {
 
 	bal, _ := m.Oracle.GetBalances(height)
 	expected.Add(expected, bal)
-	expected.Add(expected, amt)
 
-	if supply.Cmp(expected) != 1 {
+	if supply.String() != expected.String() {
+		pendingBurns, err := burner.TotalPendingBurns(nil)
+		if err != nil {
+			t.Fatal(err)
+		}
+
+		decimals := new(big.Int).Exp(big.NewInt(10), big.NewInt(18), nil)
+
+		pendingBurns.Div(pendingBurns, decimals)
+
+		outputBalance, err := flip.BalanceOf(nil, test.TestAddress)
+		if err != nil {
+			t.Fatal(err)
+		}
+
+		outputBalance.Div(outputBalance, decimals)
+
+		t.Logf("Pending burns %s. Output balance %s.", pendingBurns.String(), outputBalance.String())
+
 		t.Fatalf("Expected %s, got %s", expected.String(), supply.String())
 	}
 }
