@@ -102,7 +102,7 @@ func (r *Rebaser) Rebase(height uint64) error {
 
 	offChainBalance.Add(offChainBalance, pendingMints)
 
-	r.MLS.Logger.Info(fmt.Sprintf("Offchain balance: %s", offChainBalance.String()))
+	r.MLS.Logger.Info(fmt.Sprintf("Offchain balance: %s, Epoch %v", offChainBalance.String(), state.Epoch))
 
 	tx, err := r.RebaserContract.SetRebase(auth, big.NewInt(state.Epoch), offChainBalance)
 	if err != nil {

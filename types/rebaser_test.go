@@ -71,6 +71,11 @@ func TestRebase(t *testing.T) {
 		t.Fatal(err)
 	}
 
+	_, err = m.MLSContract.SetRebaser(auth, rebaserAddress)
+	if err != nil {
+		t.Fatal(err)
+	}
+
 	m.InitializeState()
 
 	m.CurrentTx = m.DB.Begin()
@@ -144,17 +149,18 @@ func TestRebase(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	factor, err := m.MLSContract.YamsScalingFactor(nil)
+	supply, err := m.MLSContract.YamsScalingFactor(nil)
 	if err != nil {
 		t.Fatal(err)
 	}
 
-	// (height*(10^18) - 10^18 + 10^18) * 10^24 / 10^18 = 10^6
-	expected := new(big.Int).Exp(big.NewInt(10), big.NewInt(18), nil)
-	expected.Mul(expected, big.NewInt(int64(height)))
-	expected.Mul(expected, new(big.Int).Exp(big.NewInt(10), big.NewInt(6), nil))
+	expected := big.NewInt(0)
 
-	if factor.Cmp(expected) != 0 {
-		t.Fatalf("Expected %v, got %v", expected, factor)
+	bal, _ := m.Oracle.GetBalances(height)
+	expected.Add(expected, bal)
+	expected.Add(expected, amt)
+
+	if supply.Cmp(expected) != 1 {
+		t.Fatalf("Expected %s, got %s", expected.String(), supply.String())
 	}
 }
