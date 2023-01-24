@@ -1,0 +1,139 @@
+package types
+
+import (
+	"context"
+	"math/big"
+	"testing"
+
+	"github.com/ethereum/go-ethereum/accounts/abi/bind"
+	"github.com/ethereum/go-ethereum/common"
+	"github.com/ethereum/go-ethereum/ethclient"
+
+	burnerContract "github.com/thunderhead-labs/stflip/contracts/burner"
+	erc20 "github.com/thunderhead-labs/stflip/contracts/erc20"
+	rebaserContract "github.com/thunderhead-labs/stflip/contracts/rebaser"
+
+	"github.com/thunderhead-labs/mls/test"
+)
+
+type FakeOracle struct {
+	Amount *big.Int
+}
+
+func (o *FakeOracle) GetBalances(height uint64) (*big.Int, error) {
+	return o.Amount, nil
+}
+
+// Create Rebaser contract
+func InitializeRebaserContracts(client *ethclient.Client, stflipAddress common.Address, burnerAddress common.Address, flipAddress common.Address) (common.Address, error) {
+	rebaserAddress, tx, _, err := rebaserContract.DeployRebaser(auth, client, stflipAddress, burnerAddress, flipAddress, test.TestAddress, test.TestAddress, test.TestAddress)
+	if err != nil {
+		return common.Address{}, err
+	}
+
+	_, err = bind.WaitDeployed(context.Background(), client, tx)
+	if err != nil {
+		return common.Address{}, err
+	}
+
+	return rebaserAddress, nil
+}
+
+func TestRebase(t *testing.T) {
+	m, err := test.CreateTestMLS(t, "test-rebase")
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	oracle := &FakeOracle{
+		Amount: new(big.Int).Exp(big.NewInt(10), big.NewInt(18), nil),
+	}
+	m.Oracle = oracle
+
+	flipAddress, burnerAddress, err := InitializeBurnerContracts(m.PrimaryNode, common.HexToAddress(m.Config.MLSAddress))
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	flip, err := erc20.NewErc20(flipAddress, m.PrimaryNode)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	burner, err := burnerContract.NewBurner(burnerAddress, m.PrimaryNode)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	rebaserAddress, err := InitializeRebaserContracts(m.PrimaryNode, common.HexToAddress(m.Config.MLSAddress), burnerAddress, flipAddress)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	m.InitializeState()
+
+	m.CurrentTx = m.DB.Begin()
+
+	rebaser := NewRebaser(&RebaserConfig{
+		RebaserAddress: rebaserAddress.Hex(),
+	})
+
+	err = rebaser.Initialize(m)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	_, err = m.MLSContract.SetBurner(auth, burnerAddress)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	_, err = m.MLSContract.Mint(auth, test.TestAddress, new(big.Int).Exp(big.NewInt(10), big.NewInt(24), nil))
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	tx, err := m.MLSContract.Approve(auth, burnerAddress, new(big.Int).Exp(big.NewInt(10), big.NewInt(24), nil))
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	_, err = bind.WaitMined(m.Ctx, m.PrimaryNode, tx)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	_, err = burner.Burn(auth, new(big.Int).Exp(big.NewInt(10), big.NewInt(18), nil))
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	tx, err = flip.Mint(auth, new(big.Int).Exp(big.NewInt(10), big.NewInt(18), nil))
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	_, err = bind.WaitMined(m.Ctx, m.PrimaryNode, tx)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	r, _ := m.PrimaryNode.TransactionReceipt(m.Ctx, tx.Hash())
+	height := r.BlockNumber.Uint64()
+
+	err = rebaser.Rebase(height)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	factor, err := m.MLSContract.YamsScalingFactor(nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// (10^18 - 10^18 + 10^18) * 10^24 / 10^18 = 10^6
+	expected := new(big.Int).Exp(big.NewInt(10), big.NewInt(6), nil)
+	if factor.Cmp(expected) != 0 {
+		t.Fatalf("Expected %v, got %v", expected, factor)
+	}
+}
