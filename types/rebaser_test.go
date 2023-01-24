@@ -14,15 +14,9 @@ import (
 	rebaserContract "github.com/thunderhead-labs/stflip/contracts/rebaser"
 
 	"github.com/thunderhead-labs/mls/test"
+	mTypes "github.com/thunderhead-labs/mls/types"
+	"github.com/thunderhead-labs/mls/utils"
 )
-
-type FakeOracle struct {
-	Amount *big.Int
-}
-
-func (o *FakeOracle) GetBalances(height uint64) (*big.Int, error) {
-	return o.Amount, nil
-}
 
 // Create Rebaser contract
 func InitializeRebaserContracts(client *ethclient.Client, stflipAddress common.Address, burnerAddress common.Address, flipAddress common.Address) (common.Address, error) {
@@ -45,10 +39,17 @@ func TestRebase(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	oracle := &FakeOracle{
-		Amount: new(big.Int).Exp(big.NewInt(10), big.NewInt(18), nil),
-	}
-	m.Oracle = oracle
+	m.Oracle = test.NewOracle(m, &test.OracleConfig{
+		CreatedPerBlock: new(big.Int).Exp(big.NewInt(10), big.NewInt(18), nil),
+	})
+
+	m.Burner = test.NewBurner(m, &test.BurnerConfig{
+		BurnedPerBlock: big.NewInt(0),
+	})
+
+	m.Minter = test.NewMinter(m, &test.MinterConfig{
+		MintedPerBlock: big.NewInt(0),
+	})
 
 	flipAddress, burnerAddress, err := InitializeBurnerContracts(m.PrimaryNode, common.HexToAddress(m.Config.MLSAddress))
 	if err != nil {
@@ -88,12 +89,15 @@ func TestRebase(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	_, err = m.MLSContract.Mint(auth, test.TestAddress, new(big.Int).Exp(big.NewInt(10), big.NewInt(24), nil))
+	amt := new(big.Int).Exp(big.NewInt(10), big.NewInt(18), nil)
+	amt.Mul(amt, big.NewInt(5))
+
+	_, err = m.MLSContract.Mint(auth, test.TestAddress, amt)
 	if err != nil {
 		t.Fatal(err)
 	}
 
-	tx, err := m.MLSContract.Approve(auth, burnerAddress, new(big.Int).Exp(big.NewInt(10), big.NewInt(24), nil))
+	tx, err := m.MLSContract.Approve(auth, burnerAddress, new(big.Int).Exp(big.NewInt(10), big.NewInt(18), nil))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -103,7 +107,21 @@ func TestRebase(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	_, err = burner.Burn(auth, new(big.Int).Exp(big.NewInt(10), big.NewInt(18), nil))
+	burnAmt := new(big.Int).Exp(big.NewInt(10), big.NewInt(18), nil)
+	amt.Sub(amt, burnAmt)
+	underlying := new(big.Int).Exp(big.NewInt(10), big.NewInt(6), nil)
+	underlying.Mul(underlying, amt)
+
+	var state mTypes.State
+	if err := m.CurrentTx.First(&state).Error; err != nil {
+		t.Fatal(err)
+	}
+	state.Underlying = utils.BigInt(*underlying)
+	if err = m.CurrentTx.Save(&state).Error; err != nil {
+		t.Fatal(err)
+	}
+
+	_, err = burner.Burn(auth, burnAmt)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -131,8 +149,11 @@ func TestRebase(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	// (10^18 - 10^18 + 10^18) * 10^24 / 10^18 = 10^6
-	expected := new(big.Int).Exp(big.NewInt(10), big.NewInt(6), nil)
+	// (height*(10^18) - 10^18 + 10^18) * 10^24 / 10^18 = 10^6
+	expected := new(big.Int).Exp(big.NewInt(10), big.NewInt(18), nil)
+	expected.Mul(expected, big.NewInt(int64(height)))
+	expected.Mul(expected, new(big.Int).Exp(big.NewInt(10), big.NewInt(6), nil))
+
 	if factor.Cmp(expected) != 0 {
 		t.Fatalf("Expected %v, got %v", expected, factor)
 	}
