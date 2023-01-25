@@ -1,4 +1,27 @@
-# Burn Contract
+# Contracts
+
+There are only two unique contracts to mls-flip
+
+## Rebaser
+
+The contract that creates the rebase factor based off the offchain balance.
+
+
+## Architecture
+
+```mermaid
+sequenceDiagram
+MLS-->Rebaser: Submits the balance of all the nodes, holders, EXCLUDING the output
+Rebaser-->Burner: Gets total burns
+Rebaser-->Output: Gets the balance of the output
+Rebaser-->stFLIP: SetRebase(epoch, rebase Calulation)
+```
+
+$$
+factor=\frac{(offChainBal-pendingBurns+outputBalance)\cdot internalDecimals}{underlying}
+$$
+
+## Burner
 
 This outlines the spec for the burn contract and its mechanics. This method allows the burn contract to have an `O(1)` complexity, which is needed as the contract needs to be gas efficient (its on ethereum).
 
