@@ -18,11 +18,12 @@ import (
 )
 
 type Config struct {
-	MLSConfig    *mTypes.MLSConfig   `json:"mls_config"`
-	BurnerConfig *types.BurnerConfig `json:"burner_config"`
-	MinterConfig *types.MinterConfig `json:"minter_config"`
-	OracleConfig *types.OracleConfig `json:"oracle_config"`
-	LoggerConfig *utils.LoggerConfig `json:"logger_config"`
+	MLSConfig     *mTypes.MLSConfig    `json:"mls_config"`
+	BurnerConfig  *types.BurnerConfig  `json:"burner_config"`
+	MinterConfig  *types.MinterConfig  `json:"minter_config"`
+	OracleConfig  *types.OracleConfig  `json:"oracle_config"`
+	RebaserConfig *types.RebaserConfig `json:"rebaser_config"`
+	LoggerConfig  *utils.LoggerConfig  `json:"logger_config"`
 }
 
 // load the MLS configuration from the path
@@ -186,9 +187,10 @@ func start(configPath string) {
 	minter := types.NewMinter(config.MinterConfig)
 	burner := types.NewBurner(config.BurnerConfig)
 	oracle := types.NewOracle(config.OracleConfig)
+	rebaser := types.NewRebaser(config.RebaserConfig)
 	logger := utils.NewLogger(config.LoggerConfig)
 
-	mls := mTypes.NewMLS(ctx, config.MLSConfig, logger, minter, burner, oracle)
+	mls := mTypes.NewMLS(ctx, config.MLSConfig, logger, minter, burner, oracle, rebaser)
 
 	mls.CurrentTx = mls.DB.Begin()
 
@@ -203,6 +205,11 @@ func start(configPath string) {
 	}
 
 	err = oracle.Initialize(mls)
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	err = rebaser.Initialize(mls)
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -223,7 +230,7 @@ func initialize(configPath string) {
 
 	logger := utils.NewLogger(config.LoggerConfig)
 
-	mls := mTypes.NewMLS(ctx, config.MLSConfig, logger, nil, nil, nil)
+	mls := mTypes.NewMLS(ctx, config.MLSConfig, logger, nil, nil, nil, nil)
 	mls.InitializeState()
 }
 
