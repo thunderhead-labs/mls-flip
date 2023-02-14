@@ -12,7 +12,7 @@ import (
 	rebaserContract "github.com/thunderhead-labs/stflip/contracts/rebaser"
 )
 
-const GasLimit = 400000
+const GasLimit = 500000
 
 type RebaserConfig struct {
 	RebaserAddress string `json:"rebaser_address"`
