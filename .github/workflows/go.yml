@@ -20,6 +20,7 @@ jobs:
       uses: DragonDmoney/setup-go@v1.0.0
       with:
         token: ${{ secrets.GITHUB_TOKEN }}
+        username: DragonDmoney
         go-version: 1.19
 
     - name: Build
