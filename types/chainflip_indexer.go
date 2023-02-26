@@ -7,7 +7,8 @@ import (
 	"fmt"
 	"io/ioutil"
 	"math/big"
-	"net/http"
+
+  "github.com/sethgrid/pester"
 )
 
 type ChainflipIndexer struct {
@@ -78,7 +79,7 @@ func (c *ChainflipIndexer) GetBalance(address string, ethereumHeight int64, chai
 		return nil, nil, err
 	}
 
-	resp, err := http.Post(jsonrpcUrl, "application/json", bytes.NewBuffer(payloadBytes))
+  resp, err := pester.Post(jsonrpcUrl, "application/json", bytes.NewBuffer(payloadBytes))
 	if err != nil {
 		fmt.Println("error sending jsonrpc request")
 		return nil, nil, err
