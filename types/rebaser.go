@@ -32,7 +32,7 @@ func NewRebaser(config *RebaserConfig) *Rebaser {
 
 func (r *Rebaser) Initialize(mls *types.MLS) error {
 	rebaserAddress := common.HexToAddress(r.Config.RebaserAddress)
-	rebaserContract, err := rebaserContract.NewRebaser(rebaserAddress, mls.PrimaryNode)
+	rebaserContract, err := rebaserContract.NewRebaser(rebaserAddress, mls.NodeAggregator)
 	if err != nil {
 		return err
 	}
@@ -140,14 +140,14 @@ Height %d
 Tx Hash %s`, state.Epoch, underlying.String(), pendingMints.String(), pendingBurns.String(), offChainBalance.String(), height, tx.Hash().Hex()))
 
 	// wait for transaction to be mined
-	_, err = bind.WaitMined(r.MLS.Ctx, r.MLS.PrimaryNode, tx)
+	_, err = bind.WaitMined(r.MLS.Ctx, r.MLS.NodeAggregator, tx)
 	if err != nil {
 		r.MLS.Logger.Info("Error waiting for rebase tx to be mined")
 		return err
 	}
 
 	// make sure the transaction was successful
-	receipt, err := r.MLS.PrimaryNode.TransactionReceipt(r.MLS.Ctx, tx.Hash())
+	receipt, err := r.MLS.NodeAggregator.TransactionReceipt(r.MLS.Ctx, tx.Hash())
 	if err != nil {
 		r.MLS.Logger.Info("Error getting rebase tx receipt")
 		return err

@@ -33,7 +33,7 @@ func NewBurner(config *BurnerConfig) *Burner {
 
 func (b *Burner) Initialize(mls *types.MLS) error {
 	burnerAddress := common.HexToAddress(b.Config.BurnerAddress)
-	burnerContract, err := burnerContract.NewBurner(burnerAddress, mls.PrimaryNode)
+	burnerContract, err := burnerContract.NewBurner(burnerAddress, mls.NodeAggregator)
 	if err != nil {
 		return err
 	}
@@ -96,7 +96,7 @@ func (b *Burner) ConfirmBurns(height uint64) (*big.Int, error) {
 	}
 
 	b.MLS.Logger.Info(fmt.Sprintf("querying for burns from %d to %d", state.Height, height))
-	logs, err := b.MLS.PrimaryNode.FilterLogs(b.MLS.Ctx, query)
+	logs, err := b.MLS.NodeAggregator.FilterLogs(b.MLS.Ctx, query)
 	if err != nil {
 		b.MLS.Logger.Fatal(err)
 	}

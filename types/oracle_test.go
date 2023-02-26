@@ -22,7 +22,7 @@ func TestGetBalances(t *testing.T) {
 
 	CreateTestServer()
 
-	flipAddress, _, err := InitializeBurnerContracts(m.PrimaryNode, common.HexToAddress(m.Config.MLSAddress))
+	flipAddress, _, err := InitializeBurnerContracts(m.NodeAggregator, common.HexToAddress(m.Config.MLSAddress))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -44,7 +44,7 @@ func TestGetBalances(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	_, err = bind.WaitMined(m.Ctx, m.PrimaryNode, tx)
+	_, err = bind.WaitMined(m.Ctx, m.NodeAggregator, tx)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -63,7 +63,7 @@ func TestGetBalances(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	latestBlock, err := m.PrimaryNode.BlockByNumber(m.Ctx, nil)
+	latestBlock, err := m.NodeAggregator.BlockByNumber(m.Ctx, nil)
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -7,18 +7,18 @@ import (
 
 	"github.com/ethereum/go-ethereum/accounts/abi/bind"
 	"github.com/ethereum/go-ethereum/common"
-	"github.com/ethereum/go-ethereum/ethclient"
 
 	burnerContract "github.com/thunderhead-labs/stflip/contracts/burner"
 	erc20Contract "github.com/thunderhead-labs/stflip/contracts/erc20"
 
 	"github.com/thunderhead-labs/mls/test"
+  "github.com/thunderhead-labs/mls/utils"
 )
 
 var auth, _ = test.GetTestAuth()
 
 // Create FLIP and Burner contracts
-func InitializeBurnerContracts(client *ethclient.Client, stflipAddress common.Address) (common.Address, common.Address, error) {
+func InitializeBurnerContracts(client *utils.Client, stflipAddress common.Address) (common.Address, common.Address, error) {
 	flipAddress, _, _, err := erc20Contract.DeployErc20(auth, client)
 	if err != nil {
 		return common.Address{}, common.Address{}, err
@@ -43,7 +43,7 @@ func TestConfirmBurns(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	_, burnerAddress, err := InitializeBurnerContracts(m.PrimaryNode, common.HexToAddress(m.Config.MLSAddress))
+	_, burnerAddress, err := InitializeBurnerContracts(m.NodeAggregator, common.HexToAddress(m.Config.MLSAddress))
 
 	m.InitializeState()
 
@@ -73,7 +73,7 @@ func TestConfirmBurns(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	_, err = bind.WaitMined(m.Ctx, m.PrimaryNode, tx)
+	_, err = bind.WaitMined(m.Ctx, m.NodeAggregator, tx)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -83,12 +83,12 @@ func TestConfirmBurns(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	_, err = bind.WaitMined(m.Ctx, m.PrimaryNode, tx)
+	_, err = bind.WaitMined(m.Ctx, m.NodeAggregator, tx)
 	if err != nil {
 		t.Fatal(err)
 	}
 
-	r, _ := m.PrimaryNode.TransactionReceipt(m.Ctx, tx.Hash())
+	r, _ := m.NodeAggregator.TransactionReceipt(m.Ctx, tx.Hash())
 	height := r.BlockNumber.Uint64()
 
 	err = burner.Validate(height)

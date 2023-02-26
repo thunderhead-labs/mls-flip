@@ -7,7 +7,6 @@ import (
 
 	"github.com/ethereum/go-ethereum/accounts/abi/bind"
 	"github.com/ethereum/go-ethereum/common"
-	"github.com/ethereum/go-ethereum/ethclient"
 
 	burnerContract "github.com/thunderhead-labs/stflip/contracts/burner"
 	erc20 "github.com/thunderhead-labs/stflip/contracts/erc20"
@@ -19,7 +18,7 @@ import (
 )
 
 // Create Rebaser contract
-func InitializeRebaserContracts(client *ethclient.Client, stflipAddress common.Address, burnerAddress common.Address, flipAddress common.Address) (common.Address, error) {
+func InitializeRebaserContracts(client *utils.Client, stflipAddress common.Address, burnerAddress common.Address, flipAddress common.Address) (common.Address, error) {
 	rebaserAddress, tx, _, err := rebaserContract.DeployRebaser(auth, client, stflipAddress, burnerAddress, flipAddress, test.TestAddress, test.TestAddress, test.TestAddress)
 	if err != nil {
 		return common.Address{}, err
@@ -51,22 +50,22 @@ func TestRebase(t *testing.T) {
 		MintedPerBlock: big.NewInt(0),
 	})
 
-	flipAddress, burnerAddress, err := InitializeBurnerContracts(m.PrimaryNode, common.HexToAddress(m.Config.MLSAddress))
+	flipAddress, burnerAddress, err := InitializeBurnerContracts(m.NodeAggregator, common.HexToAddress(m.Config.MLSAddress))
 	if err != nil {
 		t.Fatal(err)
 	}
 
-	flip, err := erc20.NewErc20(flipAddress, m.PrimaryNode)
+	flip, err := erc20.NewErc20(flipAddress, m.NodeAggregator)
 	if err != nil {
 		t.Fatal(err)
 	}
 
-	burner, err := burnerContract.NewBurner(burnerAddress, m.PrimaryNode)
+	burner, err := burnerContract.NewBurner(burnerAddress, m.NodeAggregator)
 	if err != nil {
 		t.Fatal(err)
 	}
 
-	rebaserAddress, err := InitializeRebaserContracts(m.PrimaryNode, common.HexToAddress(m.Config.MLSAddress), burnerAddress, flipAddress)
+	rebaserAddress, err := InitializeRebaserContracts(m.NodeAggregator, common.HexToAddress(m.Config.MLSAddress), burnerAddress, flipAddress)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -107,7 +106,7 @@ func TestRebase(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	_, err = bind.WaitMined(m.Ctx, m.PrimaryNode, tx)
+	_, err = bind.WaitMined(m.Ctx, m.NodeAggregator, tx)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -136,12 +135,12 @@ func TestRebase(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	_, err = bind.WaitMined(m.Ctx, m.PrimaryNode, tx)
+	_, err = bind.WaitMined(m.Ctx, m.NodeAggregator, tx)
 	if err != nil {
 		t.Fatal(err)
 	}
 
-	r, _ := m.PrimaryNode.TransactionReceipt(m.Ctx, tx.Hash())
+	r, _ := m.NodeAggregator.TransactionReceipt(m.Ctx, tx.Hash())
 	height := r.BlockNumber.Uint64()
 
 	err = rebaser.Rebase(height)

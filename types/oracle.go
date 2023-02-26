@@ -8,6 +8,7 @@ import (
 	"math/big"
 
 	mTypes "github.com/thunderhead-labs/mls/types"
+  "github.com/thunderhead-labs/mls/utils"
 
 	"github.com/centrifuge/go-substrate-rpc-client/v4"
 	"github.com/centrifuge/go-substrate-rpc-client/v4/scale"
@@ -17,7 +18,6 @@ import (
 
 	"github.com/ethereum/go-ethereum/accounts/abi/bind"
 	"github.com/ethereum/go-ethereum/common"
-	"github.com/ethereum/go-ethereum/ethclient"
 
 	"gorm.io/gorm"
 )
@@ -58,7 +58,7 @@ func (o *Oracle) Initialize(mls *mTypes.MLS) error {
 		return err
 	}
 
-	flip, err := erc20.NewErc20(common.HexToAddress(o.Config.FlipAddress), mls.PrimaryNode)
+	flip, err := erc20.NewErc20(common.HexToAddress(o.Config.FlipAddress), mls.NodeAggregator)
 	if err != nil {
 		return err
 	}
@@ -134,7 +134,7 @@ func getAverageBlockTime(rpc *gsrpc.SubstrateAPI) (float64, error) {
 	return averageBlockTime, nil
 }
 
-func getMatchingBlock(ctx context.Context, rpc *gsrpc.SubstrateAPI, eth *ethclient.Client, height int64) (int64, error) {
+func getMatchingBlock(ctx context.Context, rpc *gsrpc.SubstrateAPI, eth *utils.Client, height int64) (int64, error) {
 	block, err := eth.BlockByNumber(ctx, big.NewInt(height))
 	if err != nil {
 		return 0, err
@@ -218,7 +218,7 @@ func (o *Oracle) GetBalances(h uint64) (*big.Int, error) {
 		return nil, err
 	}
 
-	chainflipHeight, err := getMatchingBlock(o.MLS.Ctx, o.Node, o.MLS.PrimaryNode, int64(h))
+	chainflipHeight, err := getMatchingBlock(o.MLS.Ctx, o.Node, o.MLS.NodeAggregator, int64(h))
 	if err != nil {
 		o.MLS.Logger.Info("error getting matching block", err)
 		return nil, err

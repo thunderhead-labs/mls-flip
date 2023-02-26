@@ -33,12 +33,12 @@ func TestGetMints(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	_, err = bind.WaitMined(m.Ctx, m.PrimaryNode, tx)
+	_, err = bind.WaitMined(m.Ctx, m.NodeAggregator, tx)
 	if err != nil {
 		t.Fatal(err)
 	}
 
-	r, _ := m.PrimaryNode.TransactionReceipt(m.Ctx, tx.Hash())
+	r, _ := m.NodeAggregator.TransactionReceipt(m.Ctx, tx.Hash())
 	height := r.BlockNumber.Uint64()
 
 	err = minter.GetMints(height)
