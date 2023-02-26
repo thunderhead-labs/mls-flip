@@ -12,7 +12,7 @@ import (
 	erc20Contract "github.com/thunderhead-labs/stflip/contracts/erc20"
 
 	"github.com/thunderhead-labs/mls/test"
-  "github.com/thunderhead-labs/mls/utils"
+	"github.com/thunderhead-labs/mls/utils"
 )
 
 var auth, _ = test.GetTestAuth()

@@ -106,7 +106,7 @@ func (r *Rebaser) Rebase(height uint64) error {
 
 	r.MLS.Logger.Info(fmt.Sprintf("Offchain balance: %s, Epoch %v", offChainBalance.String(), state.Epoch))
 
-  auth.GasLimit = GasLimit
+	auth.GasLimit = GasLimit
 	tx, err := r.RebaserContract.SetRebase(auth, big.NewInt(state.Epoch), offChainBalance)
 	if err != nil {
 		r.MLS.Logger.Info("Error setting rebase")

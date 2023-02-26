@@ -8,7 +8,7 @@ import (
 	"math/big"
 
 	mTypes "github.com/thunderhead-labs/mls/types"
-  "github.com/thunderhead-labs/mls/utils"
+	"github.com/thunderhead-labs/mls/utils"
 
 	"github.com/centrifuge/go-substrate-rpc-client/v4"
 	"github.com/centrifuge/go-substrate-rpc-client/v4/scale"
