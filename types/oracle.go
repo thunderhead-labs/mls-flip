@@ -38,7 +38,8 @@ type Oracle struct {
 
 type Holder struct {
 	gorm.Model
-	Address string `gorm:"not null"`
+	Address    string `gorm:"not null"`
+	Settlement bool
 }
 
 type Node struct {
@@ -203,14 +204,21 @@ func (o *Oracle) GetBalances(h uint64) (*big.Int, error) {
 	}
 
 	for _, holder := range holders {
-		o.MLS.Logger.Info("Getting balance for holder", "holder", holder.Address)
 		holderBalance, err := o.FlipContract.BalanceOf(callOpts, common.HexToAddress(holder.Address))
 		if err != nil {
 			return nil, err
 		}
-		o.MLS.Logger.Info("Balance for holder", "holder", holder.Address, "balance", holderBalance)
+		o.MLS.Logger.Info(fmt.Sprintf("%s balance: %v", holder.Address, holderBalance))
+		if holder.Settlement {
+			f := new(big.Float).SetInt(holderBalance)
+			f = f.Mul(f, big.NewFloat(o.MLS.Config.RewardShare))
 
-		balance.Add(balance, holderBalance)
+			i, _ := f.Int(nil)
+
+			balance.Add(balance, i)
+		} else {
+			balance.Add(balance, holderBalance)
+		}
 	}
 
 	var nodes []Node

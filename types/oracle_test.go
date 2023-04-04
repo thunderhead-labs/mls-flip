@@ -49,10 +49,18 @@ func TestGetBalances(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	holder := Holder{
-		Address: test.TestAddress.Hex(),
+	holders := []Holder{
+		{
+			Address: test.TestAddress.Hex(),
+		},
+		{
+			Address:    test.TestAddress.Hex(),
+			Settlement: true,
+		},
 	}
-	if err := m.CurrentTx.Create(&holder).Error; err != nil {
+	m.Config.RewardShare = 0.5
+
+	if err := m.CurrentTx.Create(&holders).Error; err != nil {
 		t.Fatal(err)
 	}
 
@@ -75,8 +83,7 @@ func TestGetBalances(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	// balance should be 2e18
-	if balance.Cmp(new(big.Int).Mul(new(big.Int).Exp(big.NewInt(10), big.NewInt(18), nil), big.NewInt(2))) != 0 {
-		t.Fatal("balance != 2e18", balance)
+	if balance.Cmp(new(big.Int).Mul(new(big.Int).Exp(big.NewInt(10), big.NewInt(18), nil), big.NewInt(3))) != 0 {
+		t.Fatal("balance != 3e18", balance)
 	}
 }
