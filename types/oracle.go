@@ -23,9 +23,10 @@ import (
 )
 
 type OracleConfig struct {
-	ApiURL      string `json:"api_url"`
-	NodeURL     string `json:"node_url"`
-	FlipAddress string `json:"flip_address"`
+	ApiURL        string `json:"api_url"`
+	NodeURL       string `json:"node_url"`
+	FlipAddress   string `json:"flip_address"`
+	OutputAddress string `json:"output_address"`
 }
 
 type Oracle struct {
@@ -232,8 +233,15 @@ func (o *Oracle) GetBalances(h uint64) (*big.Int, error) {
 		return nil, err
 	}
 
+	var settlement string
+	for _, holder := range holders {
+		if holder.Settlement {
+			settlement = holder.Address
+		}
+	}
+
 	for _, node := range nodes {
-		nodeBalance, rewards, err := o.ChainflipIndexer.GetBalance(node.Address, height.Int64(), uint64(chainflipHeight))
+		nodeBalance, rewards, err := o.ChainflipIndexer.GetBalance(node.Address, height.Int64(), uint64(chainflipHeight), settlement, o.Config.OutputAddress)
 		if err != nil {
 			return nil, err
 		}

@@ -26,6 +26,8 @@ type GetBalancePayload struct {
 	Address         string `json:"address"`
 	EthereumHeight  int64  `json:"ethereum_height"`
 	ChainflipHeight uint64 `json:"chainflip_height"`
+	RewardAddress   string `json:"reward_address"`
+	StakeAddress    string `json:"stake_address"`
 }
 
 type JSONRPCRequest struct {
@@ -55,7 +57,7 @@ type GetBalanceResponse struct {
 	Rewards       *big.Int `json:"rewards"`
 }
 
-func (c *ChainflipIndexer) GetBalance(address string, ethereumHeight int64, chainflipHeight uint64) (*big.Int, *big.Int, error) {
+func (c *ChainflipIndexer) GetBalance(address string, ethereumHeight int64, chainflipHeight uint64, rewardAddress string, stakeAddress string) (*big.Int, *big.Int, error) {
 	// send and jsonrpc request to the chainflip indexer
 	jsonrpcUrl := c.ApiUrl + "/api/v1/jsonrpc"
 
@@ -63,6 +65,8 @@ func (c *ChainflipIndexer) GetBalance(address string, ethereumHeight int64, chai
 		Address:         address,
 		EthereumHeight:  ethereumHeight,
 		ChainflipHeight: chainflipHeight,
+		RewardAddress:   rewardAddress,
+		StakeAddress:    stakeAddress,
 	}
 
 	// create the jsonrpc request

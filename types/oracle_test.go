@@ -28,9 +28,10 @@ func TestGetBalances(t *testing.T) {
 	}
 
 	oracle := NewOracle(&OracleConfig{
-		NodeURL:     "wss://perseverance-rpc.chainflip.io",
-		ApiURL:      "http://localhost:8080",
-		FlipAddress: flipAddress.Hex(),
+		NodeURL:       "wss://perseverance-rpc.chainflip.io",
+		ApiURL:        "http://localhost:8080",
+		FlipAddress:   flipAddress.Hex(),
+		OutputAddress: "",
 	})
 
 	m.Oracle = oracle
