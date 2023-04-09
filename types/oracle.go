@@ -14,7 +14,7 @@ import (
 	"github.com/centrifuge/go-substrate-rpc-client/v4/scale"
 	substrateTypes "github.com/centrifuge/go-substrate-rpc-client/v4/types"
 
-	"github.com/thunderhead-labs/stflip/contracts/erc20"
+	"github.com/thunderhead-labs/mls-flip/contracts/erc20"
 
 	"github.com/ethereum/go-ethereum/accounts/abi/bind"
 	"github.com/ethereum/go-ethereum/common"

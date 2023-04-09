@@ -3,7 +3,7 @@
 # types
 
 ```go
-import "github.com/thunderhead-labs/stflip/types"
+import "github.com/thunderhead-labs/mls-flip/types"
 ```
 
 ## Index

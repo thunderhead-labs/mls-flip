@@ -12,7 +12,7 @@ import (
 	"github.com/thunderhead-labs/mls/types"
 	"github.com/thunderhead-labs/mls/utils"
 
-	burnerContract "github.com/thunderhead-labs/stflip/contracts/burner"
+	burnerContract "github.com/thunderhead-labs/mls-flip/contracts/burner"
 )
 
 type BurnerConfig struct {

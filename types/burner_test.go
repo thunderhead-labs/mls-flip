@@ -8,8 +8,8 @@ import (
 	"github.com/ethereum/go-ethereum/accounts/abi/bind"
 	"github.com/ethereum/go-ethereum/common"
 
-	burnerContract "github.com/thunderhead-labs/stflip/contracts/burner"
-	erc20Contract "github.com/thunderhead-labs/stflip/contracts/erc20"
+	burnerContract "github.com/thunderhead-labs/mls-flip/contracts/burner"
+	erc20Contract "github.com/thunderhead-labs/mls-flip/contracts/erc20"
 
 	"github.com/thunderhead-labs/mls/test"
 	"github.com/thunderhead-labs/mls/utils"

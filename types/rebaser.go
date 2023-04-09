@@ -9,7 +9,7 @@ import (
 
 	"github.com/thunderhead-labs/mls/types"
 
-	rebaserContract "github.com/thunderhead-labs/stflip/contracts/rebaser"
+	rebaserContract "github.com/thunderhead-labs/mls-flip/contracts/rebaser"
 )
 
 const GasLimit = 500000

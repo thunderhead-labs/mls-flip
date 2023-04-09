@@ -12,7 +12,7 @@ import (
 	mTypes "github.com/thunderhead-labs/mls/types"
 	"github.com/thunderhead-labs/mls/utils"
 
-	"github.com/thunderhead-labs/stflip/types"
+	"github.com/thunderhead-labs/mls-flip/types"
 
 	"github.com/urfave/cli/v2"
 )

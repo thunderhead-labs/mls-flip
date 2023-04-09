@@ -1,4 +1,4 @@
-module github.com/thunderhead-labs/stflip
+module github.com/thunderhead-labs/mls-flip
 
 go 1.18
 
