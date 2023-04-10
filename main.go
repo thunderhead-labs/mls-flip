@@ -57,7 +57,7 @@ func main() {
 		},
 		Name:    "stflip",
 		Usage:   "stflip is a tool for managing the stflip protocol",
-		Version: "0.0.2",
+		Version: "0.1.0",
 		Commands: []*cli.Command{
 			{
 				Name:  "start",
