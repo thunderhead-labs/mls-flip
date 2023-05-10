@@ -8,6 +8,9 @@ services:
     volumes:
       - "./config:/app/config"
     command: ["start", "--config", "config/config.json"]
+    networks:
+      - mls-flip-network
+
 
 
   prometheus:
@@ -24,13 +27,6 @@ services:
       - "--storage.tsdb.min-block-duration=2h"
       - "--storage.tsdb.max-block-duration=2h"
       - "--web.listen-address=0.0.0.0:9090"
-    networks:
-      - mls-flip-network
-
-  node-exporter:
-    image: prom/node-exporter:latest
-    container_name: node-exporter
-    restart: unless-stopped
     networks:
       - mls-flip-network
 
