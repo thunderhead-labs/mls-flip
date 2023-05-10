@@ -15,7 +15,7 @@ services:
 
   prometheus:
     image: prom/prometheus:latest
-    container_name: prometheus
+    container_name: mls-flip-prometheus
     user: root
     volumes:
       - ./prometheus.yaml:/etc/prometheus/prometheus.yml
