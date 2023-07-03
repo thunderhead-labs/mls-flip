@@ -1,17 +1,93 @@
 package types
 
 import (
+	"encoding/json"
+	"fmt"
+	"io/ioutil"
 	"math/big"
+	"net/http"
 	"testing"
 
 	"github.com/thunderhead-labs/mls/test"
 
-	"github.com/ethereum/go-ethereum/accounts/abi/bind"
-	"github.com/ethereum/go-ethereum/common"
+	"github.com/centrifuge/go-substrate-rpc-client/v4/types"
+	codec "github.com/centrifuge/go-substrate-rpc-client/v4/types/codec"
+
+	types1 "github.com/thunderhead-labs/mls-flip/chainflip/types"
 )
+
+type response struct {
+	Jsonrpc string `json:"jsonrpc"`
+	Result  string `json:"result"`
+	Id      int    `json:"id"`
+}
+
+func CreateNode(balance big.Int, url string, port int) error {
+	acc := types1.FlipAccount{
+		Balance: types.NewU128(balance),
+	}
+
+	res, err := codec.EncodeToHex(acc)
+	if err != nil {
+		return err
+	}
+
+	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
+		if r.Method != http.MethodPost {
+			http.Error(w, "Invalid request method", http.StatusMethodNotAllowed)
+			return
+		}
+
+		// read and print request body
+		var req map[string]interface{}
+		err := json.NewDecoder(r.Body).Decode(&req)
+		if err != nil {
+			http.Error(w, err.Error(), http.StatusBadRequest)
+			return
+		}
+		fmt.Println(req)
+
+		if req["method"] == "state_getMetadata" {
+			// open cf-meta.json and return it
+			f, err := ioutil.ReadFile("cf-meta.json")
+			if err != nil {
+				http.Error(w, err.Error(), http.StatusInternalServerError)
+				return
+			}
+
+			w.Header().Set("Content-Type", "application/json")
+			w.Write(f)
+		} else if req["method"] == "state_getStorage" {
+			resp := response{
+				Jsonrpc: "2.0",
+
+				Result: res,
+				Id:     1,
+			}
+
+			jsonData, err := json.Marshal(resp)
+			if err != nil {
+				http.Error(w, err.Error(), http.StatusInternalServerError)
+				return
+			}
+
+			w.Header().Set("Content-Type", "application/json")
+			w.Write(jsonData)
+		}
+	})
+
+	go http.ListenAndServe(fmt.Sprintf(":%v", port), nil)
+
+	return nil
+}
 
 func TestGetBalances(t *testing.T) {
 	m, err := test.CreateTestMLS(t, "test-get-balances")
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	err = CreateNode(*big.NewInt(1e18), "http://localhost", 8080)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -20,18 +96,8 @@ func TestGetBalances(t *testing.T) {
 
 	m.CurrentTx = m.DB.Begin()
 
-	CreateTestServer()
-
-	flipAddress, _, err := InitializeBurnerContracts(m.NodeAggregator, common.HexToAddress(m.Config.MLSAddress))
-	if err != nil {
-		t.Fatal(err)
-	}
-
 	oracle := NewOracle(&OracleConfig{
-		NodeURL:       "wss://perseverance-rpc.chainflip.io",
-		ApiURL:        "http://localhost:8080",
-		FlipAddress:   flipAddress.Hex(),
-		OutputAddress: "",
+		NodeURL: "http://localhost:8080",
 	})
 
 	m.Oracle = oracle
@@ -40,51 +106,27 @@ func TestGetBalances(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	tx, err := oracle.FlipContract.Mint(auth, new(big.Int).Exp(big.NewInt(10), big.NewInt(18), nil))
-	if err != nil {
-		t.Fatal(err)
-	}
-
-	_, err = bind.WaitMined(m.Ctx, m.NodeAggregator, tx)
-	if err != nil {
-		t.Fatal(err)
-	}
-
-	holders := []Holder{
-		{
-			Address: test.TestAddress.Hex(),
-		},
-		{
-			Address:    test.TestAddress.Hex(),
-			Settlement: true,
-		},
-	}
 	m.Config.RewardShare = 0.5
 
-	if err := m.CurrentTx.Create(&holders).Error; err != nil {
+	numNodes := 3
+
+	nodes := make([]Node, numNodes)
+	for i := 0; i < numNodes; i++ {
+		nodes[i] = Node{
+			Address: "cFHsUq1uK5opJudRDczhdPVj6LGoVTqYsfj71tbHfKsTB15js",
+		}
+	}
+
+	if err := m.CurrentTx.Create(&nodes).Error; err != nil {
 		t.Fatal(err)
 	}
 
-	node := Node{
-		Address: "asdfas",
-	}
-	if err := m.CurrentTx.Create(&node).Error; err != nil {
-		t.Fatal(err)
-	}
-
-	latestBlock, err := m.NodeAggregator.BlockByNumber(m.Ctx, nil)
+	balance, err := oracle.GetBalances(0)
 	if err != nil {
 		t.Fatal(err)
 	}
 
-	height := latestBlock.Number().Uint64()
-
-	balance, err := oracle.GetBalances(height)
-	if err != nil {
-		t.Fatal(err)
-	}
-
-	if balance.Cmp(new(big.Int).Mul(new(big.Int).Exp(big.NewInt(10), big.NewInt(18), nil), big.NewInt(3))) != 0 {
+	if balance.Cmp(new(big.Int).Mul(new(big.Int).Exp(big.NewInt(10), big.NewInt(18), nil), big.NewInt(int64(numNodes)))) != 0 {
 		t.Fatal("balance != 3e18", balance)
 	}
 }

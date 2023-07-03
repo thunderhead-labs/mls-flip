@@ -1,0 +1,3 @@
+[submodule "stflip-contracts"]
+	path = stflip-contracts
+	url = https://github.com/thunderhead-labs/stflip-contracts

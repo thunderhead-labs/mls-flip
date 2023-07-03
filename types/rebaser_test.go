@@ -19,12 +19,36 @@ import (
 
 // Create Rebaser contract
 func InitializeRebaserContracts(client *utils.Client, stflipAddress common.Address, burnerAddress common.Address, flipAddress common.Address) (common.Address, error) {
-	rebaserAddress, tx, _, err := rebaserContract.DeployRebaser(auth, client, stflipAddress, burnerAddress, flipAddress, test.TestAddress, test.TestAddress, test.TestAddress)
+	// rebaserAddress, tx, _, err := rebaserContract.DeployRebaser(auth, client, stflipAddress, burnerAddress, flipAddress, test.TestAddress, test.TestAddress, test.TestAddress)
+	rebaserAddress, tx, r, err := rebaserContract.DeployRebaser(auth, client)
 	if err != nil {
 		return common.Address{}, err
 	}
 
 	_, err = bind.WaitDeployed(context.Background(), client, tx)
+	if err != nil {
+		return common.Address{}, err
+	}
+
+	null := common.HexToAddress("0x0000000000000000000000000000000000000000")
+
+	addresses := [8]common.Address{
+		flipAddress,
+		burnerAddress,
+		null,
+		null,
+		null,
+		stflipAddress,
+		null,
+		null,
+	}
+
+	tx, err = r.Initialize(auth, addresses, big.NewInt(0), big.NewInt(1000000), big.NewInt(1000000), big.NewInt(0))
+	if err != nil {
+		return common.Address{}, err
+	}
+
+	_, err = bind.WaitMined(context.Background(), client, tx)
 	if err != nil {
 		return common.Address{}, err
 	}

@@ -12,35 +12,24 @@ import (
 
 	"github.com/centrifuge/go-substrate-rpc-client/v4"
 	"github.com/centrifuge/go-substrate-rpc-client/v4/scale"
+	"github.com/centrifuge/go-substrate-rpc-client/v4/types"
 	substrateTypes "github.com/centrifuge/go-substrate-rpc-client/v4/types"
 
-	"github.com/thunderhead-labs/mls-flip/contracts/erc20"
-
-	"github.com/ethereum/go-ethereum/accounts/abi/bind"
-	"github.com/ethereum/go-ethereum/common"
+	"github.com/vedhavyas/go-subkey/v2"
 
 	"gorm.io/gorm"
+
+	"github.com/thunderhead-labs/mls-flip/chainflip/flip"
 )
 
 type OracleConfig struct {
-	ApiURL        string `json:"api_url"`
-	NodeURL       string `json:"node_url"`
-	FlipAddress   string `json:"flip_address"`
-	OutputAddress string `json:"output_address"`
+	NodeURL string `json:"node_url"`
 }
 
 type Oracle struct {
-	MLS              *mTypes.MLS
-	Node             *gsrpc.SubstrateAPI
-	Config           *OracleConfig
-	FlipContract     *erc20.Erc20
-	ChainflipIndexer *ChainflipIndexer
-}
-
-type Holder struct {
-	gorm.Model
-	Address    string `gorm:"not null"`
-	Settlement bool
+	MLS    *mTypes.MLS
+	Node   *gsrpc.SubstrateAPI
+	Config *OracleConfig
 }
 
 type Node struct {
@@ -60,19 +49,8 @@ func (o *Oracle) Initialize(mls *mTypes.MLS) error {
 		return err
 	}
 
-	flip, err := erc20.NewErc20(common.HexToAddress(o.Config.FlipAddress), mls.NodeAggregator)
-	if err != nil {
-		return err
-	}
-
 	o.MLS = mls
 	o.Node = node
-	o.FlipContract = flip
-	o.ChainflipIndexer = NewChainflipIndexer(o.Config.ApiURL)
-
-	if err := o.MLS.CurrentTx.AutoMigrate(&Holder{}); err != nil {
-		return err
-	}
 
 	if err := o.MLS.CurrentTx.AutoMigrate(&Node{}); err != nil {
 		return err
@@ -189,78 +167,46 @@ func getMatchingBlock(ctx context.Context, rpc *gsrpc.SubstrateAPI, eth *utils.C
 }
 
 func (o *Oracle) GetBalances(h uint64) (*big.Int, error) {
-	height := big.NewInt(int64(h))
-
-	callOpts := &bind.CallOpts{
-		Pending:     false,
-		From:        common.Address{},
-		BlockNumber: height,
-		Context:     o.MLS.Ctx,
-	}
-	balance := new(big.Int)
-
-	var holders []Holder
-	if err := o.MLS.CurrentTx.Find(&holders).Error; err != nil {
-		return nil, err
-	}
-
-	for _, holder := range holders {
-		holderBalance, err := o.FlipContract.BalanceOf(callOpts, common.HexToAddress(holder.Address))
-		if err != nil {
-			return nil, err
-		}
-		o.MLS.Logger.Info(fmt.Sprintf("%s balance: %v", holder.Address, holderBalance))
-		if holder.Settlement {
-			f := new(big.Float).SetInt(holderBalance)
-			f = f.Mul(f, big.NewFloat(o.MLS.Config.RewardShare))
-
-			i, _ := f.Int(nil)
-
-			balance.Add(balance, i)
-		} else {
-			balance.Add(balance, holderBalance)
-		}
-	}
-
 	var nodes []Node
 	if err := o.MLS.CurrentTx.Find(&nodes).Error; err != nil {
 		return nil, err
 	}
 
-	chainflipHeight, err := getMatchingBlock(o.MLS.Ctx, o.Node, o.MLS.NodeAggregator, int64(h))
-	if err != nil {
-		o.MLS.Logger.Info("error getting matching block", err)
-		return nil, err
-	}
+	var hash types.Hash
+	if h == 0 {
+		hash = types.NewHash([]byte{})
+	} else {
+		chainflipHeight, err := getMatchingBlock(o.MLS.Ctx, o.Node, o.MLS.NodeAggregator, int64(h))
+		if err != nil {
+			o.MLS.Logger.Info("error getting matching block", err)
+			return nil, err
+		}
 
-	var settlement string
-	for _, holder := range holders {
-		if holder.Settlement {
-			settlement = holder.Address
+		hash, err = o.Node.RPC.Chain.GetBlockHash(uint64(chainflipHeight))
+		if err != nil {
+			return nil, err
 		}
 	}
 
+	balance := big.NewInt(0)
 	for _, node := range nodes {
-		nodeBalance, rewards, err := o.ChainflipIndexer.GetBalance(node.Address, height.Int64(), uint64(chainflipHeight), settlement, o.Config.OutputAddress)
+		o.MLS.Logger.Info(fmt.Sprintf("Getting balance for node %s", node.Address))
+		_, public, err := subkey.SS58Decode(node.Address)
 		if err != nil {
 			return nil, err
 		}
 
-		o.MLS.Logger.Info(fmt.Sprintf("Node %s has balance %s and rewards %s", node.Address, nodeBalance, rewards))
+		var key32 [32]byte
+		copy(key32[:], public)
 
-		// check if the balance is below 0
-		if rewards.Cmp(big.NewInt(0)) == -1 {
-			balance.Add(balance, rewards)
-		} else {
-			f := new(big.Float).SetInt(rewards)
-			f = f.Mul(f, big.NewFloat(o.MLS.Config.RewardShare))
-			// convert f back to big.Int
-			i, _ := f.Int(nil)
-
-			balance.Add(balance, i)
+		account, err := flip.GetAccount(o.Node.RPC.State, hash, key32)
+		if err != nil {
+			return nil, err
 		}
 
-		balance.Add(balance, nodeBalance)
+		o.MLS.Logger.Info(fmt.Sprintf("Node %s has balance %s", node.Address, account.Balance.Int.String()))
+
+		balance.Add(balance, account.Balance.Int)
 	}
 
 	o.MLS.Logger.Info("Total balance", "balance", balance)
