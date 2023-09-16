@@ -9,6 +9,7 @@ import (
 	"github.com/ethereum/go-ethereum/common"
 
 	burnerContract "github.com/thunderhead-labs/mls-flip/contracts/burner"
+	proxyContract "github.com/thunderhead-labs/mls-flip/contracts/erc1967proxy"
 	erc20 "github.com/thunderhead-labs/mls-flip/contracts/erc20"
 	rebaserContract "github.com/thunderhead-labs/mls-flip/contracts/rebaser"
 
@@ -19,13 +20,27 @@ import (
 
 // Create Rebaser contract
 func InitializeRebaserContracts(client *utils.Client, stflipAddress common.Address, burnerAddress common.Address, flipAddress common.Address) (common.Address, error) {
-	// rebaserAddress, tx, _, err := rebaserContract.DeployRebaser(auth, client, stflipAddress, burnerAddress, flipAddress, test.TestAddress, test.TestAddress, test.TestAddress)
-	rebaserAddress, tx, r, err := rebaserContract.DeployRebaser(auth, client)
+	rebaserAddress, tx, _, err := rebaserContract.DeployRebaser(auth, client)
 	if err != nil {
 		return common.Address{}, err
 	}
 
 	_, err = bind.WaitDeployed(context.Background(), client, tx)
+	if err != nil {
+		return common.Address{}, err
+	}
+
+	p, tx, _, err := proxyContract.DeployErc1967proxy(auth, client, rebaserAddress, []byte{})
+	if err != nil {
+		return common.Address{}, err
+	}
+
+	_, err = bind.WaitDeployed(context.Background(), client, tx)
+	if err != nil {
+		return common.Address{}, err
+	}
+
+	rebaser, err := rebaserContract.NewRebaser(p, client)
 	if err != nil {
 		return common.Address{}, err
 	}
@@ -43,7 +58,7 @@ func InitializeRebaserContracts(client *utils.Client, stflipAddress common.Addre
 		null,
 	}
 
-	tx, err = r.Initialize(auth, addresses, big.NewInt(0), big.NewInt(1000000), big.NewInt(1000000), big.NewInt(0))
+	tx, err = rebaser.Initialize(auth, addresses, big.NewInt(0), big.NewInt(1000000000), big.NewInt(1000000000), big.NewInt(0))
 	if err != nil {
 		return common.Address{}, err
 	}
