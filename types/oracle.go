@@ -166,10 +166,10 @@ func getMatchingBlock(ctx context.Context, rpc *gsrpc.SubstrateAPI, eth *utils.C
 	}
 }
 
-func (o *Oracle) GetBalances(h uint64) (*big.Int, error) {
+func (o *Oracle) GetBalances(h uint64) ([]*big.Int, []*substrateTypes.AccountID, error) {
 	var nodes []Node
 	if err := o.MLS.CurrentTx.Find(&nodes).Error; err != nil {
-		return nil, err
+		return nil, nil, err
 	}
 
 	var hash types.Hash
@@ -179,21 +179,22 @@ func (o *Oracle) GetBalances(h uint64) (*big.Int, error) {
 		chainflipHeight, err := getMatchingBlock(o.MLS.Ctx, o.Node, o.MLS.NodeAggregator, int64(h))
 		if err != nil {
 			o.MLS.Logger.Info("error getting matching block", err)
-			return nil, err
+			return nil, nil, err
 		}
 
 		hash, err = o.Node.RPC.Chain.GetBlockHash(uint64(chainflipHeight))
 		if err != nil {
-			return nil, err
+			return nil, nil, err
 		}
 	}
 
-	balance := big.NewInt(0)
+	addresses := []*substrateTypes.AccountID{}
+	balances := []*big.Int{}
 	for _, node := range nodes {
 		o.MLS.Logger.Info(fmt.Sprintf("Getting balance for node %s", node.Address))
 		_, public, err := subkey.SS58Decode(node.Address)
 		if err != nil {
-			return nil, err
+			return nil, nil, err
 		}
 
 		var key32 [32]byte
@@ -201,14 +202,21 @@ func (o *Oracle) GetBalances(h uint64) (*big.Int, error) {
 
 		account, err := flip.GetAccount(o.Node.RPC.State, hash, key32)
 		if err != nil {
-			return nil, err
+			return nil, nil, err
 		}
 
 		o.MLS.Logger.Info(fmt.Sprintf("Node %s has balance %s", node.Address, account.Balance.Int.String()))
 
-		balance.Add(balance, account.Balance.Int)
+		balances = append(balances, account.Balance.Int)
+
+		id, err := types.NewAccountID(public)
+		if err != nil {
+			return nil, nil, err
+		}
+
+		addresses = append(addresses, id)
 	}
 
-	o.MLS.Logger.Info("Total balance", "balance", balance)
-	return balance, nil
+	o.MLS.Logger.Info(fmt.Sprintf("Got balances for %d nodes", len(nodes)))
+	return balances, addresses, nil
 }

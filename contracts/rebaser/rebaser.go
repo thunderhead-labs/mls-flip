@@ -26,12 +26,13 @@ var (
 	_ = common.Big1
 	_ = types.BloomLookup
 	_ = event.NewSubscription
+	_ = abi.ConvertType
 )
 
 // RebaserMetaData contains all meta data concerning the Rebaser contract.
 var RebaserMetaData = &bind.MetaData{
-	ABI: "[{\"inputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"constructor\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"aprBps\",\"type\":\"uint256\"}],\"name\":\"Apr\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"amount\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"burn_id\",\"type\":\"uint256\"}],\"name\":\"Burn\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"address\",\"name\":\"feeRecipient\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"amount\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"bool\",\"name\":\"receivedFlip\",\"type\":\"bool\"}],\"name\":\"FeeClaim\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"uint8\",\"name\":\"version\",\"type\":\"uint8\"}],\"name\":\"Initialized\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"address\",\"name\":\"oldGov\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"address\",\"name\":\"newGov\",\"type\":\"address\"}],\"name\":\"NewGov\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"address\",\"name\":\"oldPendingGov\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"address\",\"name\":\"newPendingGov\",\"type\":\"address\"}],\"name\":\"NewPendingGov\",\"type\":\"event\"},{\"inputs\":[],\"name\":\"_acceptGov\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"pendingGov_\",\"type\":\"address\"}],\"name\":\"_setPendingGov\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"aprThresholdBps\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"amount\",\"type\":\"uint256\"}],\"name\":\"burnerDeposit\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"amount\",\"type\":\"uint256\"},{\"internalType\":\"bool\",\"name\":\"max\",\"type\":\"bool\"},{\"internalType\":\"bool\",\"name\":\"receiveFlip\",\"type\":\"bool\"}],\"name\":\"claimFee\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"feeBps\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"feeRecipient\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"flip\",\"outputs\":[{\"internalType\":\"contractIERC20\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"gov\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address[8]\",\"name\":\"addresses\",\"type\":\"address[8]\"},{\"internalType\":\"uint256\",\"name\":\"feeBps_\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"aprThresholdBps_\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"slashThresholdBps_\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"rebaseInterval_\",\"type\":\"uint256\"}],\"name\":\"initialize\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"lastRebaseTime\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"manager\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"pendingFee\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"pendingGov\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"epoch\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"stateChainBalance\",\"type\":\"uint256\"},{\"internalType\":\"bool\",\"name\":\"takeFee\",\"type\":\"bool\"}],\"name\":\"rebase\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"rebaseInterval\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint8\",\"name\":\"feeBps_\",\"type\":\"uint8\"}],\"name\":\"setFeeBps\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"feeRecipient_\",\"type\":\"address\"}],\"name\":\"setFeeRecipient\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"manager_\",\"type\":\"address\"}],\"name\":\"setManager\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"slashThresholdBps\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"stflip\",\"outputs\":[{\"internalType\":\"contractstFlip\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"wrappedBurnerProxy\",\"outputs\":[{\"internalType\":\"contractBurnerV1\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"wrappedMinterProxy\",\"outputs\":[{\"internalType\":\"contractMinterV1\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"wrappedOutputProxy\",\"outputs\":[{\"internalType\":\"contractOutputV1\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"}]",
-	Bin: "0x60806040523480156200001157600080fd5b50620000226200002860201b60201c565b620001d3565b600060019054906101000a900460ff16156200007b576040517f08c379a0000000000000000000000000000000000000000000000000000000008152600401620000729062000176565b60405180910390fd5b60ff801660008054906101000a900460ff1660ff161015620000ed5760ff6000806101000a81548160ff021916908360ff1602179055507f7f26b83ff96e1f2b6a682f133852f6798a09c465da95921460cefb384740249860ff604051620000e49190620001b6565b60405180910390a15b565b600082825260208201905092915050565b7f496e697469616c697a61626c653a20636f6e747261637420697320696e69746960008201527f616c697a696e6700000000000000000000000000000000000000000000000000602082015250565b60006200015e602783620000ef565b91506200016b8262000100565b604082019050919050565b6000602082019050818103600083015262000191816200014f565b9050919050565b600060ff82169050919050565b620001b08162000198565b82525050565b6000602082019050620001cd6000830184620001a5565b92915050565b612bba80620001e36000396000f3fe608060405234801561001057600080fd5b50600436106101585760003560e01c80634bda2e20116100c3578063cde4efa91161007c578063cde4efa91461035b578063d0ebdbe714610379578063d81b3a2b14610395578063ddf275c4146103b3578063e74b981b146103cf578063f025b209146103eb57610158565b80634bda2e20146102bf578063643090bc146102c957806373f03dff146102e75780637af548c11461030357806389edeb741461031f578063b8c8fb211461033d57610158565b806324a9d8531161011557806324a9d8531461020d578063252408101461022b5780632c35da8e146102495780633f6c17ad146102655780634690484014610283578063481c6a75146102a157610158565b8063034930461461015d57806304676e701461017957806310e481d51461019557806310fe237e146101b357806312d43a51146101d15780631924063e146101ef575b600080fd5b61017760048036038101906101729190611f19565b610409565b005b610193600480360381019061018e9190611f7f565b610581565b005b61019d61061e565b6040516101aa9190611fbb565b60405180910390f35b6101bb610624565b6040516101c89190612055565b60405180910390f35b6101d961064a565b6040516101e69190612091565b60405180910390f35b6101f7610670565b6040516102049190611fbb565b60405180910390f35b610215610676565b6040516102229190611fbb565b60405180910390f35b61023361067c565b6040516102409190612091565b60405180910390f35b610263600480360381019061025e91906120d3565b6106a2565b005b61026d610b38565b60405161027a9190611fbb565b60405180910390f35b61028b610b3e565b6040516102989190612091565b60405180910390f35b6102a9610b64565b6040516102b69190612091565b60405180910390f35b6102c7610b8a565b005b6102d1610d43565b6040516102de9190611fbb565b60405180910390f35b61030160048036038101906102fc919061217f565b610d49565b005b61031d600480360381019061031891906121e4565b610e7e565b005b61032761178a565b6040516103349190611fbb565b60405180910390f35b610345611790565b6040516103529190612258565b60405180910390f35b6103636117b6565b6040516103709190612294565b60405180910390f35b610393600480360381019061038e919061217f565b6117dc565b005b61039d6118b0565b6040516103aa91906122d0565b60405180910390f35b6103cd60048036038101906103c891906122eb565b6118d6565b005b6103e960048036038101906103e4919061217f565b611c5d565b005b6103f3611d31565b604051610400919061235f565b60405180910390f35b600360009054906101000a900473ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff163373ffffffffffffffffffffffffffffffffffffffff1614806104b25750600060029054906101000a900473ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff163373ffffffffffffffffffffffffffffffffffffffff16145b6104f1576040517f08c379a00000000000000000000000000000000000000000000000000000000081526004016104e8906123d7565b60405180910390fd5b600a60009054906101000a900473ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff1663b6b55f25826040518263ffffffff1660e01b815260040161054c9190611fbb565b600060405180830381600087803b15801561056657600080fd5b505af115801561057a573d6000803e3d6000fd5b5050505050565b600060029054906101000a900473ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff163373ffffffffffffffffffffffffffffffffffffffff1614610611576040517f08c379a000000000000000000000000000000000000000000000000000000000815260040161060890612443565b60405180910390fd5b8060ff1660048190555050565b60055481565b600c60009054906101000a900473ffffffffffffffffffffffffffffffffffffffff1681565b600060029054906101000a900473ffffffffffffffffffffffffffffffffffffffff1681565b60065481565b60045481565b600160009054906101000a900473ffffffffffffffffffffffffffffffffffffffff1681565b60008060019054906101000a900460ff161590508080156106d35750600160008054906101000a900460ff1660ff16105b8061070057506106e230611d57565b1580156106ff5750600160008054906101000a900460ff1660ff16145b5b61073f576040517f08c379a0000000000000000000000000000000000000000000000000000000008152600401610736906124d5565b60405180910390fd5b60016000806101000a81548160ff021916908360ff160217905550801561077c576001600060016101000a81548160ff0219169083151502179055505b856000600881106107905761078f6124f5565b5b6020020160208101906107a3919061217f565b600d60006101000a81548173ffffffffffffffffffffffffffffffffffffffff021916908373ffffffffffffffffffffffffffffffffffffffff160217905550856001600881106107f7576107f66124f5565b5b60200201602081019061080a919061217f565b600a60006101000a81548173ffffffffffffffffffffffffffffffffffffffff021916908373ffffffffffffffffffffffffffffffffffffffff1602179055508560026008811061085e5761085d6124f5565b5b602002016020810190610871919061217f565b600060026101000a81548173ffffffffffffffffffffffffffffffffffffffff021916908373ffffffffffffffffffffffffffffffffffffffff160217905550856003600881106108c5576108c46124f5565b5b6020020160208101906108d8919061217f565b600260006101000a81548173ffffffffffffffffffffffffffffffffffffffff021916908373ffffffffffffffffffffffffffffffffffffffff1602179055508560046008811061092c5761092b6124f5565b5b60200201602081019061093f919061217f565b600360006101000a81548173ffffffffffffffffffffffffffffffffffffffff021916908373ffffffffffffffffffffffffffffffffffffffff16021790555085600560088110610993576109926124f5565b5b6020020160208101906109a6919061217f565b600e60006101000a81548173ffffffffffffffffffffffffffffffffffffffff021916908373ffffffffffffffffffffffffffffffffffffffff160217905550856006600881106109fa576109f96124f5565b5b602002016020810190610a0d919061217f565b600b60006101000a81548173ffffffffffffffffffffffffffffffffffffffff021916908373ffffffffffffffffffffffffffffffffffffffff16021790555085600760088110610a6157610a606124f5565b5b602002016020810190610a74919061217f565b600c60006101000a81548173ffffffffffffffffffffffffffffffffffffffff021916908373ffffffffffffffffffffffffffffffffffffffff16021790555084600481905550826007819055508360058190555081600881905550426006819055508015610b305760008060016101000a81548160ff0219169083151502179055507f7f26b83ff96e1f2b6a682f133852f6798a09c465da95921460cefb38474024986001604051610b27919061255f565b60405180910390a15b505050505050565b60075481565b600260009054906101000a900473ffffffffffffffffffffffffffffffffffffffff1681565b600360009054906101000a900473ffffffffffffffffffffffffffffffffffffffff1681565b600160009054906101000a900473ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff163373ffffffffffffffffffffffffffffffffffffffff1614610c1a576040517f08c379a0000000000000000000000000000000000000000000000000000000008152600401610c11906125c6565b60405180910390fd5b60008060029054906101000a900473ffffffffffffffffffffffffffffffffffffffff169050600160009054906101000a900473ffffffffffffffffffffffffffffffffffffffff16600060026101000a81548173ffffffffffffffffffffffffffffffffffffffff021916908373ffffffffffffffffffffffffffffffffffffffff1602179055506000600160006101000a81548173ffffffffffffffffffffffffffffffffffffffff021916908373ffffffffffffffffffffffffffffffffffffffff1602179055507f1f14cfc03e486d23acee577b07bc0b3b23f4888c91fcdba5e0fef5a2549d552381600060029054906101000a900473ffffffffffffffffffffffffffffffffffffffff16604051610d389291906125e6565b60405180910390a150565b60095481565b600060029054906101000a900473ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff163373ffffffffffffffffffffffffffffffffffffffff1614610dd9576040517f08c379a0000000000000000000000000000000000000000000000000000000008152600401610dd090612443565b60405180910390fd5b6000600160009054906101000a900473ffffffffffffffffffffffffffffffffffffffff16905081600160006101000a81548173ffffffffffffffffffffffffffffffffffffffff021916908373ffffffffffffffffffffffffffffffffffffffff1602179055507f6163d5b9efd962645dd649e6e48a61bcb0f9df00997a2398b80d135a9ab0c61e8183604051610e729291906125e6565b60405180910390a15050565b600360009054906101000a900473ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff163373ffffffffffffffffffffffffffffffffffffffff161480610f275750600060029054906101000a900473ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff163373ffffffffffffffffffffffffffffffffffffffff16145b610f66576040517f08c379a0000000000000000000000000000000000000000000000000000000008152600401610f5d906123d7565b60405180910390fd5b600060065442610f76919061263e565b9050600854811015610fbd576040517f08c379a0000000000000000000000000000000000000000000000000000000008152600401610fb4906126be565b60405180910390fd5b6000600e60009054906101000a900473ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff166318160ddd6040518163ffffffff1660e01b8152600401602060405180830381865afa15801561102c573d6000803e3d6000fd5b505050506040513d601f19601f8201168201806040525081019061105091906126f3565b90506110a56040518060400160405280600e81526020017f63757272656e7420737570706c79000000000000000000000000000000000000815250670de0b6b3a76400008361109f919061274f565b83611d7a565b6000600a60009054906101000a900473ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff16635fc631026040518163ffffffff1660e01b8152600401602060405180830381865afa158015611114573d6000803e3d6000fd5b505050506040513d601f19601f8201168201806040525081019061113891906126f3565b905061118d6040518060400160405280600d81526020017f70656e64696e67204275726e7300000000000000000000000000000000000000815250670de0b6b3a764000083611187919061274f565b83611d7a565b6000600a60009054906101000a900473ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff1663b69ef8a86040518163ffffffff1660e01b8152600401602060405180830381865afa1580156111fc573d6000803e3d6000fd5b505050506040513d601f19601f8201168201806040525081019061122091906126f3565b600d60009054906101000a900473ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff166370a08231600b60009054906101000a900473ffffffffffffffffffffffffffffffffffffffff166040518263ffffffff1660e01b815260040161129d9190612091565b602060405180830381865afa1580156112ba573d6000803e3d6000fd5b505050506040513d601f19601f820116820180604052508101906112de91906126f3565b6112e89190612780565b905061133c6040518060400160405280600f81526020017f6f6e636861696e2062616c616e63650000000000000000000000000000000000815250670de0b6b3a764000083611337919061274f565b611e19565b600060095483838961134e9190612780565b611358919061263e565b611362919061263e565b90506113b76040518060400160405280600a81526020017f6e657720737570706c7900000000000000000000000000000000000000000000815250670de0b6b3a7640000836113b1919061274f565b83611d7a565b60008482111561153157655af3107a40006301e13380670de0b6b3a7640000886113e191906127b4565b6113eb919061274f565b670de0b6b3a76400008088670de0b6b3a76400008761140a91906127b4565b611414919061274f565b61141e919061263e565b61142891906127b4565b611432919061274f565b61143c919061274f565b905061147d6040518060400160405280600381526020017f415052000000000000000000000000000000000000000000000000000000000081525082611e19565b60055460018261148d9190612780565b106114cd576040517f08c379a00000000000000000000000000000000000000000000000000000000081526004016114c490612842565b60405180910390fd5b600115158715150361152c57600061271060045487856114ed919061263e565b6114f791906127b4565b611501919061274f565b905080600960008282546115159190612780565b925050819055508083611528919061263e565b9250505b61159b565b600754856127108461154391906127b4565b61154d919061274f565b61271061155a919061263e565b1061159a576040517f08c379a0000000000000000000000000000000000000000000000000000000008152600401611591906128d4565b60405180910390fd5b5b6000600e60009054906101000a900473ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff166397d63f936040518163ffffffff1660e01b8152600401602060405180830381865afa15801561160a573d6000803e3d6000fd5b505050506040513d601f19601f8201168201806040525081019061162e91906126f3565b600e60009054906101000a900473ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff166364dd48f56040518163ffffffff1660e01b8152600401602060405180830381865afa15801561169b573d6000803e3d6000fd5b505050506040513d601f19601f820116820180604052508101906116bf91906126f3565b846116ca91906127b4565b6116d4919061274f565b9050600e60009054906101000a900473ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff1663aacffefb8b836040518363ffffffff1660e01b81526004016117339291906128f4565b6020604051808303816000875af1158015611752573d6000803e3d6000fd5b505050506040513d601f19601f8201168201806040525081019061177691906126f3565b504260068190555050505050505050505050565b60085481565b600a60009054906101000a900473ffffffffffffffffffffffffffffffffffffffff1681565b600d60009054906101000a900473ffffffffffffffffffffffffffffffffffffffff1681565b600060029054906101000a900473ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff163373ffffffffffffffffffffffffffffffffffffffff161461186c576040517f08c379a000000000000000000000000000000000000000000000000000000000815260040161186390612443565b60405180910390fd5b80600360006101000a81548173ffffffffffffffffffffffffffffffffffffffff021916908373ffffffffffffffffffffffffffffffffffffffff16021790555050565b600b60009054906101000a900473ffffffffffffffffffffffffffffffffffffffff1681565b600360009054906101000a900473ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff163373ffffffffffffffffffffffffffffffffffffffff16148061197f5750600060029054906101000a900473ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff163373ffffffffffffffffffffffffffffffffffffffff16145b6119be576040517f08c379a00000000000000000000000000000000000000000000000000000000081526004016119b5906123d7565b60405180910390fd5b6001151582151514806119d357506009548311155b611a12576040517f08c379a0000000000000000000000000000000000000000000000000000000008152600401611a099061298f565b60405180910390fd5b600082611a1f5783611a23565b6009545b90506001151582151503611b1d57600d60009054906101000a900473ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff166323b872dd600b60009054906101000a900473ffffffffffffffffffffffffffffffffffffffff16600260009054906101000a900473ffffffffffffffffffffffffffffffffffffffff16846040518463ffffffff1660e01b8152600401611ad4939291906129af565b6020604051808303816000875af1158015611af3573d6000803e3d6000fd5b505050506040513d601f19601f82011682018060405250810190611b1791906129fb565b50611be1565b600c60009054906101000a900473ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff1663f46101a5600260009054906101000a900473ffffffffffffffffffffffffffffffffffffffff16836040518363ffffffff1660e01b8152600401611b9c929190612a28565b6020604051808303816000875af1158015611bbb573d6000803e3d6000fd5b505050506040513d601f19601f82011682018060405250810190611bdf91906129fb565b505b8060096000828254611bf3919061263e565b925050819055507f0c332e38abae0576b7c5163ef26a76335802d5a728e047c8d304b696e789a641600260009054906101000a900473ffffffffffffffffffffffffffffffffffffffff168284604051611c4f93929190612a60565b60405180910390a150505050565b600060029054906101000a900473ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff163373ffffffffffffffffffffffffffffffffffffffff1614611ced576040517f08c379a0000000000000000000000000000000000000000000000000000000008152600401611ce490612443565b60405180910390fd5b80600260006101000a81548173ffffffffffffffffffffffffffffffffffffffff021916908373ffffffffffffffffffffffffffffffffffffffff16021790555050565b600e60009054906101000a900473ffffffffffffffffffffffffffffffffffffffff1681565b6000808273ffffffffffffffffffffffffffffffffffffffff163b119050919050565b611e14838383604051602401611d9293929190612b16565b6040516020818303038152906040527f969cdd03000000000000000000000000000000000000000000000000000000007bffffffffffffffffffffffffffffffffffffffffffffffffffffffff19166020820180517bffffffffffffffffffffffffffffffffffffffffffffffffffffffff8381831617835250505050611eb5565b505050565b611eb18282604051602401611e2f929190612b54565b6040516020818303038152906040527f9710a9d0000000000000000000000000000000000000000000000000000000007bffffffffffffffffffffffffffffffffffffffffffffffffffffffff19166020820180517bffffffffffffffffffffffffffffffffffffffffffffffffffffffff8381831617835250505050611eb5565b5050565b60008151905060006a636f6e736f6c652e6c6f679050602083016000808483855afa5050505050565b600080fd5b6000819050919050565b611ef681611ee3565b8114611f0157600080fd5b50565b600081359050611f1381611eed565b92915050565b600060208284031215611f2f57611f2e611ede565b5b6000611f3d84828501611f04565b91505092915050565b600060ff82169050919050565b611f5c81611f46565b8114611f6757600080fd5b50565b600081359050611f7981611f53565b92915050565b600060208284031215611f9557611f94611ede565b5b6000611fa384828501611f6a565b91505092915050565b611fb581611ee3565b82525050565b6000602082019050611fd06000830184611fac565b92915050565b600073ffffffffffffffffffffffffffffffffffffffff82169050919050565b6000819050919050565b600061201b61201661201184611fd6565b611ff6565b611fd6565b9050919050565b600061202d82612000565b9050919050565b600061203f82612022565b9050919050565b61204f81612034565b82525050565b600060208201905061206a6000830184612046565b92915050565b600061207b82611fd6565b9050919050565b61208b81612070565b82525050565b60006020820190506120a66000830184612082565b92915050565b600080fd5b6000819050826020600802820111156120cd576120cc6120ac565b5b92915050565b600080600080600061018086880312156120f0576120ef611ede565b5b60006120fe888289016120b1565b95505061010061211088828901611f04565b94505061012061212288828901611f04565b93505061014061213488828901611f04565b92505061016061214688828901611f04565b9150509295509295909350565b61215c81612070565b811461216757600080fd5b50565b60008135905061217981612153565b92915050565b60006020828403121561219557612194611ede565b5b60006121a38482850161216a565b91505092915050565b60008115159050919050565b6121c1816121ac565b81146121cc57600080fd5b50565b6000813590506121de816121b8565b92915050565b6000806000606084860312156121fd576121fc611ede565b5b600061220b86828701611f04565b935050602061221c86828701611f04565b925050604061222d868287016121cf565b9150509250925092565b600061224282612022565b9050919050565b61225281612237565b82525050565b600060208201905061226d6000830184612249565b92915050565b600061227e82612022565b9050919050565b61228e81612273565b82525050565b60006020820190506122a96000830184612285565b92915050565b60006122ba82612022565b9050919050565b6122ca816122af565b82525050565b60006020820190506122e560008301846122c1565b92915050565b60008060006060848603121561230457612303611ede565b5b600061231286828701611f04565b9350506020612323868287016121cf565b9250506040612334868287016121cf565b9150509250925092565b600061234982612022565b9050919050565b6123598161233e565b82525050565b60006020820190506123746000830184612350565b92915050565b600082825260208201905092915050565b7f526562617365723a206e6f74206d616e61676572206f7220676f760000000000600082015250565b60006123c1601b8361237a565b91506123cc8261238b565b602082019050919050565b600060208201905081810360008301526123f0816123b4565b9050919050565b7f4f75747075743a206e6f7420676f760000000000000000000000000000000000600082015250565b600061242d600f8361237a565b9150612438826123f7565b602082019050919050565b6000602082019050818103600083015261245c81612420565b9050919050565b7f496e697469616c697a61626c653a20636f6e747261637420697320616c72656160008201527f647920696e697469616c697a6564000000000000000000000000000000000000602082015250565b60006124bf602e8361237a565b91506124ca82612463565b604082019050919050565b600060208201905081810360008301526124ee816124b2565b9050919050565b7f4e487b7100000000000000000000000000000000000000000000000000000000600052603260045260246000fd5b6000819050919050565b600061254961254461253f84612524565b611ff6565b611f46565b9050919050565b6125598161252e565b82525050565b60006020820190506125746000830184612550565b92915050565b7f2170656e64696e67000000000000000000000000000000000000000000000000600082015250565b60006125b060088361237a565b91506125bb8261257a565b602082019050919050565b600060208201905081810360008301526125df816125a3565b9050919050565b60006040820190506125fb6000830185612082565b6126086020830184612082565b9392505050565b7f4e487b7100000000000000000000000000000000000000000000000000000000600052601160045260246000fd5b600061264982611ee3565b915061265483611ee3565b925082820390508181111561266c5761266b61260f565b5b92915050565b7f526562617365723a2072656261736520746f6f20736f6f6e0000000000000000600082015250565b60006126a860188361237a565b91506126b382612672565b602082019050919050565b600060208201905081810360008301526126d78161269b565b9050919050565b6000815190506126ed81611eed565b92915050565b60006020828403121561270957612708611ede565b5b6000612717848285016126de565b91505092915050565b7f4e487b7100000000000000000000000000000000000000000000000000000000600052601260045260246000fd5b600061275a82611ee3565b915061276583611ee3565b92508261277557612774612720565b5b828204905092915050565b600061278b82611ee3565b915061279683611ee3565b92508282019050808211156127ae576127ad61260f565b5b92915050565b60006127bf82611ee3565b91506127ca83611ee3565b92508282026127d881611ee3565b915082820484148315176127ef576127ee61260f565b5b5092915050565b7f526562617365723a2061707220746f6f20686967680000000000000000000000600082015250565b600061282c60158361237a565b9150612837826127f6565b602082019050919050565b6000602082019050818103600083015261285b8161281f565b9050919050565b7f526562617365723a20737570706c7920646563726561736520746f6f2068696760008201527f6800000000000000000000000000000000000000000000000000000000000000602082015250565b60006128be60218361237a565b91506128c982612862565b604082019050919050565b600060208201905081810360008301526128ed816128b1565b9050919050565b60006040820190506129096000830185611fac565b6129166020830184611fac565b9392505050565b7f526562617365723a2066656520636c61696d207265717565737465642065786360008201527f656564732070656e64696e672066656573000000000000000000000000000000602082015250565b600061297960318361237a565b91506129848261291d565b604082019050919050565b600060208201905081810360008301526129a88161296c565b9050919050565b60006060820190506129c46000830186612082565b6129d16020830185612082565b6129de6040830184611fac565b949350505050565b6000815190506129f5816121b8565b92915050565b600060208284031215612a1157612a10611ede565b5b6000612a1f848285016129e6565b91505092915050565b6000604082019050612a3d6000830185612082565b612a4a6020830184611fac565b9392505050565b612a5a816121ac565b82525050565b6000606082019050612a756000830186612082565b612a826020830185611fac565b612a8f6040830184612a51565b949350505050565b600081519050919050565b60005b83811015612ac0578082015181840152602081019050612aa5565b60008484015250505050565b6000601f19601f8301169050919050565b6000612ae882612a97565b612af2818561237a565b9350612b02818560208601612aa2565b612b0b81612acc565b840191505092915050565b60006060820190508181036000830152612b308186612add565b9050612b3f6020830185611fac565b612b4c6040830184611fac565b949350505050565b60006040820190508181036000830152612b6e8185612add565b9050612b7d6020830184611fac565b939250505056fea26469706673582212205ea3a629ff0e66d3f150d71f3df2f23f332e538b1a75f3b1d8f6096bcd6d6c2e64736f6c63430008120033",
+	ABI: "[{\"inputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"constructor\"},{\"anonymous\":false,\"inputs\":[],\"name\":\"DefaultAdminDelayChangeCanceled\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"uint48\",\"name\":\"newDelay\",\"type\":\"uint48\"},{\"indexed\":false,\"internalType\":\"uint48\",\"name\":\"effectSchedule\",\"type\":\"uint48\"}],\"name\":\"DefaultAdminDelayChangeScheduled\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[],\"name\":\"DefaultAdminTransferCanceled\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"newAdmin\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"uint48\",\"name\":\"acceptSchedule\",\"type\":\"uint48\"}],\"name\":\"DefaultAdminTransferScheduled\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"address\",\"name\":\"feeRecipient\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"amount\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"bool\",\"name\":\"receivedFlip\",\"type\":\"bool\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"operatorId\",\"type\":\"uint256\"}],\"name\":\"FeeClaim\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"apr\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"feeIncrement\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"previousSupply\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"newSupply\",\"type\":\"uint256\"}],\"name\":\"GovRebase\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"uint8\",\"name\":\"version\",\"type\":\"uint8\"}],\"name\":\"Initialized\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"apr\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"feeIncrement\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"previousSupply\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"newSupply\",\"type\":\"uint256\"}],\"name\":\"RebaserRebase\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"bytes32\",\"name\":\"role\",\"type\":\"bytes32\"},{\"indexed\":true,\"internalType\":\"bytes32\",\"name\":\"previousAdminRole\",\"type\":\"bytes32\"},{\"indexed\":true,\"internalType\":\"bytes32\",\"name\":\"newAdminRole\",\"type\":\"bytes32\"}],\"name\":\"RoleAdminChanged\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"bytes32\",\"name\":\"role\",\"type\":\"bytes32\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"account\",\"type\":\"address\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"sender\",\"type\":\"address\"}],\"name\":\"RoleGranted\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"bytes32\",\"name\":\"role\",\"type\":\"bytes32\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"account\",\"type\":\"address\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"sender\",\"type\":\"address\"}],\"name\":\"RoleRevoked\",\"type\":\"event\"},{\"inputs\":[],\"name\":\"BURNER_ROLE\",\"outputs\":[{\"internalType\":\"bytes32\",\"name\":\"\",\"type\":\"bytes32\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"DEFAULT_ADMIN_ROLE\",\"outputs\":[{\"internalType\":\"bytes32\",\"name\":\"\",\"type\":\"bytes32\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"FEE_RECIPIENT_ROLE\",\"outputs\":[{\"internalType\":\"bytes32\",\"name\":\"\",\"type\":\"bytes32\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"GOVERNER_ROLE\",\"outputs\":[{\"internalType\":\"bytes32\",\"name\":\"\",\"type\":\"bytes32\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"MANAGER_ROLE\",\"outputs\":[{\"internalType\":\"bytes32\",\"name\":\"\",\"type\":\"bytes32\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"MINTER_ROLE\",\"outputs\":[{\"internalType\":\"bytes32\",\"name\":\"\",\"type\":\"bytes32\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"REBASER_ROLE\",\"outputs\":[{\"internalType\":\"bytes32\",\"name\":\"\",\"type\":\"bytes32\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"acceptDefaultAdminTransfer\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"aprThresholdBps\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"newAdmin\",\"type\":\"address\"}],\"name\":\"beginDefaultAdminTransfer\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"cancelDefaultAdminTransfer\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint48\",\"name\":\"newDelay\",\"type\":\"uint48\"}],\"name\":\"changeDefaultAdminDelay\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"amount\",\"type\":\"uint256\"},{\"internalType\":\"bool\",\"name\":\"max\",\"type\":\"bool\"},{\"internalType\":\"bool\",\"name\":\"receiveFlip\",\"type\":\"bool\"},{\"internalType\":\"uint256\",\"name\":\"operatorId\",\"type\":\"uint256\"}],\"name\":\"claimFee\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"amount\",\"type\":\"uint256\"},{\"internalType\":\"bool\",\"name\":\"max\",\"type\":\"bool\"},{\"internalType\":\"bool\",\"name\":\"receiveFlip\",\"type\":\"bool\"}],\"name\":\"claimServiceFee\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"defaultAdmin\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"defaultAdminDelay\",\"outputs\":[{\"internalType\":\"uint48\",\"name\":\"\",\"type\":\"uint48\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"defaultAdminDelayIncreaseWait\",\"outputs\":[{\"internalType\":\"uint48\",\"name\":\"\",\"type\":\"uint48\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"feeBps\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"flip\",\"outputs\":[{\"internalType\":\"contractIERC20\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes32\",\"name\":\"role\",\"type\":\"bytes32\"}],\"name\":\"getRoleAdmin\",\"outputs\":[{\"internalType\":\"bytes32\",\"name\":\"\",\"type\":\"bytes32\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes32\",\"name\":\"role\",\"type\":\"bytes32\"},{\"internalType\":\"address\",\"name\":\"account\",\"type\":\"address\"}],\"name\":\"grantRole\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes32\",\"name\":\"role\",\"type\":\"bytes32\"},{\"internalType\":\"address\",\"name\":\"account\",\"type\":\"address\"}],\"name\":\"hasRole\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address[8]\",\"name\":\"addresses\",\"type\":\"address[8]\"},{\"internalType\":\"uint256\",\"name\":\"feeBps_\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"aprThresholdBps_\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"slashThresholdBps_\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"rebaseInterval_\",\"type\":\"uint256\"}],\"name\":\"initialize\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"lastRebaseTime\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"name\":\"operators\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"rewards\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"pendingFee\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"slashCounter\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"owner\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"pendingDefaultAdmin\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"newAdmin\",\"type\":\"address\"},{\"internalType\":\"uint48\",\"name\":\"schedule\",\"type\":\"uint48\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"pendingDefaultAdminDelay\",\"outputs\":[{\"internalType\":\"uint48\",\"name\":\"newDelay\",\"type\":\"uint48\"},{\"internalType\":\"uint48\",\"name\":\"schedule\",\"type\":\"uint48\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"epoch\",\"type\":\"uint256\"},{\"internalType\":\"uint256[]\",\"name\":\"validatorBalances\",\"type\":\"uint256[]\"},{\"internalType\":\"bytes32[]\",\"name\":\"addresses\",\"type\":\"bytes32[]\"},{\"internalType\":\"bool\",\"name\":\"takeFee\",\"type\":\"bool\"}],\"name\":\"rebase\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"rebaseInterval\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes32\",\"name\":\"role\",\"type\":\"bytes32\"},{\"internalType\":\"address\",\"name\":\"account\",\"type\":\"address\"}],\"name\":\"renounceRole\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes32\",\"name\":\"role\",\"type\":\"bytes32\"},{\"internalType\":\"address\",\"name\":\"account\",\"type\":\"address\"}],\"name\":\"revokeRole\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"rollbackDefaultAdminDelay\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"servicePendingFee\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"aprThresholdBps_\",\"type\":\"uint256\"}],\"name\":\"setAprThresholdBps\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"feeBps_\",\"type\":\"uint256\"}],\"name\":\"setFeeBps\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"rebaseInterval_\",\"type\":\"uint256\"}],\"name\":\"setRebaseInterval\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"slashThresholdBps_\",\"type\":\"uint256\"}],\"name\":\"setSlashThresholdBps\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"slashThresholdBps\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"stflip\",\"outputs\":[{\"internalType\":\"contractstFlip\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes4\",\"name\":\"interfaceId\",\"type\":\"bytes4\"}],\"name\":\"supportsInterface\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"totalOperatorPendingFee\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"wrappedBurnerProxy\",\"outputs\":[{\"internalType\":\"contractBurnerV1\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"wrappedMinterProxy\",\"outputs\":[{\"internalType\":\"contractMinterV1\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"wrappedOutputProxy\",\"outputs\":[{\"internalType\":\"contractOutputV1\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"}]",
+	Bin: "0x60806040523480156200001157600080fd5b50620000226200002860201b60201c565b620001d3565b600060019054906101000a900460ff16156200007b576040517f08c379a0000000000000000000000000000000000000000000000000000000008152600401620000729062000176565b60405180910390fd5b60ff801660008054906101000a900460ff1660ff161015620000ed5760ff6000806101000a81548160ff021916908360ff1602179055507f7f26b83ff96e1f2b6a682f133852f6798a09c465da95921460cefb384740249860ff604051620000e49190620001b6565b60405180910390a15b565b600082825260208201905092915050565b7f496e697469616c697a61626c653a20636f6e747261637420697320696e69746960008201527f616c697a696e6700000000000000000000000000000000000000000000000000602082015250565b60006200015e602783620000ef565b91506200016b8262000100565b604082019050919050565b6000602082019050818103600083015262000191816200014f565b9050919050565b600060ff82169050919050565b620001b08162000198565b82525050565b6000602082019050620001cd6000830184620001a5565b92915050565b61523680620001e36000396000f3fe608060405234801561001057600080fd5b506004361061027f5760003560e01c806389edeb741161015c578063d547741f116100ce578063e82748ca11610087578063e82748ca14610710578063e83cbe391461072e578063ec87621c1461074c578063ef037fb91461076a578063f025b20914610786578063f063b32d146107a45761027f565b8063d547741f1461065e578063d602b9fd1461067a578063d81b3a2b14610684578063da04d2e0146106a2578063e28d4906146106c0578063e33b8975146106f25761027f565b8063b8c8fb2111610120578063b8c8fb21146105bd578063cc8463c8146105db578063cde4efa9146105f9578063cefc142914610617578063cf6eefb714610621578063d5391393146106405761027f565b806389edeb74146105145780638da5cb5b1461053257806391d1485414610550578063a1eda53c14610580578063a217fddf1461059f5761027f565b8063282c51f3116101f55780634754b7a1116101b95780634754b7a114610468578063634e93da14610484578063649a5ec7146104a057806372c27b62146104bc57806383eb70e5146104d857806384ef8ffc146104f65761027f565b8063282c51f3146103d85780632c35da8e146103f65780632f2ff15d1461041257806336568abe1461042e5780633f6c17ad1461044a5761027f565b806310e481d51161024757806310e481d51461031457806310fe237e146103325780631924063e14610350578063248a9ca31461036e57806324a9d8531461039e57806325837385146103bc5761027f565b806301ffc9a714610284578063022d63fb146102b4578063064d9d3d146102d25780630aa6220b146102ee578063109fc167146102f8575b600080fd5b61029e600480360381019061029991906135f9565b6107c0565b6040516102ab9190613641565b60405180910390f35b6102bc61083a565b6040516102c9919061367d565b60405180910390f35b6102ec60048036038101906102e791906136ce565b610845565b005b6102f661085d565b005b610312600480360381019061030d9190613727565b610875565b005b61031c610c69565b604051610329919061379d565b60405180910390f35b61033a610c6f565b6040516103479190613837565b60405180910390f35b610358610c95565b604051610365919061379d565b60405180910390f35b61038860048036038101906103839190613888565b610c9b565b60405161039591906138c4565b60405180910390f35b6103a6610cbb565b6040516103b3919061379d565b60405180910390f35b6103d660048036038101906103d191906136ce565b610cc1565b005b6103e0610cd9565b6040516103ed91906138c4565b60405180910390f35b610410600480360381019061040b9190613906565b610cfd565b005b61042c600480360381019061042791906139c4565b61117f565b005b610448600480360381019061044391906139c4565b6111d2565b005b6104526112e3565b60405161045f919061379d565b60405180910390f35b610482600480360381019061047d9190613a04565b6112e9565b005b61049e60048036038101906104999190613a57565b611550565b005b6104ba60048036038101906104b59190613ab0565b61156a565b005b6104d660048036038101906104d191906136ce565b611584565b005b6104e061159c565b6040516104ed91906138c4565b60405180910390f35b6104fe6115c0565b60405161050b9190613aec565b60405180910390f35b61051c6115ea565b604051610529919061379d565b60405180910390f35b61053a6115f0565b6040516105479190613aec565b60405180910390f35b61056a600480360381019061056591906139c4565b6115ff565b6040516105779190613641565b60405180910390f35b61058861166a565b604051610596929190613b07565b60405180910390f35b6105a76116ca565b6040516105b491906138c4565b60405180910390f35b6105c56116d1565b6040516105d29190613b51565b60405180910390f35b6105e36116f7565b6040516105f0919061367d565b60405180910390f35b610601611765565b60405161060e9190613b8d565b60405180910390f35b61061f61178b565b005b610629611818565b604051610637929190613ba8565b60405180910390f35b61064861185b565b60405161065591906138c4565b60405180910390f35b610678600480360381019061067391906139c4565b61187f565b005b6106826118d2565b005b61068c6118ea565b6040516106999190613bf2565b60405180910390f35b6106aa611910565b6040516106b791906138c4565b60405180910390f35b6106da60048036038101906106d591906136ce565b611934565b6040516106e993929190613c0d565b60405180910390f35b6106fa61195e565b604051610707919061379d565b60405180910390f35b610718611964565b60405161072591906138c4565b60405180910390f35b610736611988565b604051610743919061379d565b60405180910390f35b61075461198e565b60405161076191906138c4565b60405180910390f35b610784600480360381019061077f91906136ce565b6119b2565b005b61078e6119ca565b60405161079b9190613c65565b60405180910390f35b6107be60048036038101906107b99190613d36565b6119f0565b005b60007f31498786000000000000000000000000000000000000000000000000000000007bffffffffffffffffffffffffffffffffffffffffffffffffffffffff1916827bffffffffffffffffffffffffffffffffffffffffffffffffffffffff19161480610833575061083282611f22565b5b9050919050565b600062069780905090565b6000801b61085281611f9c565b8160ca819055505050565b6000801b61086a81611f9c565b610872611fb0565b50565b600080600060d5600085815260200190815260200160002060010154905060d160009054906101000a900473ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff1663e28d4906856040518263ffffffff1660e01b81526004016108ee919061379d565b600060405180830381865afa15801561090b573d6000803e3d6000fd5b505050506040513d6000823e3d601f19601f820116820180604052508101906109349190613f78565b90919293949596509091929394955090919293945090919293509091925090915080935081945050506001151586151514806109705750808711155b6109af576040517f08c379a00000000000000000000000000000000000000000000000000000000081526004016109a6906140cd565b60405180910390fd5b8173ffffffffffffffffffffffffffffffffffffffff163373ffffffffffffffffffffffffffffffffffffffff161480610a1457508273ffffffffffffffffffffffffffffffffffffffff163373ffffffffffffffffffffffffffffffffffffffff16145b610a53576040517f08c379a0000000000000000000000000000000000000000000000000000000008152600401610a4a9061415f565b60405180910390fd5b600086610a605787610a62565b815b90506001151586151503610b3a5760d360009054906101000a900473ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff166323b872dd60d160009054906101000a900473ffffffffffffffffffffffffffffffffffffffff1633846040518463ffffffff1660e01b8152600401610af19392919061417f565b6020604051808303816000875af1158015610b10573d6000803e3d6000fd5b505050506040513d601f19601f82011682018060405250810190610b3491906141b6565b50610bdc565b60d260009054906101000a900473ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff1663f46101a533836040518363ffffffff1660e01b8152600401610b979291906141e3565b6020604051808303816000875af1158015610bb6573d6000803e3d6000fd5b505050506040513d601f19601f82011682018060405250810190610bda91906141b6565b505b8060d560008781526020019081526020016000206001016000828254610c02919061423b565b925050819055508060cf6000828254610c1b919061423b565b925050819055507f170c902c4edcafb19ffe45aca96f240dcab1cc90c1f852ac1b9a8645bc105d0733828888604051610c57949392919061426f565b60405180910390a15050505050505050565b60ca5481565b60d260009054906101000a900473ffffffffffffffffffffffffffffffffffffffff1681565b60cb5481565b600060656000838152602001908152602001600020600101549050919050565b60c95481565b6000801b610cce81611f9c565b8160cc819055505050565b7f3c11d16cbaffd01df69ce1c404f6340ee057498f5f00246190ea54220576a84881565b60008060019054906101000a900460ff16159050808015610d2e5750600160008054906101000a900460ff1660ff16105b80610d5b5750610d3d30611fbd565b158015610d5a5750600160008054906101000a900460ff1660ff16145b5b610d9a576040517f08c379a0000000000000000000000000000000000000000000000000000000008152600401610d9190614326565b60405180910390fd5b60016000806101000a81548160ff021916908360ff1602179055508015610dd7576001600060016101000a81548160ff0219169083151502179055505b85600060088110610deb57610dea614346565b5b602002016020810190610dfe9190613a57565b60d360006101000a81548173ffffffffffffffffffffffffffffffffffffffff021916908373ffffffffffffffffffffffffffffffffffffffff16021790555085600160088110610e5257610e51614346565b5b602002016020810190610e659190613a57565b60d060006101000a81548173ffffffffffffffffffffffffffffffffffffffff021916908373ffffffffffffffffffffffffffffffffffffffff160217905550610ed6600087600260088110610ebe57610ebd614346565b5b602002016020810190610ed19190613a57565b611fe0565b610f267f241ecf16d79d0f8dbfb92cbc07fe17840425976cf0667f022fe9877caa831b0887600260088110610f0e57610f0d614346565b5b602002016020810190610f219190613a57565b61203d565b610f767f241ecf16d79d0f8dbfb92cbc07fe17840425976cf0667f022fe9877caa831b0887600460088110610f5e57610f5d614346565b5b602002016020810190610f719190613a57565b61203d565b610fc67fb6edeab710812f8917b946c63c63b900f456e6a1abea66a90b1f8277f035664b87600360088110610fae57610fad614346565b5b602002016020810190610fc19190613a57565b61203d565b85600560088110610fda57610fd9614346565b5b602002016020810190610fed9190613a57565b60d460006101000a81548173ffffffffffffffffffffffffffffffffffffffff021916908373ffffffffffffffffffffffffffffffffffffffff1602179055508560066008811061104157611040614346565b5b6020020160208101906110549190613a57565b60d160006101000a81548173ffffffffffffffffffffffffffffffffffffffff021916908373ffffffffffffffffffffffffffffffffffffffff160217905550856007600881106110a8576110a7614346565b5b6020020160208101906110bb9190613a57565b60d260006101000a81548173ffffffffffffffffffffffffffffffffffffffff021916908373ffffffffffffffffffffffffffffffffffffffff1602179055508460c9819055508260cc819055508360ca819055508160cd819055504260cb8190555080156111775760008060016101000a81548160ff0219169083151502179055507f7f26b83ff96e1f2b6a682f133852f6798a09c465da95921460cefb3847402498600160405161116e91906143bd565b60405180910390a15b505050505050565b6000801b82036111c4576040517f08c379a00000000000000000000000000000000000000000000000000000000081526004016111bb9061444a565b60405180910390fd5b6111ce828261210d565b5050565b6000801b8214801561121657506111e76115c0565b73ffffffffffffffffffffffffffffffffffffffff168173ffffffffffffffffffffffffffffffffffffffff16145b156112d557600080611226611818565b91509150600073ffffffffffffffffffffffffffffffffffffffff168273ffffffffffffffffffffffffffffffffffffffff1614801561126b575061126a8161212e565b5b801561127c575061127b81612143565b5b6112bb576040517f08c379a00000000000000000000000000000000000000000000000000000000081526004016112b2906144dc565b60405180910390fd5b609760146101000a81549065ffffffffffff021916905550505b6112df8282612157565b5050565b60cc5481565b7fb6edeab710812f8917b946c63c63b900f456e6a1abea66a90b1f8277f035664b61131381611f9c565b600115158315151480611328575060ce548411155b611367576040517f08c379a000000000000000000000000000000000000000000000000000000000815260040161135e906140cd565b60405180910390fd5b6000836113745784611378565b60ce545b905060011515831515036114505760d360009054906101000a900473ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff166323b872dd60d160009054906101000a900473ffffffffffffffffffffffffffffffffffffffff1633846040518463ffffffff1660e01b81526004016114079392919061417f565b6020604051808303816000875af1158015611426573d6000803e3d6000fd5b505050506040513d601f19601f8201168201806040525081019061144a91906141b6565b506114f2565b60d260009054906101000a900473ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff1663f46101a533836040518363ffffffff1660e01b81526004016114ad9291906141e3565b6020604051808303816000875af11580156114cc573d6000803e3d6000fd5b505050506040513d601f19601f820116820180604052508101906114f091906141b6565b505b8060ce6000828254611504919061423b565b925050819055507f170c902c4edcafb19ffe45aca96f240dcab1cc90c1f852ac1b9a8645bc105d0733828560006040516115419493929190614537565b60405180910390a15050505050565b6000801b61155d81611f9c565b611566826121da565b5050565b6000801b61157781611f9c565b61158082612255565b5050565b6000801b61159181611f9c565b8160c9819055505050565b7f5fde63b561377d1441afa201ff619faac2ff8fed70a7fbdbe7a5cb07768c0b7581565b6000609860009054906101000a900473ffffffffffffffffffffffffffffffffffffffff16905090565b60cd5481565b60006115fa6115c0565b905090565b60006065600084815260200190815260200160002060000160008373ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff16815260200190815260200160002060009054906101000a900460ff16905092915050565b6000806098601a9054906101000a900465ffffffffffff16905061168d8161212e565b801561169f575061169d81612143565b155b6116ab576000806116c2565b609860149054906101000a900465ffffffffffff16815b915091509091565b6000801b81565b60d060009054906101000a900473ffffffffffffffffffffffffffffffffffffffff1681565b6000806098601a9054906101000a900465ffffffffffff16905061171a8161212e565b801561172b575061172a81612143565b5b611749576097601a9054906101000a900465ffffffffffff1661175f565b609860149054906101000a900465ffffffffffff165b91505090565b60d360009054906101000a900473ffffffffffffffffffffffffffffffffffffffff1681565b6000611795611818565b5090508073ffffffffffffffffffffffffffffffffffffffff166117b76122bc565b73ffffffffffffffffffffffffffffffffffffffff161461180d576040517f08c379a0000000000000000000000000000000000000000000000000000000008152600401611804906145ee565b60405180910390fd5b6118156122c4565b50565b600080609760009054906101000a900473ffffffffffffffffffffffffffffffffffffffff16609760149054906101000a900465ffffffffffff16915091509091565b7f9f2df0fed2c77648de5860a4cc508cd0818c85b8b8a1ab4ceeef8d981c8956a681565b6000801b82036118c4576040517f08c379a00000000000000000000000000000000000000000000000000000000081526004016118bb90614680565b60405180910390fd5b6118ce828261238d565b5050565b6000801b6118df81611f9c565b6118e76123ae565b50565b60d160009054906101000a900473ffffffffffffffffffffffffffffffffffffffff1681565b7f704c992d358ec8f6051d88e5bd9f92457afedcbc3e2d110fcd019b5eda48e52e81565b60d56020528060005260406000206000915090508060000154908060010154908060020154905083565b60ce5481565b7fb6edeab710812f8917b946c63c63b900f456e6a1abea66a90b1f8277f035664b81565b60cf5481565b7f241ecf16d79d0f8dbfb92cbc07fe17840425976cf0667f022fe9877caa831b0881565b6000801b6119bf81611f9c565b8160cd819055505050565b60d460009054906101000a900473ffffffffffffffffffffffffffffffffffffffff1681565b7f241ecf16d79d0f8dbfb92cbc07fe17840425976cf0667f022fe9877caa831b08611a1a81611f9c565b600060cb5442611a2a919061423b565b905060cd54811015611a71576040517f08c379a0000000000000000000000000000000000000000000000000000000008152600401611a68906146ec565b60405180910390fd5b848490508787905014611ab9576040517f08c379a0000000000000000000000000000000000000000000000000000000008152600401611ab090614758565b60405180910390fd5b6000611ac888888888886123bb565b9050600060d460009054906101000a900473ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff166318160ddd6040518163ffffffff1660e01b8152600401602060405180830381865afa158015611b39573d6000803e3d6000fd5b505050506040513d601f19601f82011682018060405250810190611b5d9190614778565b9050600060d360009054906101000a900473ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff166370a0823160d160009054906101000a900473ffffffffffffffffffffffffffffffffffffffff166040518263ffffffff1660e01b8152600401611bde9190613aec565b602060405180830381865afa158015611bfb573d6000803e3d6000fd5b505050506040513d601f19601f82011682018060405250810190611c1f9190614778565b9050600060cf5460ce5460d060009054906101000a900473ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff16635fc631026040518163ffffffff1660e01b8152600401602060405180830381865afa158015611c96573d6000803e3d6000fd5b505050506040513d601f19601f82011682018060405250810190611cba9190614778565b8487611cc691906147a5565b611cd0919061423b565b611cda919061423b565b611ce4919061423b565b90506000611cf3868584612835565b9050600060d460009054906101000a900473ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff1663aacffefb8f60d460009054906101000a900473ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff166397d63f936040518163ffffffff1660e01b8152600401602060405180830381865afa158015611da3573d6000803e3d6000fd5b505050506040513d601f19601f82011682018060405250810190611dc79190614778565b60d460009054906101000a900473ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff166364dd48f56040518163ffffffff1660e01b8152600401602060405180830381865afa158015611e34573d6000803e3d6000fd5b505050506040513d601f19601f82011682018060405250810190611e589190614778565b87611e6391906147d9565b611e6d919061484a565b6040518363ffffffff1660e01b8152600401611e8a92919061487b565b6020604051808303816000875af1158015611ea9573d6000803e3d6000fd5b505050506040513d601f19601f82011682018060405250810190611ecd9190614778565b504260cb819055507f4bebbc153c41fda68c534243bcaa82e56806356863b729e66205708d51cf5cce82828786604051611f0a94939291906148a4565b60405180910390a15050505050505050505050505050565b60007f7965db0b000000000000000000000000000000000000000000000000000000007bffffffffffffffffffffffffffffffffffffffffffffffffffffffff1916827bffffffffffffffffffffffffffffffffffffffffffffffffffffffff19161480611f955750611f9482612987565b5b9050919050565b611fad81611fa86122bc565b6129f1565b50565b611fbb600080612a76565b565b6000808273ffffffffffffffffffffffffffffffffffffffff163b119050919050565b600060019054906101000a900460ff1661202f576040517f08c379a00000000000000000000000000000000000000000000000000000000081526004016120269061495b565b60405180910390fd5b6120398282612b66565b5050565b6000801b82036120ff57600073ffffffffffffffffffffffffffffffffffffffff166120676115c0565b73ffffffffffffffffffffffffffffffffffffffff16146120bd576040517f08c379a00000000000000000000000000000000000000000000000000000000081526004016120b4906149ed565b60405180910390fd5b80609860006101000a81548173ffffffffffffffffffffffffffffffffffffffff021916908373ffffffffffffffffffffffffffffffffffffffff1602179055505b6121098282612c5a565b5050565b61211682610c9b565b61211f81611f9c565b612129838361203d565b505050565b6000808265ffffffffffff1614159050919050565b6000428265ffffffffffff16109050919050565b61215f6122bc565b73ffffffffffffffffffffffffffffffffffffffff168173ffffffffffffffffffffffffffffffffffffffff16146121cc576040517f08c379a00000000000000000000000000000000000000000000000000000000081526004016121c390614a7f565b60405180910390fd5b6121d68282612d3b565b5050565b60006121e46116f7565b6121ed42612db8565b6121f79190614a9f565b90506122038282612e0d565b8173ffffffffffffffffffffffffffffffffffffffff167f3377dc44241e779dd06afab5b788a35ca5f3b778836e2990bdb26a2a4b2e5ed682604051612249919061367d565b60405180910390a25050565b600061226082612ec0565b61226942612db8565b6122739190614a9f565b905061227f8282612a76565b7ff1038c18cf84a56e432fdbfaf746924b7ea511dfe03a6506a0ceba4888788d9b82826040516122b0929190613b07565b60405180910390a15050565b600033905090565b6000806122cf611818565b915091506122dc8161212e565b80156122ed57506122ec81612143565b5b61232c576040517f08c379a000000000000000000000000000000000000000000000000000000000815260040161232390614b4b565b60405180910390fd5b6123406000801b61233b6115c0565b612d3b565b61234d6000801b8361203d565b609760006101000a81549073ffffffffffffffffffffffffffffffffffffffff0219169055609760146101000a81549065ffffffffffff02191690555050565b61239682610c9b565b61239f81611f9c565b6123a98383612d3b565b505050565b6123b9600080612e0d565b565b60008060008060d160009054906101000a900473ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff16631a4a7c616040518163ffffffff1660e01b8152600401602060405180830381865afa15801561242e573d6000803e3d6000fd5b505050506040513d601f19601f820116820180604052508101906124529190614778565b67ffffffffffffffff81111561246b5761246a613e08565b5b6040519080825280602002602001820160405280156124995781602001602082028036833780820191505090505b50905060d160009054906101000a900473ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff1663c8e7ec666040518163ffffffff1660e01b8152600401602060405180830381865afa158015612509573d6000803e3d6000fd5b505050506040513d601f19601f8201168201806040525081019061252d9190614b80565b8787604051602001612540929190614c22565b6040516020818303038152906040528051906020012014612596576040517f08c379a000000000000000000000000000000000000000000000000000000000815260040161258d90614cad565b60405180910390fd5b8686905089899050146125de576040517f08c379a00000000000000000000000000000000000000000000000000000000081526004016125d590614758565b60405180910390fd5b60005b898990508110156127435760d160009054906101000a900473ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff16639bdafcb389898481811061263d5761263c614346565b5b905060200201356040518263ffffffff1660e01b815260040161266091906138c4565b6040805180830381865afa15801561267c573d6000803e3d6000fd5b505050506040513d601f19601f820116820180604052508101906126a09190614ccd565b5080935050600083036126e8576040517f08c379a00000000000000000000000000000000000000000000000000000000081526004016126df90614d59565b60405180910390fd5b8989828181106126fb576126fa614346565b5b9050602002013582848151811061271557612714614346565b5b6020026020010181815161272991906147a5565b91508181525050808061273b90614d79565b9150506125e1565b50600191505b60d160009054906101000a900473ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff16631a4a7c616040518163ffffffff1660e01b8152600401602060405180830381865afa1580156127b6573d6000803e3d6000fd5b505050506040513d601f19601f820116820180604052508101906127da9190614778565b821015612826576128068183815181106127f7576127f6614346565b5b60200260200101518387612f1f565b8361281191906147a5565b9250818061281e90614d79565b925050612749565b82935050505095945050505050565b6000808383111561291257655af3107a40006301e13380670de0b6b3a76400008761286091906147d9565b61286a919061484a565b670de0b6b3a76400008087670de0b6b3a76400008861288991906147d9565b612893919061484a565b61289d919061423b565b6128a791906147d9565b6128b1919061484a565b6128bb919061484a565b905060ca546001826128cd91906147a5565b1061290d576040517f08c379a000000000000000000000000000000000000000000000000000000000815260040161290490614e0d565b60405180910390fd5b61297c565b60cc54846127108561292491906147d9565b61292e919061484a565b61271061293b919061423b565b1061297b576040517f08c379a000000000000000000000000000000000000000000000000000000000815260040161297290614e9f565b60405180910390fd5b5b809150509392505050565b60007f01ffc9a7000000000000000000000000000000000000000000000000000000007bffffffffffffffffffffffffffffffffffffffffffffffffffffffff1916827bffffffffffffffffffffffffffffffffffffffffffffffffffffffff1916149050919050565b6129fb82826115ff565b612a7257612a0881613229565b612a168360001c6020613256565b604051602001612a27929190614f9e565b6040516020818303038152906040526040517f08c379a0000000000000000000000000000000000000000000000000000000008152600401612a699190615011565b60405180910390fd5b5050565b60006098601a9054906101000a900465ffffffffffff169050612a988161212e565b15612b1757612aa681612143565b15612ae957609860149054906101000a900465ffffffffffff166097601a6101000a81548165ffffffffffff021916908365ffffffffffff160217905550612b16565b7f2b1fa2edafe6f7b9e97c1a9e0c3660e645beb2dcaa2d45bdbf9beaf5472e1ec560405160405180910390a15b5b82609860146101000a81548165ffffffffffff021916908365ffffffffffff160217905550816098601a6101000a81548165ffffffffffff021916908365ffffffffffff160217905550505050565b600060019054906101000a900460ff16612bb5576040517f08c379a0000000000000000000000000000000000000000000000000000000008152600401612bac9061495b565b60405180910390fd5b600073ffffffffffffffffffffffffffffffffffffffff168173ffffffffffffffffffffffffffffffffffffffff1603612c24576040517f08c379a0000000000000000000000000000000000000000000000000000000008152600401612c1b9061507f565b60405180910390fd5b816097601a6101000a81548165ffffffffffff021916908365ffffffffffff160217905550612c566000801b8261203d565b5050565b612c6482826115ff565b612d375760016065600084815260200190815260200160002060000160008373ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff16815260200190815260200160002060006101000a81548160ff021916908315150217905550612cdc6122bc565b73ffffffffffffffffffffffffffffffffffffffff168173ffffffffffffffffffffffffffffffffffffffff16837f2f8788117e7eff1d82e926ec794901d17c78024a50270940304540a733656f0d60405160405180910390a45b5050565b6000801b82148015612d7f5750612d506115c0565b73ffffffffffffffffffffffffffffffffffffffff168173ffffffffffffffffffffffffffffffffffffffff16145b15612daa57609860006101000a81549073ffffffffffffffffffffffffffffffffffffffff02191690555b612db48282613492565b5050565b600065ffffffffffff8016821115612e05576040517f08c379a0000000000000000000000000000000000000000000000000000000008152600401612dfc90615111565b60405180910390fd5b819050919050565b6000612e17611818565b91505082609760006101000a81548173ffffffffffffffffffffffffffffffffffffffff021916908373ffffffffffffffffffffffffffffffffffffffff16021790555081609760146101000a81548165ffffffffffff021916908365ffffffffffff160217905550612e898161212e565b15612ebb577f8886ebfc4259abdbc16601dd8fb5678e54878f47b3c34836cfc51154a960510960405160405180910390a15b505050565b600080612ecb6116f7565b90508065ffffffffffff168365ffffffffffff1611612ef5578281612ef09190615131565b612f17565b612f168365ffffffffffff16612f0961083a565b65ffffffffffff16613574565b5b915050919050565b600080600080600080600060d160009054906101000a900473ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff1663e28d49068a6040518263ffffffff1660e01b8152600401612f85919061379d565b600060405180830381865afa158015612fa2573d6000803e3d6000fd5b505050506040513d6000823e3d601f19601f82011682018060405250810190612fcb9190613f78565b909192509091509050508095508196508297508398505050505060d560008a8152602001908152602001600020600201548460d560008c8152602001908152602001600020600001548761301f91906147a5565b613029919061423b565b613033919061423b565b9050808a106131e057808a613048919061423b565b955060d560008a8152602001908152602001600020600201548611156131ad57600060d560008b815260200190815260200160002060020154146130c75760d560008a815260200190815260200160002060020154866130a8919061423b565b9550600060d560008b8152602001908152602001600020600201819055505b8560d560008b815260200190815260200160002060000160008282546130ed91906147a5565b9250508190555060011515881515036131a857612710828761310f91906147d9565b613119919061484a565b60d560008b8152602001908152602001600020600101600082825461313e91906147a5565b92505081905550612710838761315491906147d9565b61315e919061484a565b60ce600082825461316f91906147a5565b92505081905550612710828761318591906147d9565b61318f919061484a565b60cf60008282546131a091906147a5565b925050819055505b6131db565b8560d560008b815260200190815260200160002060020160008282546131d3919061423b565b925050819055505b613219565b89816131ec919061423b565b60d560008b8152602001908152602001600020600201600082825461321191906147a5565b925050819055505b8996505050505050509392505050565b606061324f8273ffffffffffffffffffffffffffffffffffffffff16601460ff16613256565b9050919050565b60606000600283600261326991906147d9565b61327391906147a5565b67ffffffffffffffff81111561328c5761328b613e08565b5b6040519080825280601f01601f1916602001820160405280156132be5781602001600182028036833780820191505090505b5090507f3000000000000000000000000000000000000000000000000000000000000000816000815181106132f6576132f5614346565b5b60200101907effffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff1916908160001a9053507f78000000000000000000000000000000000000000000000000000000000000008160018151811061335a57613359614346565b5b60200101907effffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff1916908160001a9053506000600184600261339a91906147d9565b6133a491906147a5565b90505b6001811115613444577f3031323334353637383961626364656600000000000000000000000000000000600f8616601081106133e6576133e5614346565b5b1a60f81b8282815181106133fd576133fc614346565b5b60200101907effffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff1916908160001a905350600485901c94508061343d9061516b565b90506133a7565b5060008414613488576040517f08c379a000000000000000000000000000000000000000000000000000000000815260040161347f906151e0565b60405180910390fd5b8091505092915050565b61349c82826115ff565b156135705760006065600084815260200190815260200160002060000160008373ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff16815260200190815260200160002060006101000a81548160ff0219169083151502179055506135156122bc565b73ffffffffffffffffffffffffffffffffffffffff168173ffffffffffffffffffffffffffffffffffffffff16837ff6391f5c32d9c69d2a47ea670b442974b53935d1edc7fd64eb21e047a839171b60405160405180910390a45b5050565b60008183106135835781613585565b825b905092915050565b6000604051905090565b600080fd5b600080fd5b60007fffffffff0000000000000000000000000000000000000000000000000000000082169050919050565b6135d6816135a1565b81146135e157600080fd5b50565b6000813590506135f3816135cd565b92915050565b60006020828403121561360f5761360e613597565b5b600061361d848285016135e4565b91505092915050565b60008115159050919050565b61363b81613626565b82525050565b60006020820190506136566000830184613632565b92915050565b600065ffffffffffff82169050919050565b6136778161365c565b82525050565b6000602082019050613692600083018461366e565b92915050565b6000819050919050565b6136ab81613698565b81146136b657600080fd5b50565b6000813590506136c8816136a2565b92915050565b6000602082840312156136e4576136e3613597565b5b60006136f2848285016136b9565b91505092915050565b61370481613626565b811461370f57600080fd5b50565b600081359050613721816136fb565b92915050565b6000806000806080858703121561374157613740613597565b5b600061374f878288016136b9565b945050602061376087828801613712565b935050604061377187828801613712565b9250506060613782878288016136b9565b91505092959194509250565b61379781613698565b82525050565b60006020820190506137b2600083018461378e565b92915050565b600073ffffffffffffffffffffffffffffffffffffffff82169050919050565b6000819050919050565b60006137fd6137f86137f3846137b8565b6137d8565b6137b8565b9050919050565b600061380f826137e2565b9050919050565b600061382182613804565b9050919050565b61383181613816565b82525050565b600060208201905061384c6000830184613828565b92915050565b6000819050919050565b61386581613852565b811461387057600080fd5b50565b6000813590506138828161385c565b92915050565b60006020828403121561389e5761389d613597565b5b60006138ac84828501613873565b91505092915050565b6138be81613852565b82525050565b60006020820190506138d960008301846138b5565b92915050565b600080fd5b600081905082602060080282011115613900576138ff6138df565b5b92915050565b6000806000806000610180868803121561392357613922613597565b5b6000613931888289016138e4565b955050610100613943888289016136b9565b945050610120613955888289016136b9565b935050610140613967888289016136b9565b925050610160613979888289016136b9565b9150509295509295909350565b6000613991826137b8565b9050919050565b6139a181613986565b81146139ac57600080fd5b50565b6000813590506139be81613998565b92915050565b600080604083850312156139db576139da613597565b5b60006139e985828601613873565b92505060206139fa858286016139af565b9150509250929050565b600080600060608486031215613a1d57613a1c613597565b5b6000613a2b868287016136b9565b9350506020613a3c86828701613712565b9250506040613a4d86828701613712565b9150509250925092565b600060208284031215613a6d57613a6c613597565b5b6000613a7b848285016139af565b91505092915050565b613a8d8161365c565b8114613a9857600080fd5b50565b600081359050613aaa81613a84565b92915050565b600060208284031215613ac657613ac5613597565b5b6000613ad484828501613a9b565b91505092915050565b613ae681613986565b82525050565b6000602082019050613b016000830184613add565b92915050565b6000604082019050613b1c600083018561366e565b613b29602083018461366e565b9392505050565b6000613b3b82613804565b9050919050565b613b4b81613b30565b82525050565b6000602082019050613b666000830184613b42565b92915050565b6000613b7782613804565b9050919050565b613b8781613b6c565b82525050565b6000602082019050613ba26000830184613b7e565b92915050565b6000604082019050613bbd6000830185613add565b613bca602083018461366e565b9392505050565b6000613bdc82613804565b9050919050565b613bec81613bd1565b82525050565b6000602082019050613c076000830184613be3565b92915050565b6000606082019050613c22600083018661378e565b613c2f602083018561378e565b613c3c604083018461378e565b949350505050565b6000613c4f82613804565b9050919050565b613c5f81613c44565b82525050565b6000602082019050613c7a6000830184613c56565b92915050565b600080fd5b600080fd5b60008083601f840112613ca057613c9f613c80565b5b8235905067ffffffffffffffff811115613cbd57613cbc613c85565b5b602083019150836020820283011115613cd957613cd86138df565b5b9250929050565b60008083601f840112613cf657613cf5613c80565b5b8235905067ffffffffffffffff811115613d1357613d12613c85565b5b602083019150836020820283011115613d2f57613d2e6138df565b5b9250929050565b60008060008060008060808789031215613d5357613d52613597565b5b6000613d6189828a016136b9565b965050602087013567ffffffffffffffff811115613d8257613d8161359c565b5b613d8e89828a01613c8a565b9550955050604087013567ffffffffffffffff811115613db157613db061359c565b5b613dbd89828a01613ce0565b93509350506060613dd089828a01613712565b9150509295509295509295565b600081519050613dec816136a2565b92915050565b600080fd5b6000601f19601f8301169050919050565b7f4e487b7100000000000000000000000000000000000000000000000000000000600052604160045260246000fd5b613e4082613df7565b810181811067ffffffffffffffff82111715613e5f57613e5e613e08565b5b80604052505050565b6000613e7261358d565b9050613e7e8282613e37565b919050565b600067ffffffffffffffff821115613e9e57613e9d613e08565b5b613ea782613df7565b9050602081019050919050565b60005b83811015613ed2578082015181840152602081019050613eb7565b60008484015250505050565b6000613ef1613eec84613e83565b613e68565b905082815260208101848484011115613f0d57613f0c613df2565b5b613f18848285613eb4565b509392505050565b600082601f830112613f3557613f34613c80565b5b8151613f45848260208601613ede565b91505092915050565b600081519050613f5d816136fb565b92915050565b600081519050613f7281613998565b92915050565b600080600080600080600080610100898b031215613f9957613f98613597565b5b6000613fa78b828c01613ddd565b9850506020613fb88b828c01613ddd565b9750506040613fc98b828c01613ddd565b9650506060613fda8b828c01613ddd565b955050608089015167ffffffffffffffff811115613ffb57613ffa61359c565b5b6140078b828c01613f20565b94505060a06140188b828c01613f4e565b93505060c06140298b828c01613f63565b92505060e061403a8b828c01613f63565b9150509295985092959890939650565b600082825260208201905092915050565b7f526562617365723a2066656520636c61696d207265717565737465642065786360008201527f656564732070656e64696e672066656573000000000000000000000000000000602082015250565b60006140b760318361404a565b91506140c28261405b565b604082019050919050565b600060208201905081810360008301526140e6816140aa565b9050919050565b7f526562617365723a206e6f742066656520726563697069656e74206f72206d6160008201527f6e61676572000000000000000000000000000000000000000000000000000000602082015250565b600061414960258361404a565b9150614154826140ed565b604082019050919050565b600060208201905081810360008301526141788161413c565b9050919050565b60006060820190506141946000830186613add565b6141a16020830185613add565b6141ae604083018461378e565b949350505050565b6000602082840312156141cc576141cb613597565b5b60006141da84828501613f4e565b91505092915050565b60006040820190506141f86000830185613add565b614205602083018461378e565b9392505050565b7f4e487b7100000000000000000000000000000000000000000000000000000000600052601160045260246000fd5b600061424682613698565b915061425183613698565b92508282039050818111156142695761426861420c565b5b92915050565b60006080820190506142846000830187613add565b614291602083018661378e565b61429e6040830185613632565b6142ab606083018461378e565b95945050505050565b7f496e697469616c697a61626c653a20636f6e747261637420697320616c72656160008201527f647920696e697469616c697a6564000000000000000000000000000000000000602082015250565b6000614310602e8361404a565b915061431b826142b4565b604082019050919050565b6000602082019050818103600083015261433f81614303565b9050919050565b7f4e487b7100000000000000000000000000000000000000000000000000000000600052603260045260246000fd5b6000819050919050565b600060ff82169050919050565b60006143a76143a261439d84614375565b6137d8565b61437f565b9050919050565b6143b78161438c565b82525050565b60006020820190506143d260008301846143ae565b92915050565b7f416363657373436f6e74726f6c3a2063616e2774206469726563746c7920677260008201527f616e742064656661756c742061646d696e20726f6c6500000000000000000000602082015250565b600061443460368361404a565b915061443f826143d8565b604082019050919050565b6000602082019050818103600083015261446381614427565b9050919050565b7f416363657373436f6e74726f6c3a206f6e6c792063616e2072656e6f756e636560008201527f20696e2074776f2064656c617965642073746570730000000000000000000000602082015250565b60006144c660358361404a565b91506144d18261446a565b604082019050919050565b600060208201905081810360008301526144f5816144b9565b9050919050565b6000819050919050565b600061452161451c614517846144fc565b6137d8565b613698565b9050919050565b61453181614506565b82525050565b600060808201905061454c6000830187613add565b614559602083018661378e565b6145666040830185613632565b6145736060830184614528565b95945050505050565b7f416363657373436f6e74726f6c3a2070656e64696e672061646d696e206d757360008201527f7420616363657074000000000000000000000000000000000000000000000000602082015250565b60006145d860288361404a565b91506145e38261457c565b604082019050919050565b60006020820190508181036000830152614607816145cb565b9050919050565b7f416363657373436f6e74726f6c3a2063616e2774206469726563746c7920726560008201527f766f6b652064656661756c742061646d696e20726f6c65000000000000000000602082015250565b600061466a60378361404a565b91506146758261460e565b604082019050919050565b600060208201905081810360008301526146998161465d565b9050919050565b7f526562617365723a2072656261736520746f6f20736f6f6e0000000000000000600082015250565b60006146d660188361404a565b91506146e1826146a0565b602082019050919050565b60006020820190508181036000830152614705816146c9565b9050919050565b7f526562617365723a206c656e677468206d69736d617463680000000000000000600082015250565b600061474260188361404a565b915061474d8261470c565b602082019050919050565b6000602082019050818103600083015261477181614735565b9050919050565b60006020828403121561478e5761478d613597565b5b600061479c84828501613ddd565b91505092915050565b60006147b082613698565b91506147bb83613698565b92508282019050808211156147d3576147d261420c565b5b92915050565b60006147e482613698565b91506147ef83613698565b92508282026147fd81613698565b915082820484148315176148145761481361420c565b5b5092915050565b7f4e487b7100000000000000000000000000000000000000000000000000000000600052601260045260246000fd5b600061485582613698565b915061486083613698565b9250826148705761486f61481b565b5b828204905092915050565b6000604082019050614890600083018561378e565b61489d602083018461378e565b9392505050565b60006080820190506148b9600083018761378e565b6148c6602083018661378e565b6148d3604083018561378e565b6148e0606083018461378e565b95945050505050565b7f496e697469616c697a61626c653a20636f6e7472616374206973206e6f74206960008201527f6e697469616c697a696e67000000000000000000000000000000000000000000602082015250565b6000614945602b8361404a565b9150614950826148e9565b604082019050919050565b6000602082019050818103600083015261497481614938565b9050919050565b7f416363657373436f6e74726f6c3a2064656661756c742061646d696e20616c7260008201527f65616479206772616e7465640000000000000000000000000000000000000000602082015250565b60006149d7602c8361404a565b91506149e28261497b565b604082019050919050565b60006020820190508181036000830152614a06816149ca565b9050919050565b7f416363657373436f6e74726f6c3a2063616e206f6e6c792072656e6f756e636560008201527f20726f6c657320666f722073656c660000000000000000000000000000000000602082015250565b6000614a69602f8361404a565b9150614a7482614a0d565b604082019050919050565b60006020820190508181036000830152614a9881614a5c565b9050919050565b6000614aaa8261365c565b9150614ab58361365c565b9250828201905065ffffffffffff811115614ad357614ad261420c565b5b92915050565b7f416363657373436f6e74726f6c3a207472616e736665722064656c6179206e6f60008201527f7420706173736564000000000000000000000000000000000000000000000000602082015250565b6000614b3560288361404a565b9150614b4082614ad9565b604082019050919050565b60006020820190508181036000830152614b6481614b28565b9050919050565b600081519050614b7a8161385c565b92915050565b600060208284031215614b9657614b95613597565b5b6000614ba484828501614b6b565b91505092915050565b600081905092915050565b600080fd5b82818337505050565b6000614bd28385614bad565b93507f07ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff831115614c0557614c04614bb8565b5b602083029250614c16838584614bbd565b82840190509392505050565b6000614c2f828486614bc6565b91508190509392505050565b7f526562617365723a2076616c696461746f722061646472657373657320646f2060008201527f6e6f74206d617463680000000000000000000000000000000000000000000000602082015250565b6000614c9760298361404a565b9150614ca282614c3b565b604082019050919050565b60006020820190508181036000830152614cc681614c8a565b9050919050565b60008060408385031215614ce457614ce3613597565b5b6000614cf285828601613ddd565b9250506020614d0385828601613f4e565b9150509250929050565b7f526562617365723a2076616c696461746f72206e6f7420616464656400000000600082015250565b6000614d43601c8361404a565b9150614d4e82614d0d565b602082019050919050565b60006020820190508181036000830152614d7281614d36565b9050919050565b6000614d8482613698565b91507fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff8203614db657614db561420c565b5b600182019050919050565b7f526562617365723a2061707220746f6f20686967680000000000000000000000600082015250565b6000614df760158361404a565b9150614e0282614dc1565b602082019050919050565b60006020820190508181036000830152614e2681614dea565b9050919050565b7f526562617365723a20737570706c7920646563726561736520746f6f2068696760008201527f6800000000000000000000000000000000000000000000000000000000000000602082015250565b6000614e8960218361404a565b9150614e9482614e2d565b604082019050919050565b60006020820190508181036000830152614eb881614e7c565b9050919050565b600081905092915050565b7f416363657373436f6e74726f6c3a206163636f756e7420000000000000000000600082015250565b6000614f00601783614ebf565b9150614f0b82614eca565b601782019050919050565b600081519050919050565b6000614f2c82614f16565b614f368185614ebf565b9350614f46818560208601613eb4565b80840191505092915050565b7f206973206d697373696e6720726f6c6520000000000000000000000000000000600082015250565b6000614f88601183614ebf565b9150614f9382614f52565b601182019050919050565b6000614fa982614ef3565b9150614fb58285614f21565b9150614fc082614f7b565b9150614fcc8284614f21565b91508190509392505050565b6000614fe382614f16565b614fed818561404a565b9350614ffd818560208601613eb4565b61500681613df7565b840191505092915050565b6000602082019050818103600083015261502b8184614fd8565b905092915050565b7f416363657373436f6e74726f6c3a20302064656661756c742061646d696e0000600082015250565b6000615069601e8361404a565b915061507482615033565b602082019050919050565b600060208201905081810360008301526150988161505c565b9050919050565b7f53616665436173743a2076616c756520646f65736e27742066697420696e203460008201527f3820626974730000000000000000000000000000000000000000000000000000602082015250565b60006150fb60268361404a565b91506151068261509f565b604082019050919050565b6000602082019050818103600083015261512a816150ee565b9050919050565b600061513c8261365c565b91506151478361365c565b9250828203905065ffffffffffff8111156151655761516461420c565b5b92915050565b600061517682613698565b9150600082036151895761518861420c565b5b600182039050919050565b7f537472696e67733a20686578206c656e67746820696e73756666696369656e74600082015250565b60006151ca60208361404a565b91506151d582615194565b602082019050919050565b600060208201905081810360008301526151f9816151bd565b905091905056fea26469706673582212204bec09945929b55d9cebcfa777797568ffa6f0a4d492f90c74ebaea4a4f3b67464736f6c63430008140033",
 }
 
 // RebaserABI is the input ABI used to generate the binding from.
@@ -156,11 +157,11 @@ func NewRebaserFilterer(address common.Address, filterer bind.ContractFilterer) 
 
 // bindRebaser binds a generic wrapper to an already deployed contract.
 func bindRebaser(address common.Address, caller bind.ContractCaller, transactor bind.ContractTransactor, filterer bind.ContractFilterer) (*bind.BoundContract, error) {
-	parsed, err := abi.JSON(strings.NewReader(RebaserABI))
+	parsed, err := RebaserMetaData.GetAbi()
 	if err != nil {
 		return nil, err
 	}
-	return bind.NewBoundContract(address, parsed, caller, transactor, filterer), nil
+	return bind.NewBoundContract(address, *parsed, caller, transactor, filterer), nil
 }
 
 // Call invokes the (constant) contract method with params as input values and
@@ -201,6 +202,223 @@ func (_Rebaser *RebaserTransactorRaw) Transact(opts *bind.TransactOpts, method s
 	return _Rebaser.Contract.contract.Transact(opts, method, params...)
 }
 
+// BURNERROLE is a free data retrieval call binding the contract method 0x282c51f3.
+//
+// Solidity: function BURNER_ROLE() view returns(bytes32)
+func (_Rebaser *RebaserCaller) BURNERROLE(opts *bind.CallOpts) ([32]byte, error) {
+	var out []interface{}
+	err := _Rebaser.contract.Call(opts, &out, "BURNER_ROLE")
+
+	if err != nil {
+		return *new([32]byte), err
+	}
+
+	out0 := *abi.ConvertType(out[0], new([32]byte)).(*[32]byte)
+
+	return out0, err
+
+}
+
+// BURNERROLE is a free data retrieval call binding the contract method 0x282c51f3.
+//
+// Solidity: function BURNER_ROLE() view returns(bytes32)
+func (_Rebaser *RebaserSession) BURNERROLE() ([32]byte, error) {
+	return _Rebaser.Contract.BURNERROLE(&_Rebaser.CallOpts)
+}
+
+// BURNERROLE is a free data retrieval call binding the contract method 0x282c51f3.
+//
+// Solidity: function BURNER_ROLE() view returns(bytes32)
+func (_Rebaser *RebaserCallerSession) BURNERROLE() ([32]byte, error) {
+	return _Rebaser.Contract.BURNERROLE(&_Rebaser.CallOpts)
+}
+
+// DEFAULTADMINROLE is a free data retrieval call binding the contract method 0xa217fddf.
+//
+// Solidity: function DEFAULT_ADMIN_ROLE() view returns(bytes32)
+func (_Rebaser *RebaserCaller) DEFAULTADMINROLE(opts *bind.CallOpts) ([32]byte, error) {
+	var out []interface{}
+	err := _Rebaser.contract.Call(opts, &out, "DEFAULT_ADMIN_ROLE")
+
+	if err != nil {
+		return *new([32]byte), err
+	}
+
+	out0 := *abi.ConvertType(out[0], new([32]byte)).(*[32]byte)
+
+	return out0, err
+
+}
+
+// DEFAULTADMINROLE is a free data retrieval call binding the contract method 0xa217fddf.
+//
+// Solidity: function DEFAULT_ADMIN_ROLE() view returns(bytes32)
+func (_Rebaser *RebaserSession) DEFAULTADMINROLE() ([32]byte, error) {
+	return _Rebaser.Contract.DEFAULTADMINROLE(&_Rebaser.CallOpts)
+}
+
+// DEFAULTADMINROLE is a free data retrieval call binding the contract method 0xa217fddf.
+//
+// Solidity: function DEFAULT_ADMIN_ROLE() view returns(bytes32)
+func (_Rebaser *RebaserCallerSession) DEFAULTADMINROLE() ([32]byte, error) {
+	return _Rebaser.Contract.DEFAULTADMINROLE(&_Rebaser.CallOpts)
+}
+
+// FEERECIPIENTROLE is a free data retrieval call binding the contract method 0xe82748ca.
+//
+// Solidity: function FEE_RECIPIENT_ROLE() view returns(bytes32)
+func (_Rebaser *RebaserCaller) FEERECIPIENTROLE(opts *bind.CallOpts) ([32]byte, error) {
+	var out []interface{}
+	err := _Rebaser.contract.Call(opts, &out, "FEE_RECIPIENT_ROLE")
+
+	if err != nil {
+		return *new([32]byte), err
+	}
+
+	out0 := *abi.ConvertType(out[0], new([32]byte)).(*[32]byte)
+
+	return out0, err
+
+}
+
+// FEERECIPIENTROLE is a free data retrieval call binding the contract method 0xe82748ca.
+//
+// Solidity: function FEE_RECIPIENT_ROLE() view returns(bytes32)
+func (_Rebaser *RebaserSession) FEERECIPIENTROLE() ([32]byte, error) {
+	return _Rebaser.Contract.FEERECIPIENTROLE(&_Rebaser.CallOpts)
+}
+
+// FEERECIPIENTROLE is a free data retrieval call binding the contract method 0xe82748ca.
+//
+// Solidity: function FEE_RECIPIENT_ROLE() view returns(bytes32)
+func (_Rebaser *RebaserCallerSession) FEERECIPIENTROLE() ([32]byte, error) {
+	return _Rebaser.Contract.FEERECIPIENTROLE(&_Rebaser.CallOpts)
+}
+
+// GOVERNERROLE is a free data retrieval call binding the contract method 0xda04d2e0.
+//
+// Solidity: function GOVERNER_ROLE() view returns(bytes32)
+func (_Rebaser *RebaserCaller) GOVERNERROLE(opts *bind.CallOpts) ([32]byte, error) {
+	var out []interface{}
+	err := _Rebaser.contract.Call(opts, &out, "GOVERNER_ROLE")
+
+	if err != nil {
+		return *new([32]byte), err
+	}
+
+	out0 := *abi.ConvertType(out[0], new([32]byte)).(*[32]byte)
+
+	return out0, err
+
+}
+
+// GOVERNERROLE is a free data retrieval call binding the contract method 0xda04d2e0.
+//
+// Solidity: function GOVERNER_ROLE() view returns(bytes32)
+func (_Rebaser *RebaserSession) GOVERNERROLE() ([32]byte, error) {
+	return _Rebaser.Contract.GOVERNERROLE(&_Rebaser.CallOpts)
+}
+
+// GOVERNERROLE is a free data retrieval call binding the contract method 0xda04d2e0.
+//
+// Solidity: function GOVERNER_ROLE() view returns(bytes32)
+func (_Rebaser *RebaserCallerSession) GOVERNERROLE() ([32]byte, error) {
+	return _Rebaser.Contract.GOVERNERROLE(&_Rebaser.CallOpts)
+}
+
+// MANAGERROLE is a free data retrieval call binding the contract method 0xec87621c.
+//
+// Solidity: function MANAGER_ROLE() view returns(bytes32)
+func (_Rebaser *RebaserCaller) MANAGERROLE(opts *bind.CallOpts) ([32]byte, error) {
+	var out []interface{}
+	err := _Rebaser.contract.Call(opts, &out, "MANAGER_ROLE")
+
+	if err != nil {
+		return *new([32]byte), err
+	}
+
+	out0 := *abi.ConvertType(out[0], new([32]byte)).(*[32]byte)
+
+	return out0, err
+
+}
+
+// MANAGERROLE is a free data retrieval call binding the contract method 0xec87621c.
+//
+// Solidity: function MANAGER_ROLE() view returns(bytes32)
+func (_Rebaser *RebaserSession) MANAGERROLE() ([32]byte, error) {
+	return _Rebaser.Contract.MANAGERROLE(&_Rebaser.CallOpts)
+}
+
+// MANAGERROLE is a free data retrieval call binding the contract method 0xec87621c.
+//
+// Solidity: function MANAGER_ROLE() view returns(bytes32)
+func (_Rebaser *RebaserCallerSession) MANAGERROLE() ([32]byte, error) {
+	return _Rebaser.Contract.MANAGERROLE(&_Rebaser.CallOpts)
+}
+
+// MINTERROLE is a free data retrieval call binding the contract method 0xd5391393.
+//
+// Solidity: function MINTER_ROLE() view returns(bytes32)
+func (_Rebaser *RebaserCaller) MINTERROLE(opts *bind.CallOpts) ([32]byte, error) {
+	var out []interface{}
+	err := _Rebaser.contract.Call(opts, &out, "MINTER_ROLE")
+
+	if err != nil {
+		return *new([32]byte), err
+	}
+
+	out0 := *abi.ConvertType(out[0], new([32]byte)).(*[32]byte)
+
+	return out0, err
+
+}
+
+// MINTERROLE is a free data retrieval call binding the contract method 0xd5391393.
+//
+// Solidity: function MINTER_ROLE() view returns(bytes32)
+func (_Rebaser *RebaserSession) MINTERROLE() ([32]byte, error) {
+	return _Rebaser.Contract.MINTERROLE(&_Rebaser.CallOpts)
+}
+
+// MINTERROLE is a free data retrieval call binding the contract method 0xd5391393.
+//
+// Solidity: function MINTER_ROLE() view returns(bytes32)
+func (_Rebaser *RebaserCallerSession) MINTERROLE() ([32]byte, error) {
+	return _Rebaser.Contract.MINTERROLE(&_Rebaser.CallOpts)
+}
+
+// REBASERROLE is a free data retrieval call binding the contract method 0x83eb70e5.
+//
+// Solidity: function REBASER_ROLE() view returns(bytes32)
+func (_Rebaser *RebaserCaller) REBASERROLE(opts *bind.CallOpts) ([32]byte, error) {
+	var out []interface{}
+	err := _Rebaser.contract.Call(opts, &out, "REBASER_ROLE")
+
+	if err != nil {
+		return *new([32]byte), err
+	}
+
+	out0 := *abi.ConvertType(out[0], new([32]byte)).(*[32]byte)
+
+	return out0, err
+
+}
+
+// REBASERROLE is a free data retrieval call binding the contract method 0x83eb70e5.
+//
+// Solidity: function REBASER_ROLE() view returns(bytes32)
+func (_Rebaser *RebaserSession) REBASERROLE() ([32]byte, error) {
+	return _Rebaser.Contract.REBASERROLE(&_Rebaser.CallOpts)
+}
+
+// REBASERROLE is a free data retrieval call binding the contract method 0x83eb70e5.
+//
+// Solidity: function REBASER_ROLE() view returns(bytes32)
+func (_Rebaser *RebaserCallerSession) REBASERROLE() ([32]byte, error) {
+	return _Rebaser.Contract.REBASERROLE(&_Rebaser.CallOpts)
+}
+
 // AprThresholdBps is a free data retrieval call binding the contract method 0x10e481d5.
 //
 // Solidity: function aprThresholdBps() view returns(uint256)
@@ -230,6 +448,99 @@ func (_Rebaser *RebaserSession) AprThresholdBps() (*big.Int, error) {
 // Solidity: function aprThresholdBps() view returns(uint256)
 func (_Rebaser *RebaserCallerSession) AprThresholdBps() (*big.Int, error) {
 	return _Rebaser.Contract.AprThresholdBps(&_Rebaser.CallOpts)
+}
+
+// DefaultAdmin is a free data retrieval call binding the contract method 0x84ef8ffc.
+//
+// Solidity: function defaultAdmin() view returns(address)
+func (_Rebaser *RebaserCaller) DefaultAdmin(opts *bind.CallOpts) (common.Address, error) {
+	var out []interface{}
+	err := _Rebaser.contract.Call(opts, &out, "defaultAdmin")
+
+	if err != nil {
+		return *new(common.Address), err
+	}
+
+	out0 := *abi.ConvertType(out[0], new(common.Address)).(*common.Address)
+
+	return out0, err
+
+}
+
+// DefaultAdmin is a free data retrieval call binding the contract method 0x84ef8ffc.
+//
+// Solidity: function defaultAdmin() view returns(address)
+func (_Rebaser *RebaserSession) DefaultAdmin() (common.Address, error) {
+	return _Rebaser.Contract.DefaultAdmin(&_Rebaser.CallOpts)
+}
+
+// DefaultAdmin is a free data retrieval call binding the contract method 0x84ef8ffc.
+//
+// Solidity: function defaultAdmin() view returns(address)
+func (_Rebaser *RebaserCallerSession) DefaultAdmin() (common.Address, error) {
+	return _Rebaser.Contract.DefaultAdmin(&_Rebaser.CallOpts)
+}
+
+// DefaultAdminDelay is a free data retrieval call binding the contract method 0xcc8463c8.
+//
+// Solidity: function defaultAdminDelay() view returns(uint48)
+func (_Rebaser *RebaserCaller) DefaultAdminDelay(opts *bind.CallOpts) (*big.Int, error) {
+	var out []interface{}
+	err := _Rebaser.contract.Call(opts, &out, "defaultAdminDelay")
+
+	if err != nil {
+		return *new(*big.Int), err
+	}
+
+	out0 := *abi.ConvertType(out[0], new(*big.Int)).(**big.Int)
+
+	return out0, err
+
+}
+
+// DefaultAdminDelay is a free data retrieval call binding the contract method 0xcc8463c8.
+//
+// Solidity: function defaultAdminDelay() view returns(uint48)
+func (_Rebaser *RebaserSession) DefaultAdminDelay() (*big.Int, error) {
+	return _Rebaser.Contract.DefaultAdminDelay(&_Rebaser.CallOpts)
+}
+
+// DefaultAdminDelay is a free data retrieval call binding the contract method 0xcc8463c8.
+//
+// Solidity: function defaultAdminDelay() view returns(uint48)
+func (_Rebaser *RebaserCallerSession) DefaultAdminDelay() (*big.Int, error) {
+	return _Rebaser.Contract.DefaultAdminDelay(&_Rebaser.CallOpts)
+}
+
+// DefaultAdminDelayIncreaseWait is a free data retrieval call binding the contract method 0x022d63fb.
+//
+// Solidity: function defaultAdminDelayIncreaseWait() view returns(uint48)
+func (_Rebaser *RebaserCaller) DefaultAdminDelayIncreaseWait(opts *bind.CallOpts) (*big.Int, error) {
+	var out []interface{}
+	err := _Rebaser.contract.Call(opts, &out, "defaultAdminDelayIncreaseWait")
+
+	if err != nil {
+		return *new(*big.Int), err
+	}
+
+	out0 := *abi.ConvertType(out[0], new(*big.Int)).(**big.Int)
+
+	return out0, err
+
+}
+
+// DefaultAdminDelayIncreaseWait is a free data retrieval call binding the contract method 0x022d63fb.
+//
+// Solidity: function defaultAdminDelayIncreaseWait() view returns(uint48)
+func (_Rebaser *RebaserSession) DefaultAdminDelayIncreaseWait() (*big.Int, error) {
+	return _Rebaser.Contract.DefaultAdminDelayIncreaseWait(&_Rebaser.CallOpts)
+}
+
+// DefaultAdminDelayIncreaseWait is a free data retrieval call binding the contract method 0x022d63fb.
+//
+// Solidity: function defaultAdminDelayIncreaseWait() view returns(uint48)
+func (_Rebaser *RebaserCallerSession) DefaultAdminDelayIncreaseWait() (*big.Int, error) {
+	return _Rebaser.Contract.DefaultAdminDelayIncreaseWait(&_Rebaser.CallOpts)
 }
 
 // FeeBps is a free data retrieval call binding the contract method 0x24a9d853.
@@ -263,37 +574,6 @@ func (_Rebaser *RebaserCallerSession) FeeBps() (*big.Int, error) {
 	return _Rebaser.Contract.FeeBps(&_Rebaser.CallOpts)
 }
 
-// FeeRecipient is a free data retrieval call binding the contract method 0x46904840.
-//
-// Solidity: function feeRecipient() view returns(address)
-func (_Rebaser *RebaserCaller) FeeRecipient(opts *bind.CallOpts) (common.Address, error) {
-	var out []interface{}
-	err := _Rebaser.contract.Call(opts, &out, "feeRecipient")
-
-	if err != nil {
-		return *new(common.Address), err
-	}
-
-	out0 := *abi.ConvertType(out[0], new(common.Address)).(*common.Address)
-
-	return out0, err
-
-}
-
-// FeeRecipient is a free data retrieval call binding the contract method 0x46904840.
-//
-// Solidity: function feeRecipient() view returns(address)
-func (_Rebaser *RebaserSession) FeeRecipient() (common.Address, error) {
-	return _Rebaser.Contract.FeeRecipient(&_Rebaser.CallOpts)
-}
-
-// FeeRecipient is a free data retrieval call binding the contract method 0x46904840.
-//
-// Solidity: function feeRecipient() view returns(address)
-func (_Rebaser *RebaserCallerSession) FeeRecipient() (common.Address, error) {
-	return _Rebaser.Contract.FeeRecipient(&_Rebaser.CallOpts)
-}
-
 // Flip is a free data retrieval call binding the contract method 0xcde4efa9.
 //
 // Solidity: function flip() view returns(address)
@@ -325,35 +605,66 @@ func (_Rebaser *RebaserCallerSession) Flip() (common.Address, error) {
 	return _Rebaser.Contract.Flip(&_Rebaser.CallOpts)
 }
 
-// Gov is a free data retrieval call binding the contract method 0x12d43a51.
+// GetRoleAdmin is a free data retrieval call binding the contract method 0x248a9ca3.
 //
-// Solidity: function gov() view returns(address)
-func (_Rebaser *RebaserCaller) Gov(opts *bind.CallOpts) (common.Address, error) {
+// Solidity: function getRoleAdmin(bytes32 role) view returns(bytes32)
+func (_Rebaser *RebaserCaller) GetRoleAdmin(opts *bind.CallOpts, role [32]byte) ([32]byte, error) {
 	var out []interface{}
-	err := _Rebaser.contract.Call(opts, &out, "gov")
+	err := _Rebaser.contract.Call(opts, &out, "getRoleAdmin", role)
 
 	if err != nil {
-		return *new(common.Address), err
+		return *new([32]byte), err
 	}
 
-	out0 := *abi.ConvertType(out[0], new(common.Address)).(*common.Address)
+	out0 := *abi.ConvertType(out[0], new([32]byte)).(*[32]byte)
 
 	return out0, err
 
 }
 
-// Gov is a free data retrieval call binding the contract method 0x12d43a51.
+// GetRoleAdmin is a free data retrieval call binding the contract method 0x248a9ca3.
 //
-// Solidity: function gov() view returns(address)
-func (_Rebaser *RebaserSession) Gov() (common.Address, error) {
-	return _Rebaser.Contract.Gov(&_Rebaser.CallOpts)
+// Solidity: function getRoleAdmin(bytes32 role) view returns(bytes32)
+func (_Rebaser *RebaserSession) GetRoleAdmin(role [32]byte) ([32]byte, error) {
+	return _Rebaser.Contract.GetRoleAdmin(&_Rebaser.CallOpts, role)
 }
 
-// Gov is a free data retrieval call binding the contract method 0x12d43a51.
+// GetRoleAdmin is a free data retrieval call binding the contract method 0x248a9ca3.
 //
-// Solidity: function gov() view returns(address)
-func (_Rebaser *RebaserCallerSession) Gov() (common.Address, error) {
-	return _Rebaser.Contract.Gov(&_Rebaser.CallOpts)
+// Solidity: function getRoleAdmin(bytes32 role) view returns(bytes32)
+func (_Rebaser *RebaserCallerSession) GetRoleAdmin(role [32]byte) ([32]byte, error) {
+	return _Rebaser.Contract.GetRoleAdmin(&_Rebaser.CallOpts, role)
+}
+
+// HasRole is a free data retrieval call binding the contract method 0x91d14854.
+//
+// Solidity: function hasRole(bytes32 role, address account) view returns(bool)
+func (_Rebaser *RebaserCaller) HasRole(opts *bind.CallOpts, role [32]byte, account common.Address) (bool, error) {
+	var out []interface{}
+	err := _Rebaser.contract.Call(opts, &out, "hasRole", role, account)
+
+	if err != nil {
+		return *new(bool), err
+	}
+
+	out0 := *abi.ConvertType(out[0], new(bool)).(*bool)
+
+	return out0, err
+
+}
+
+// HasRole is a free data retrieval call binding the contract method 0x91d14854.
+//
+// Solidity: function hasRole(bytes32 role, address account) view returns(bool)
+func (_Rebaser *RebaserSession) HasRole(role [32]byte, account common.Address) (bool, error) {
+	return _Rebaser.Contract.HasRole(&_Rebaser.CallOpts, role, account)
+}
+
+// HasRole is a free data retrieval call binding the contract method 0x91d14854.
+//
+// Solidity: function hasRole(bytes32 role, address account) view returns(bool)
+func (_Rebaser *RebaserCallerSession) HasRole(role [32]byte, account common.Address) (bool, error) {
+	return _Rebaser.Contract.HasRole(&_Rebaser.CallOpts, role, account)
 }
 
 // LastRebaseTime is a free data retrieval call binding the contract method 0x1924063e.
@@ -387,12 +698,62 @@ func (_Rebaser *RebaserCallerSession) LastRebaseTime() (*big.Int, error) {
 	return _Rebaser.Contract.LastRebaseTime(&_Rebaser.CallOpts)
 }
 
-// Manager is a free data retrieval call binding the contract method 0x481c6a75.
+// Operators is a free data retrieval call binding the contract method 0xe28d4906.
 //
-// Solidity: function manager() view returns(address)
-func (_Rebaser *RebaserCaller) Manager(opts *bind.CallOpts) (common.Address, error) {
+// Solidity: function operators(uint256 ) view returns(uint256 rewards, uint256 pendingFee, uint256 slashCounter)
+func (_Rebaser *RebaserCaller) Operators(opts *bind.CallOpts, arg0 *big.Int) (struct {
+	Rewards      *big.Int
+	PendingFee   *big.Int
+	SlashCounter *big.Int
+}, error) {
 	var out []interface{}
-	err := _Rebaser.contract.Call(opts, &out, "manager")
+	err := _Rebaser.contract.Call(opts, &out, "operators", arg0)
+
+	outstruct := new(struct {
+		Rewards      *big.Int
+		PendingFee   *big.Int
+		SlashCounter *big.Int
+	})
+	if err != nil {
+		return *outstruct, err
+	}
+
+	outstruct.Rewards = *abi.ConvertType(out[0], new(*big.Int)).(**big.Int)
+	outstruct.PendingFee = *abi.ConvertType(out[1], new(*big.Int)).(**big.Int)
+	outstruct.SlashCounter = *abi.ConvertType(out[2], new(*big.Int)).(**big.Int)
+
+	return *outstruct, err
+
+}
+
+// Operators is a free data retrieval call binding the contract method 0xe28d4906.
+//
+// Solidity: function operators(uint256 ) view returns(uint256 rewards, uint256 pendingFee, uint256 slashCounter)
+func (_Rebaser *RebaserSession) Operators(arg0 *big.Int) (struct {
+	Rewards      *big.Int
+	PendingFee   *big.Int
+	SlashCounter *big.Int
+}, error) {
+	return _Rebaser.Contract.Operators(&_Rebaser.CallOpts, arg0)
+}
+
+// Operators is a free data retrieval call binding the contract method 0xe28d4906.
+//
+// Solidity: function operators(uint256 ) view returns(uint256 rewards, uint256 pendingFee, uint256 slashCounter)
+func (_Rebaser *RebaserCallerSession) Operators(arg0 *big.Int) (struct {
+	Rewards      *big.Int
+	PendingFee   *big.Int
+	SlashCounter *big.Int
+}, error) {
+	return _Rebaser.Contract.Operators(&_Rebaser.CallOpts, arg0)
+}
+
+// Owner is a free data retrieval call binding the contract method 0x8da5cb5b.
+//
+// Solidity: function owner() view returns(address)
+func (_Rebaser *RebaserCaller) Owner(opts *bind.CallOpts) (common.Address, error) {
+	var out []interface{}
+	err := _Rebaser.contract.Call(opts, &out, "owner")
 
 	if err != nil {
 		return *new(common.Address), err
@@ -404,80 +765,108 @@ func (_Rebaser *RebaserCaller) Manager(opts *bind.CallOpts) (common.Address, err
 
 }
 
-// Manager is a free data retrieval call binding the contract method 0x481c6a75.
+// Owner is a free data retrieval call binding the contract method 0x8da5cb5b.
 //
-// Solidity: function manager() view returns(address)
-func (_Rebaser *RebaserSession) Manager() (common.Address, error) {
-	return _Rebaser.Contract.Manager(&_Rebaser.CallOpts)
+// Solidity: function owner() view returns(address)
+func (_Rebaser *RebaserSession) Owner() (common.Address, error) {
+	return _Rebaser.Contract.Owner(&_Rebaser.CallOpts)
 }
 
-// Manager is a free data retrieval call binding the contract method 0x481c6a75.
+// Owner is a free data retrieval call binding the contract method 0x8da5cb5b.
 //
-// Solidity: function manager() view returns(address)
-func (_Rebaser *RebaserCallerSession) Manager() (common.Address, error) {
-	return _Rebaser.Contract.Manager(&_Rebaser.CallOpts)
+// Solidity: function owner() view returns(address)
+func (_Rebaser *RebaserCallerSession) Owner() (common.Address, error) {
+	return _Rebaser.Contract.Owner(&_Rebaser.CallOpts)
 }
 
-// PendingFee is a free data retrieval call binding the contract method 0x643090bc.
+// PendingDefaultAdmin is a free data retrieval call binding the contract method 0xcf6eefb7.
 //
-// Solidity: function pendingFee() view returns(uint256)
-func (_Rebaser *RebaserCaller) PendingFee(opts *bind.CallOpts) (*big.Int, error) {
+// Solidity: function pendingDefaultAdmin() view returns(address newAdmin, uint48 schedule)
+func (_Rebaser *RebaserCaller) PendingDefaultAdmin(opts *bind.CallOpts) (struct {
+	NewAdmin common.Address
+	Schedule *big.Int
+}, error) {
 	var out []interface{}
-	err := _Rebaser.contract.Call(opts, &out, "pendingFee")
+	err := _Rebaser.contract.Call(opts, &out, "pendingDefaultAdmin")
 
+	outstruct := new(struct {
+		NewAdmin common.Address
+		Schedule *big.Int
+	})
 	if err != nil {
-		return *new(*big.Int), err
+		return *outstruct, err
 	}
 
-	out0 := *abi.ConvertType(out[0], new(*big.Int)).(**big.Int)
+	outstruct.NewAdmin = *abi.ConvertType(out[0], new(common.Address)).(*common.Address)
+	outstruct.Schedule = *abi.ConvertType(out[1], new(*big.Int)).(**big.Int)
 
-	return out0, err
+	return *outstruct, err
 
 }
 
-// PendingFee is a free data retrieval call binding the contract method 0x643090bc.
+// PendingDefaultAdmin is a free data retrieval call binding the contract method 0xcf6eefb7.
 //
-// Solidity: function pendingFee() view returns(uint256)
-func (_Rebaser *RebaserSession) PendingFee() (*big.Int, error) {
-	return _Rebaser.Contract.PendingFee(&_Rebaser.CallOpts)
+// Solidity: function pendingDefaultAdmin() view returns(address newAdmin, uint48 schedule)
+func (_Rebaser *RebaserSession) PendingDefaultAdmin() (struct {
+	NewAdmin common.Address
+	Schedule *big.Int
+}, error) {
+	return _Rebaser.Contract.PendingDefaultAdmin(&_Rebaser.CallOpts)
 }
 
-// PendingFee is a free data retrieval call binding the contract method 0x643090bc.
+// PendingDefaultAdmin is a free data retrieval call binding the contract method 0xcf6eefb7.
 //
-// Solidity: function pendingFee() view returns(uint256)
-func (_Rebaser *RebaserCallerSession) PendingFee() (*big.Int, error) {
-	return _Rebaser.Contract.PendingFee(&_Rebaser.CallOpts)
+// Solidity: function pendingDefaultAdmin() view returns(address newAdmin, uint48 schedule)
+func (_Rebaser *RebaserCallerSession) PendingDefaultAdmin() (struct {
+	NewAdmin common.Address
+	Schedule *big.Int
+}, error) {
+	return _Rebaser.Contract.PendingDefaultAdmin(&_Rebaser.CallOpts)
 }
 
-// PendingGov is a free data retrieval call binding the contract method 0x25240810.
+// PendingDefaultAdminDelay is a free data retrieval call binding the contract method 0xa1eda53c.
 //
-// Solidity: function pendingGov() view returns(address)
-func (_Rebaser *RebaserCaller) PendingGov(opts *bind.CallOpts) (common.Address, error) {
+// Solidity: function pendingDefaultAdminDelay() view returns(uint48 newDelay, uint48 schedule)
+func (_Rebaser *RebaserCaller) PendingDefaultAdminDelay(opts *bind.CallOpts) (struct {
+	NewDelay *big.Int
+	Schedule *big.Int
+}, error) {
 	var out []interface{}
-	err := _Rebaser.contract.Call(opts, &out, "pendingGov")
+	err := _Rebaser.contract.Call(opts, &out, "pendingDefaultAdminDelay")
 
+	outstruct := new(struct {
+		NewDelay *big.Int
+		Schedule *big.Int
+	})
 	if err != nil {
-		return *new(common.Address), err
+		return *outstruct, err
 	}
 
-	out0 := *abi.ConvertType(out[0], new(common.Address)).(*common.Address)
+	outstruct.NewDelay = *abi.ConvertType(out[0], new(*big.Int)).(**big.Int)
+	outstruct.Schedule = *abi.ConvertType(out[1], new(*big.Int)).(**big.Int)
 
-	return out0, err
+	return *outstruct, err
 
 }
 
-// PendingGov is a free data retrieval call binding the contract method 0x25240810.
+// PendingDefaultAdminDelay is a free data retrieval call binding the contract method 0xa1eda53c.
 //
-// Solidity: function pendingGov() view returns(address)
-func (_Rebaser *RebaserSession) PendingGov() (common.Address, error) {
-	return _Rebaser.Contract.PendingGov(&_Rebaser.CallOpts)
+// Solidity: function pendingDefaultAdminDelay() view returns(uint48 newDelay, uint48 schedule)
+func (_Rebaser *RebaserSession) PendingDefaultAdminDelay() (struct {
+	NewDelay *big.Int
+	Schedule *big.Int
+}, error) {
+	return _Rebaser.Contract.PendingDefaultAdminDelay(&_Rebaser.CallOpts)
 }
 
-// PendingGov is a free data retrieval call binding the contract method 0x25240810.
+// PendingDefaultAdminDelay is a free data retrieval call binding the contract method 0xa1eda53c.
 //
-// Solidity: function pendingGov() view returns(address)
-func (_Rebaser *RebaserCallerSession) PendingGov() (common.Address, error) {
-	return _Rebaser.Contract.PendingGov(&_Rebaser.CallOpts)
+// Solidity: function pendingDefaultAdminDelay() view returns(uint48 newDelay, uint48 schedule)
+func (_Rebaser *RebaserCallerSession) PendingDefaultAdminDelay() (struct {
+	NewDelay *big.Int
+	Schedule *big.Int
+}, error) {
+	return _Rebaser.Contract.PendingDefaultAdminDelay(&_Rebaser.CallOpts)
 }
 
 // RebaseInterval is a free data retrieval call binding the contract method 0x89edeb74.
@@ -509,6 +898,37 @@ func (_Rebaser *RebaserSession) RebaseInterval() (*big.Int, error) {
 // Solidity: function rebaseInterval() view returns(uint256)
 func (_Rebaser *RebaserCallerSession) RebaseInterval() (*big.Int, error) {
 	return _Rebaser.Contract.RebaseInterval(&_Rebaser.CallOpts)
+}
+
+// ServicePendingFee is a free data retrieval call binding the contract method 0xe33b8975.
+//
+// Solidity: function servicePendingFee() view returns(uint256)
+func (_Rebaser *RebaserCaller) ServicePendingFee(opts *bind.CallOpts) (*big.Int, error) {
+	var out []interface{}
+	err := _Rebaser.contract.Call(opts, &out, "servicePendingFee")
+
+	if err != nil {
+		return *new(*big.Int), err
+	}
+
+	out0 := *abi.ConvertType(out[0], new(*big.Int)).(**big.Int)
+
+	return out0, err
+
+}
+
+// ServicePendingFee is a free data retrieval call binding the contract method 0xe33b8975.
+//
+// Solidity: function servicePendingFee() view returns(uint256)
+func (_Rebaser *RebaserSession) ServicePendingFee() (*big.Int, error) {
+	return _Rebaser.Contract.ServicePendingFee(&_Rebaser.CallOpts)
+}
+
+// ServicePendingFee is a free data retrieval call binding the contract method 0xe33b8975.
+//
+// Solidity: function servicePendingFee() view returns(uint256)
+func (_Rebaser *RebaserCallerSession) ServicePendingFee() (*big.Int, error) {
+	return _Rebaser.Contract.ServicePendingFee(&_Rebaser.CallOpts)
 }
 
 // SlashThresholdBps is a free data retrieval call binding the contract method 0x3f6c17ad.
@@ -571,6 +991,68 @@ func (_Rebaser *RebaserSession) Stflip() (common.Address, error) {
 // Solidity: function stflip() view returns(address)
 func (_Rebaser *RebaserCallerSession) Stflip() (common.Address, error) {
 	return _Rebaser.Contract.Stflip(&_Rebaser.CallOpts)
+}
+
+// SupportsInterface is a free data retrieval call binding the contract method 0x01ffc9a7.
+//
+// Solidity: function supportsInterface(bytes4 interfaceId) view returns(bool)
+func (_Rebaser *RebaserCaller) SupportsInterface(opts *bind.CallOpts, interfaceId [4]byte) (bool, error) {
+	var out []interface{}
+	err := _Rebaser.contract.Call(opts, &out, "supportsInterface", interfaceId)
+
+	if err != nil {
+		return *new(bool), err
+	}
+
+	out0 := *abi.ConvertType(out[0], new(bool)).(*bool)
+
+	return out0, err
+
+}
+
+// SupportsInterface is a free data retrieval call binding the contract method 0x01ffc9a7.
+//
+// Solidity: function supportsInterface(bytes4 interfaceId) view returns(bool)
+func (_Rebaser *RebaserSession) SupportsInterface(interfaceId [4]byte) (bool, error) {
+	return _Rebaser.Contract.SupportsInterface(&_Rebaser.CallOpts, interfaceId)
+}
+
+// SupportsInterface is a free data retrieval call binding the contract method 0x01ffc9a7.
+//
+// Solidity: function supportsInterface(bytes4 interfaceId) view returns(bool)
+func (_Rebaser *RebaserCallerSession) SupportsInterface(interfaceId [4]byte) (bool, error) {
+	return _Rebaser.Contract.SupportsInterface(&_Rebaser.CallOpts, interfaceId)
+}
+
+// TotalOperatorPendingFee is a free data retrieval call binding the contract method 0xe83cbe39.
+//
+// Solidity: function totalOperatorPendingFee() view returns(uint256)
+func (_Rebaser *RebaserCaller) TotalOperatorPendingFee(opts *bind.CallOpts) (*big.Int, error) {
+	var out []interface{}
+	err := _Rebaser.contract.Call(opts, &out, "totalOperatorPendingFee")
+
+	if err != nil {
+		return *new(*big.Int), err
+	}
+
+	out0 := *abi.ConvertType(out[0], new(*big.Int)).(**big.Int)
+
+	return out0, err
+
+}
+
+// TotalOperatorPendingFee is a free data retrieval call binding the contract method 0xe83cbe39.
+//
+// Solidity: function totalOperatorPendingFee() view returns(uint256)
+func (_Rebaser *RebaserSession) TotalOperatorPendingFee() (*big.Int, error) {
+	return _Rebaser.Contract.TotalOperatorPendingFee(&_Rebaser.CallOpts)
+}
+
+// TotalOperatorPendingFee is a free data retrieval call binding the contract method 0xe83cbe39.
+//
+// Solidity: function totalOperatorPendingFee() view returns(uint256)
+func (_Rebaser *RebaserCallerSession) TotalOperatorPendingFee() (*big.Int, error) {
+	return _Rebaser.Contract.TotalOperatorPendingFee(&_Rebaser.CallOpts)
 }
 
 // WrappedBurnerProxy is a free data retrieval call binding the contract method 0xb8c8fb21.
@@ -666,88 +1148,151 @@ func (_Rebaser *RebaserCallerSession) WrappedOutputProxy() (common.Address, erro
 	return _Rebaser.Contract.WrappedOutputProxy(&_Rebaser.CallOpts)
 }
 
-// AcceptGov is a paid mutator transaction binding the contract method 0x4bda2e20.
+// AcceptDefaultAdminTransfer is a paid mutator transaction binding the contract method 0xcefc1429.
 //
-// Solidity: function _acceptGov() returns()
-func (_Rebaser *RebaserTransactor) AcceptGov(opts *bind.TransactOpts) (*types.Transaction, error) {
-	return _Rebaser.contract.Transact(opts, "_acceptGov")
+// Solidity: function acceptDefaultAdminTransfer() returns()
+func (_Rebaser *RebaserTransactor) AcceptDefaultAdminTransfer(opts *bind.TransactOpts) (*types.Transaction, error) {
+	return _Rebaser.contract.Transact(opts, "acceptDefaultAdminTransfer")
 }
 
-// AcceptGov is a paid mutator transaction binding the contract method 0x4bda2e20.
+// AcceptDefaultAdminTransfer is a paid mutator transaction binding the contract method 0xcefc1429.
 //
-// Solidity: function _acceptGov() returns()
-func (_Rebaser *RebaserSession) AcceptGov() (*types.Transaction, error) {
-	return _Rebaser.Contract.AcceptGov(&_Rebaser.TransactOpts)
+// Solidity: function acceptDefaultAdminTransfer() returns()
+func (_Rebaser *RebaserSession) AcceptDefaultAdminTransfer() (*types.Transaction, error) {
+	return _Rebaser.Contract.AcceptDefaultAdminTransfer(&_Rebaser.TransactOpts)
 }
 
-// AcceptGov is a paid mutator transaction binding the contract method 0x4bda2e20.
+// AcceptDefaultAdminTransfer is a paid mutator transaction binding the contract method 0xcefc1429.
 //
-// Solidity: function _acceptGov() returns()
-func (_Rebaser *RebaserTransactorSession) AcceptGov() (*types.Transaction, error) {
-	return _Rebaser.Contract.AcceptGov(&_Rebaser.TransactOpts)
+// Solidity: function acceptDefaultAdminTransfer() returns()
+func (_Rebaser *RebaserTransactorSession) AcceptDefaultAdminTransfer() (*types.Transaction, error) {
+	return _Rebaser.Contract.AcceptDefaultAdminTransfer(&_Rebaser.TransactOpts)
 }
 
-// SetPendingGov is a paid mutator transaction binding the contract method 0x73f03dff.
+// BeginDefaultAdminTransfer is a paid mutator transaction binding the contract method 0x634e93da.
 //
-// Solidity: function _setPendingGov(address pendingGov_) returns()
-func (_Rebaser *RebaserTransactor) SetPendingGov(opts *bind.TransactOpts, pendingGov_ common.Address) (*types.Transaction, error) {
-	return _Rebaser.contract.Transact(opts, "_setPendingGov", pendingGov_)
+// Solidity: function beginDefaultAdminTransfer(address newAdmin) returns()
+func (_Rebaser *RebaserTransactor) BeginDefaultAdminTransfer(opts *bind.TransactOpts, newAdmin common.Address) (*types.Transaction, error) {
+	return _Rebaser.contract.Transact(opts, "beginDefaultAdminTransfer", newAdmin)
 }
 
-// SetPendingGov is a paid mutator transaction binding the contract method 0x73f03dff.
+// BeginDefaultAdminTransfer is a paid mutator transaction binding the contract method 0x634e93da.
 //
-// Solidity: function _setPendingGov(address pendingGov_) returns()
-func (_Rebaser *RebaserSession) SetPendingGov(pendingGov_ common.Address) (*types.Transaction, error) {
-	return _Rebaser.Contract.SetPendingGov(&_Rebaser.TransactOpts, pendingGov_)
+// Solidity: function beginDefaultAdminTransfer(address newAdmin) returns()
+func (_Rebaser *RebaserSession) BeginDefaultAdminTransfer(newAdmin common.Address) (*types.Transaction, error) {
+	return _Rebaser.Contract.BeginDefaultAdminTransfer(&_Rebaser.TransactOpts, newAdmin)
 }
 
-// SetPendingGov is a paid mutator transaction binding the contract method 0x73f03dff.
+// BeginDefaultAdminTransfer is a paid mutator transaction binding the contract method 0x634e93da.
 //
-// Solidity: function _setPendingGov(address pendingGov_) returns()
-func (_Rebaser *RebaserTransactorSession) SetPendingGov(pendingGov_ common.Address) (*types.Transaction, error) {
-	return _Rebaser.Contract.SetPendingGov(&_Rebaser.TransactOpts, pendingGov_)
+// Solidity: function beginDefaultAdminTransfer(address newAdmin) returns()
+func (_Rebaser *RebaserTransactorSession) BeginDefaultAdminTransfer(newAdmin common.Address) (*types.Transaction, error) {
+	return _Rebaser.Contract.BeginDefaultAdminTransfer(&_Rebaser.TransactOpts, newAdmin)
 }
 
-// BurnerDeposit is a paid mutator transaction binding the contract method 0x03493046.
+// CancelDefaultAdminTransfer is a paid mutator transaction binding the contract method 0xd602b9fd.
 //
-// Solidity: function burnerDeposit(uint256 amount) returns()
-func (_Rebaser *RebaserTransactor) BurnerDeposit(opts *bind.TransactOpts, amount *big.Int) (*types.Transaction, error) {
-	return _Rebaser.contract.Transact(opts, "burnerDeposit", amount)
+// Solidity: function cancelDefaultAdminTransfer() returns()
+func (_Rebaser *RebaserTransactor) CancelDefaultAdminTransfer(opts *bind.TransactOpts) (*types.Transaction, error) {
+	return _Rebaser.contract.Transact(opts, "cancelDefaultAdminTransfer")
 }
 
-// BurnerDeposit is a paid mutator transaction binding the contract method 0x03493046.
+// CancelDefaultAdminTransfer is a paid mutator transaction binding the contract method 0xd602b9fd.
 //
-// Solidity: function burnerDeposit(uint256 amount) returns()
-func (_Rebaser *RebaserSession) BurnerDeposit(amount *big.Int) (*types.Transaction, error) {
-	return _Rebaser.Contract.BurnerDeposit(&_Rebaser.TransactOpts, amount)
+// Solidity: function cancelDefaultAdminTransfer() returns()
+func (_Rebaser *RebaserSession) CancelDefaultAdminTransfer() (*types.Transaction, error) {
+	return _Rebaser.Contract.CancelDefaultAdminTransfer(&_Rebaser.TransactOpts)
 }
 
-// BurnerDeposit is a paid mutator transaction binding the contract method 0x03493046.
+// CancelDefaultAdminTransfer is a paid mutator transaction binding the contract method 0xd602b9fd.
 //
-// Solidity: function burnerDeposit(uint256 amount) returns()
-func (_Rebaser *RebaserTransactorSession) BurnerDeposit(amount *big.Int) (*types.Transaction, error) {
-	return _Rebaser.Contract.BurnerDeposit(&_Rebaser.TransactOpts, amount)
+// Solidity: function cancelDefaultAdminTransfer() returns()
+func (_Rebaser *RebaserTransactorSession) CancelDefaultAdminTransfer() (*types.Transaction, error) {
+	return _Rebaser.Contract.CancelDefaultAdminTransfer(&_Rebaser.TransactOpts)
 }
 
-// ClaimFee is a paid mutator transaction binding the contract method 0xddf275c4.
+// ChangeDefaultAdminDelay is a paid mutator transaction binding the contract method 0x649a5ec7.
 //
-// Solidity: function claimFee(uint256 amount, bool max, bool receiveFlip) returns()
-func (_Rebaser *RebaserTransactor) ClaimFee(opts *bind.TransactOpts, amount *big.Int, max bool, receiveFlip bool) (*types.Transaction, error) {
-	return _Rebaser.contract.Transact(opts, "claimFee", amount, max, receiveFlip)
+// Solidity: function changeDefaultAdminDelay(uint48 newDelay) returns()
+func (_Rebaser *RebaserTransactor) ChangeDefaultAdminDelay(opts *bind.TransactOpts, newDelay *big.Int) (*types.Transaction, error) {
+	return _Rebaser.contract.Transact(opts, "changeDefaultAdminDelay", newDelay)
 }
 
-// ClaimFee is a paid mutator transaction binding the contract method 0xddf275c4.
+// ChangeDefaultAdminDelay is a paid mutator transaction binding the contract method 0x649a5ec7.
 //
-// Solidity: function claimFee(uint256 amount, bool max, bool receiveFlip) returns()
-func (_Rebaser *RebaserSession) ClaimFee(amount *big.Int, max bool, receiveFlip bool) (*types.Transaction, error) {
-	return _Rebaser.Contract.ClaimFee(&_Rebaser.TransactOpts, amount, max, receiveFlip)
+// Solidity: function changeDefaultAdminDelay(uint48 newDelay) returns()
+func (_Rebaser *RebaserSession) ChangeDefaultAdminDelay(newDelay *big.Int) (*types.Transaction, error) {
+	return _Rebaser.Contract.ChangeDefaultAdminDelay(&_Rebaser.TransactOpts, newDelay)
 }
 
-// ClaimFee is a paid mutator transaction binding the contract method 0xddf275c4.
+// ChangeDefaultAdminDelay is a paid mutator transaction binding the contract method 0x649a5ec7.
 //
-// Solidity: function claimFee(uint256 amount, bool max, bool receiveFlip) returns()
-func (_Rebaser *RebaserTransactorSession) ClaimFee(amount *big.Int, max bool, receiveFlip bool) (*types.Transaction, error) {
-	return _Rebaser.Contract.ClaimFee(&_Rebaser.TransactOpts, amount, max, receiveFlip)
+// Solidity: function changeDefaultAdminDelay(uint48 newDelay) returns()
+func (_Rebaser *RebaserTransactorSession) ChangeDefaultAdminDelay(newDelay *big.Int) (*types.Transaction, error) {
+	return _Rebaser.Contract.ChangeDefaultAdminDelay(&_Rebaser.TransactOpts, newDelay)
+}
+
+// ClaimFee is a paid mutator transaction binding the contract method 0x109fc167.
+//
+// Solidity: function claimFee(uint256 amount, bool max, bool receiveFlip, uint256 operatorId) returns()
+func (_Rebaser *RebaserTransactor) ClaimFee(opts *bind.TransactOpts, amount *big.Int, max bool, receiveFlip bool, operatorId *big.Int) (*types.Transaction, error) {
+	return _Rebaser.contract.Transact(opts, "claimFee", amount, max, receiveFlip, operatorId)
+}
+
+// ClaimFee is a paid mutator transaction binding the contract method 0x109fc167.
+//
+// Solidity: function claimFee(uint256 amount, bool max, bool receiveFlip, uint256 operatorId) returns()
+func (_Rebaser *RebaserSession) ClaimFee(amount *big.Int, max bool, receiveFlip bool, operatorId *big.Int) (*types.Transaction, error) {
+	return _Rebaser.Contract.ClaimFee(&_Rebaser.TransactOpts, amount, max, receiveFlip, operatorId)
+}
+
+// ClaimFee is a paid mutator transaction binding the contract method 0x109fc167.
+//
+// Solidity: function claimFee(uint256 amount, bool max, bool receiveFlip, uint256 operatorId) returns()
+func (_Rebaser *RebaserTransactorSession) ClaimFee(amount *big.Int, max bool, receiveFlip bool, operatorId *big.Int) (*types.Transaction, error) {
+	return _Rebaser.Contract.ClaimFee(&_Rebaser.TransactOpts, amount, max, receiveFlip, operatorId)
+}
+
+// ClaimServiceFee is a paid mutator transaction binding the contract method 0x4754b7a1.
+//
+// Solidity: function claimServiceFee(uint256 amount, bool max, bool receiveFlip) returns()
+func (_Rebaser *RebaserTransactor) ClaimServiceFee(opts *bind.TransactOpts, amount *big.Int, max bool, receiveFlip bool) (*types.Transaction, error) {
+	return _Rebaser.contract.Transact(opts, "claimServiceFee", amount, max, receiveFlip)
+}
+
+// ClaimServiceFee is a paid mutator transaction binding the contract method 0x4754b7a1.
+//
+// Solidity: function claimServiceFee(uint256 amount, bool max, bool receiveFlip) returns()
+func (_Rebaser *RebaserSession) ClaimServiceFee(amount *big.Int, max bool, receiveFlip bool) (*types.Transaction, error) {
+	return _Rebaser.Contract.ClaimServiceFee(&_Rebaser.TransactOpts, amount, max, receiveFlip)
+}
+
+// ClaimServiceFee is a paid mutator transaction binding the contract method 0x4754b7a1.
+//
+// Solidity: function claimServiceFee(uint256 amount, bool max, bool receiveFlip) returns()
+func (_Rebaser *RebaserTransactorSession) ClaimServiceFee(amount *big.Int, max bool, receiveFlip bool) (*types.Transaction, error) {
+	return _Rebaser.Contract.ClaimServiceFee(&_Rebaser.TransactOpts, amount, max, receiveFlip)
+}
+
+// GrantRole is a paid mutator transaction binding the contract method 0x2f2ff15d.
+//
+// Solidity: function grantRole(bytes32 role, address account) returns()
+func (_Rebaser *RebaserTransactor) GrantRole(opts *bind.TransactOpts, role [32]byte, account common.Address) (*types.Transaction, error) {
+	return _Rebaser.contract.Transact(opts, "grantRole", role, account)
+}
+
+// GrantRole is a paid mutator transaction binding the contract method 0x2f2ff15d.
+//
+// Solidity: function grantRole(bytes32 role, address account) returns()
+func (_Rebaser *RebaserSession) GrantRole(role [32]byte, account common.Address) (*types.Transaction, error) {
+	return _Rebaser.Contract.GrantRole(&_Rebaser.TransactOpts, role, account)
+}
+
+// GrantRole is a paid mutator transaction binding the contract method 0x2f2ff15d.
+//
+// Solidity: function grantRole(bytes32 role, address account) returns()
+func (_Rebaser *RebaserTransactorSession) GrantRole(role [32]byte, account common.Address) (*types.Transaction, error) {
+	return _Rebaser.Contract.GrantRole(&_Rebaser.TransactOpts, role, account)
 }
 
 // Initialize is a paid mutator transaction binding the contract method 0x2c35da8e.
@@ -771,93 +1316,177 @@ func (_Rebaser *RebaserTransactorSession) Initialize(addresses [8]common.Address
 	return _Rebaser.Contract.Initialize(&_Rebaser.TransactOpts, addresses, feeBps_, aprThresholdBps_, slashThresholdBps_, rebaseInterval_)
 }
 
-// Rebase is a paid mutator transaction binding the contract method 0x7af548c1.
+// Rebase is a paid mutator transaction binding the contract method 0xf063b32d.
 //
-// Solidity: function rebase(uint256 epoch, uint256 stateChainBalance, bool takeFee) returns()
-func (_Rebaser *RebaserTransactor) Rebase(opts *bind.TransactOpts, epoch *big.Int, stateChainBalance *big.Int, takeFee bool) (*types.Transaction, error) {
-	return _Rebaser.contract.Transact(opts, "rebase", epoch, stateChainBalance, takeFee)
+// Solidity: function rebase(uint256 epoch, uint256[] validatorBalances, bytes32[] addresses, bool takeFee) returns()
+func (_Rebaser *RebaserTransactor) Rebase(opts *bind.TransactOpts, epoch *big.Int, validatorBalances []*big.Int, addresses [][32]byte, takeFee bool) (*types.Transaction, error) {
+	return _Rebaser.contract.Transact(opts, "rebase", epoch, validatorBalances, addresses, takeFee)
 }
 
-// Rebase is a paid mutator transaction binding the contract method 0x7af548c1.
+// Rebase is a paid mutator transaction binding the contract method 0xf063b32d.
 //
-// Solidity: function rebase(uint256 epoch, uint256 stateChainBalance, bool takeFee) returns()
-func (_Rebaser *RebaserSession) Rebase(epoch *big.Int, stateChainBalance *big.Int, takeFee bool) (*types.Transaction, error) {
-	return _Rebaser.Contract.Rebase(&_Rebaser.TransactOpts, epoch, stateChainBalance, takeFee)
+// Solidity: function rebase(uint256 epoch, uint256[] validatorBalances, bytes32[] addresses, bool takeFee) returns()
+func (_Rebaser *RebaserSession) Rebase(epoch *big.Int, validatorBalances []*big.Int, addresses [][32]byte, takeFee bool) (*types.Transaction, error) {
+	return _Rebaser.Contract.Rebase(&_Rebaser.TransactOpts, epoch, validatorBalances, addresses, takeFee)
 }
 
-// Rebase is a paid mutator transaction binding the contract method 0x7af548c1.
+// Rebase is a paid mutator transaction binding the contract method 0xf063b32d.
 //
-// Solidity: function rebase(uint256 epoch, uint256 stateChainBalance, bool takeFee) returns()
-func (_Rebaser *RebaserTransactorSession) Rebase(epoch *big.Int, stateChainBalance *big.Int, takeFee bool) (*types.Transaction, error) {
-	return _Rebaser.Contract.Rebase(&_Rebaser.TransactOpts, epoch, stateChainBalance, takeFee)
+// Solidity: function rebase(uint256 epoch, uint256[] validatorBalances, bytes32[] addresses, bool takeFee) returns()
+func (_Rebaser *RebaserTransactorSession) Rebase(epoch *big.Int, validatorBalances []*big.Int, addresses [][32]byte, takeFee bool) (*types.Transaction, error) {
+	return _Rebaser.Contract.Rebase(&_Rebaser.TransactOpts, epoch, validatorBalances, addresses, takeFee)
 }
 
-// SetFeeBps is a paid mutator transaction binding the contract method 0x04676e70.
+// RenounceRole is a paid mutator transaction binding the contract method 0x36568abe.
 //
-// Solidity: function setFeeBps(uint8 feeBps_) returns()
-func (_Rebaser *RebaserTransactor) SetFeeBps(opts *bind.TransactOpts, feeBps_ uint8) (*types.Transaction, error) {
+// Solidity: function renounceRole(bytes32 role, address account) returns()
+func (_Rebaser *RebaserTransactor) RenounceRole(opts *bind.TransactOpts, role [32]byte, account common.Address) (*types.Transaction, error) {
+	return _Rebaser.contract.Transact(opts, "renounceRole", role, account)
+}
+
+// RenounceRole is a paid mutator transaction binding the contract method 0x36568abe.
+//
+// Solidity: function renounceRole(bytes32 role, address account) returns()
+func (_Rebaser *RebaserSession) RenounceRole(role [32]byte, account common.Address) (*types.Transaction, error) {
+	return _Rebaser.Contract.RenounceRole(&_Rebaser.TransactOpts, role, account)
+}
+
+// RenounceRole is a paid mutator transaction binding the contract method 0x36568abe.
+//
+// Solidity: function renounceRole(bytes32 role, address account) returns()
+func (_Rebaser *RebaserTransactorSession) RenounceRole(role [32]byte, account common.Address) (*types.Transaction, error) {
+	return _Rebaser.Contract.RenounceRole(&_Rebaser.TransactOpts, role, account)
+}
+
+// RevokeRole is a paid mutator transaction binding the contract method 0xd547741f.
+//
+// Solidity: function revokeRole(bytes32 role, address account) returns()
+func (_Rebaser *RebaserTransactor) RevokeRole(opts *bind.TransactOpts, role [32]byte, account common.Address) (*types.Transaction, error) {
+	return _Rebaser.contract.Transact(opts, "revokeRole", role, account)
+}
+
+// RevokeRole is a paid mutator transaction binding the contract method 0xd547741f.
+//
+// Solidity: function revokeRole(bytes32 role, address account) returns()
+func (_Rebaser *RebaserSession) RevokeRole(role [32]byte, account common.Address) (*types.Transaction, error) {
+	return _Rebaser.Contract.RevokeRole(&_Rebaser.TransactOpts, role, account)
+}
+
+// RevokeRole is a paid mutator transaction binding the contract method 0xd547741f.
+//
+// Solidity: function revokeRole(bytes32 role, address account) returns()
+func (_Rebaser *RebaserTransactorSession) RevokeRole(role [32]byte, account common.Address) (*types.Transaction, error) {
+	return _Rebaser.Contract.RevokeRole(&_Rebaser.TransactOpts, role, account)
+}
+
+// RollbackDefaultAdminDelay is a paid mutator transaction binding the contract method 0x0aa6220b.
+//
+// Solidity: function rollbackDefaultAdminDelay() returns()
+func (_Rebaser *RebaserTransactor) RollbackDefaultAdminDelay(opts *bind.TransactOpts) (*types.Transaction, error) {
+	return _Rebaser.contract.Transact(opts, "rollbackDefaultAdminDelay")
+}
+
+// RollbackDefaultAdminDelay is a paid mutator transaction binding the contract method 0x0aa6220b.
+//
+// Solidity: function rollbackDefaultAdminDelay() returns()
+func (_Rebaser *RebaserSession) RollbackDefaultAdminDelay() (*types.Transaction, error) {
+	return _Rebaser.Contract.RollbackDefaultAdminDelay(&_Rebaser.TransactOpts)
+}
+
+// RollbackDefaultAdminDelay is a paid mutator transaction binding the contract method 0x0aa6220b.
+//
+// Solidity: function rollbackDefaultAdminDelay() returns()
+func (_Rebaser *RebaserTransactorSession) RollbackDefaultAdminDelay() (*types.Transaction, error) {
+	return _Rebaser.Contract.RollbackDefaultAdminDelay(&_Rebaser.TransactOpts)
+}
+
+// SetAprThresholdBps is a paid mutator transaction binding the contract method 0x064d9d3d.
+//
+// Solidity: function setAprThresholdBps(uint256 aprThresholdBps_) returns()
+func (_Rebaser *RebaserTransactor) SetAprThresholdBps(opts *bind.TransactOpts, aprThresholdBps_ *big.Int) (*types.Transaction, error) {
+	return _Rebaser.contract.Transact(opts, "setAprThresholdBps", aprThresholdBps_)
+}
+
+// SetAprThresholdBps is a paid mutator transaction binding the contract method 0x064d9d3d.
+//
+// Solidity: function setAprThresholdBps(uint256 aprThresholdBps_) returns()
+func (_Rebaser *RebaserSession) SetAprThresholdBps(aprThresholdBps_ *big.Int) (*types.Transaction, error) {
+	return _Rebaser.Contract.SetAprThresholdBps(&_Rebaser.TransactOpts, aprThresholdBps_)
+}
+
+// SetAprThresholdBps is a paid mutator transaction binding the contract method 0x064d9d3d.
+//
+// Solidity: function setAprThresholdBps(uint256 aprThresholdBps_) returns()
+func (_Rebaser *RebaserTransactorSession) SetAprThresholdBps(aprThresholdBps_ *big.Int) (*types.Transaction, error) {
+	return _Rebaser.Contract.SetAprThresholdBps(&_Rebaser.TransactOpts, aprThresholdBps_)
+}
+
+// SetFeeBps is a paid mutator transaction binding the contract method 0x72c27b62.
+//
+// Solidity: function setFeeBps(uint256 feeBps_) returns()
+func (_Rebaser *RebaserTransactor) SetFeeBps(opts *bind.TransactOpts, feeBps_ *big.Int) (*types.Transaction, error) {
 	return _Rebaser.contract.Transact(opts, "setFeeBps", feeBps_)
 }
 
-// SetFeeBps is a paid mutator transaction binding the contract method 0x04676e70.
+// SetFeeBps is a paid mutator transaction binding the contract method 0x72c27b62.
 //
-// Solidity: function setFeeBps(uint8 feeBps_) returns()
-func (_Rebaser *RebaserSession) SetFeeBps(feeBps_ uint8) (*types.Transaction, error) {
+// Solidity: function setFeeBps(uint256 feeBps_) returns()
+func (_Rebaser *RebaserSession) SetFeeBps(feeBps_ *big.Int) (*types.Transaction, error) {
 	return _Rebaser.Contract.SetFeeBps(&_Rebaser.TransactOpts, feeBps_)
 }
 
-// SetFeeBps is a paid mutator transaction binding the contract method 0x04676e70.
+// SetFeeBps is a paid mutator transaction binding the contract method 0x72c27b62.
 //
-// Solidity: function setFeeBps(uint8 feeBps_) returns()
-func (_Rebaser *RebaserTransactorSession) SetFeeBps(feeBps_ uint8) (*types.Transaction, error) {
+// Solidity: function setFeeBps(uint256 feeBps_) returns()
+func (_Rebaser *RebaserTransactorSession) SetFeeBps(feeBps_ *big.Int) (*types.Transaction, error) {
 	return _Rebaser.Contract.SetFeeBps(&_Rebaser.TransactOpts, feeBps_)
 }
 
-// SetFeeRecipient is a paid mutator transaction binding the contract method 0xe74b981b.
+// SetRebaseInterval is a paid mutator transaction binding the contract method 0xef037fb9.
 //
-// Solidity: function setFeeRecipient(address feeRecipient_) returns()
-func (_Rebaser *RebaserTransactor) SetFeeRecipient(opts *bind.TransactOpts, feeRecipient_ common.Address) (*types.Transaction, error) {
-	return _Rebaser.contract.Transact(opts, "setFeeRecipient", feeRecipient_)
+// Solidity: function setRebaseInterval(uint256 rebaseInterval_) returns()
+func (_Rebaser *RebaserTransactor) SetRebaseInterval(opts *bind.TransactOpts, rebaseInterval_ *big.Int) (*types.Transaction, error) {
+	return _Rebaser.contract.Transact(opts, "setRebaseInterval", rebaseInterval_)
 }
 
-// SetFeeRecipient is a paid mutator transaction binding the contract method 0xe74b981b.
+// SetRebaseInterval is a paid mutator transaction binding the contract method 0xef037fb9.
 //
-// Solidity: function setFeeRecipient(address feeRecipient_) returns()
-func (_Rebaser *RebaserSession) SetFeeRecipient(feeRecipient_ common.Address) (*types.Transaction, error) {
-	return _Rebaser.Contract.SetFeeRecipient(&_Rebaser.TransactOpts, feeRecipient_)
+// Solidity: function setRebaseInterval(uint256 rebaseInterval_) returns()
+func (_Rebaser *RebaserSession) SetRebaseInterval(rebaseInterval_ *big.Int) (*types.Transaction, error) {
+	return _Rebaser.Contract.SetRebaseInterval(&_Rebaser.TransactOpts, rebaseInterval_)
 }
 
-// SetFeeRecipient is a paid mutator transaction binding the contract method 0xe74b981b.
+// SetRebaseInterval is a paid mutator transaction binding the contract method 0xef037fb9.
 //
-// Solidity: function setFeeRecipient(address feeRecipient_) returns()
-func (_Rebaser *RebaserTransactorSession) SetFeeRecipient(feeRecipient_ common.Address) (*types.Transaction, error) {
-	return _Rebaser.Contract.SetFeeRecipient(&_Rebaser.TransactOpts, feeRecipient_)
+// Solidity: function setRebaseInterval(uint256 rebaseInterval_) returns()
+func (_Rebaser *RebaserTransactorSession) SetRebaseInterval(rebaseInterval_ *big.Int) (*types.Transaction, error) {
+	return _Rebaser.Contract.SetRebaseInterval(&_Rebaser.TransactOpts, rebaseInterval_)
 }
 
-// SetManager is a paid mutator transaction binding the contract method 0xd0ebdbe7.
+// SetSlashThresholdBps is a paid mutator transaction binding the contract method 0x25837385.
 //
-// Solidity: function setManager(address manager_) returns()
-func (_Rebaser *RebaserTransactor) SetManager(opts *bind.TransactOpts, manager_ common.Address) (*types.Transaction, error) {
-	return _Rebaser.contract.Transact(opts, "setManager", manager_)
+// Solidity: function setSlashThresholdBps(uint256 slashThresholdBps_) returns()
+func (_Rebaser *RebaserTransactor) SetSlashThresholdBps(opts *bind.TransactOpts, slashThresholdBps_ *big.Int) (*types.Transaction, error) {
+	return _Rebaser.contract.Transact(opts, "setSlashThresholdBps", slashThresholdBps_)
 }
 
-// SetManager is a paid mutator transaction binding the contract method 0xd0ebdbe7.
+// SetSlashThresholdBps is a paid mutator transaction binding the contract method 0x25837385.
 //
-// Solidity: function setManager(address manager_) returns()
-func (_Rebaser *RebaserSession) SetManager(manager_ common.Address) (*types.Transaction, error) {
-	return _Rebaser.Contract.SetManager(&_Rebaser.TransactOpts, manager_)
+// Solidity: function setSlashThresholdBps(uint256 slashThresholdBps_) returns()
+func (_Rebaser *RebaserSession) SetSlashThresholdBps(slashThresholdBps_ *big.Int) (*types.Transaction, error) {
+	return _Rebaser.Contract.SetSlashThresholdBps(&_Rebaser.TransactOpts, slashThresholdBps_)
 }
 
-// SetManager is a paid mutator transaction binding the contract method 0xd0ebdbe7.
+// SetSlashThresholdBps is a paid mutator transaction binding the contract method 0x25837385.
 //
-// Solidity: function setManager(address manager_) returns()
-func (_Rebaser *RebaserTransactorSession) SetManager(manager_ common.Address) (*types.Transaction, error) {
-	return _Rebaser.Contract.SetManager(&_Rebaser.TransactOpts, manager_)
+// Solidity: function setSlashThresholdBps(uint256 slashThresholdBps_) returns()
+func (_Rebaser *RebaserTransactorSession) SetSlashThresholdBps(slashThresholdBps_ *big.Int) (*types.Transaction, error) {
+	return _Rebaser.Contract.SetSlashThresholdBps(&_Rebaser.TransactOpts, slashThresholdBps_)
 }
 
-// RebaserAprIterator is returned from FilterApr and is used to iterate over the raw logs and unpacked data for Apr events raised by the Rebaser contract.
-type RebaserAprIterator struct {
-	Event *RebaserApr // Event containing the contract specifics and raw log
+// RebaserDefaultAdminDelayChangeCanceledIterator is returned from FilterDefaultAdminDelayChangeCanceled and is used to iterate over the raw logs and unpacked data for DefaultAdminDelayChangeCanceled events raised by the Rebaser contract.
+type RebaserDefaultAdminDelayChangeCanceledIterator struct {
+	Event *RebaserDefaultAdminDelayChangeCanceled // Event containing the contract specifics and raw log
 
 	contract *bind.BoundContract // Generic contract to use for unpacking event data
 	event    string              // Event name to use for unpacking event data
@@ -871,7 +1500,7 @@ type RebaserAprIterator struct {
 // Next advances the iterator to the subsequent event, returning whether there
 // are any more events found. In case of a retrieval or parsing error, false is
 // returned and Error() can be queried for the exact failure.
-func (it *RebaserAprIterator) Next() bool {
+func (it *RebaserDefaultAdminDelayChangeCanceledIterator) Next() bool {
 	// If the iterator failed, stop iterating
 	if it.fail != nil {
 		return false
@@ -880,7 +1509,7 @@ func (it *RebaserAprIterator) Next() bool {
 	if it.done {
 		select {
 		case log := <-it.logs:
-			it.Event = new(RebaserApr)
+			it.Event = new(RebaserDefaultAdminDelayChangeCanceled)
 			if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
 				it.fail = err
 				return false
@@ -895,7 +1524,7 @@ func (it *RebaserAprIterator) Next() bool {
 	// Iterator still in progress, wait for either a data or an error event
 	select {
 	case log := <-it.logs:
-		it.Event = new(RebaserApr)
+		it.Event = new(RebaserDefaultAdminDelayChangeCanceled)
 		if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
 			it.fail = err
 			return false
@@ -911,41 +1540,40 @@ func (it *RebaserAprIterator) Next() bool {
 }
 
 // Error returns any retrieval or parsing error occurred during filtering.
-func (it *RebaserAprIterator) Error() error {
+func (it *RebaserDefaultAdminDelayChangeCanceledIterator) Error() error {
 	return it.fail
 }
 
 // Close terminates the iteration process, releasing any pending underlying
 // resources.
-func (it *RebaserAprIterator) Close() error {
+func (it *RebaserDefaultAdminDelayChangeCanceledIterator) Close() error {
 	it.sub.Unsubscribe()
 	return nil
 }
 
-// RebaserApr represents a Apr event raised by the Rebaser contract.
-type RebaserApr struct {
-	AprBps *big.Int
-	Raw    types.Log // Blockchain specific contextual infos
+// RebaserDefaultAdminDelayChangeCanceled represents a DefaultAdminDelayChangeCanceled event raised by the Rebaser contract.
+type RebaserDefaultAdminDelayChangeCanceled struct {
+	Raw types.Log // Blockchain specific contextual infos
 }
 
-// FilterApr is a free log retrieval operation binding the contract event 0x1db26c1308c9fc768c4e6a42a81c12c3fb8eff3bbe56e69fad8e71e7ce441302.
+// FilterDefaultAdminDelayChangeCanceled is a free log retrieval operation binding the contract event 0x2b1fa2edafe6f7b9e97c1a9e0c3660e645beb2dcaa2d45bdbf9beaf5472e1ec5.
 //
-// Solidity: event Apr(uint256 aprBps)
-func (_Rebaser *RebaserFilterer) FilterApr(opts *bind.FilterOpts) (*RebaserAprIterator, error) {
+// Solidity: event DefaultAdminDelayChangeCanceled()
+func (_Rebaser *RebaserFilterer) FilterDefaultAdminDelayChangeCanceled(opts *bind.FilterOpts) (*RebaserDefaultAdminDelayChangeCanceledIterator, error) {
 
-	logs, sub, err := _Rebaser.contract.FilterLogs(opts, "Apr")
+	logs, sub, err := _Rebaser.contract.FilterLogs(opts, "DefaultAdminDelayChangeCanceled")
 	if err != nil {
 		return nil, err
 	}
-	return &RebaserAprIterator{contract: _Rebaser.contract, event: "Apr", logs: logs, sub: sub}, nil
+	return &RebaserDefaultAdminDelayChangeCanceledIterator{contract: _Rebaser.contract, event: "DefaultAdminDelayChangeCanceled", logs: logs, sub: sub}, nil
 }
 
-// WatchApr is a free log subscription operation binding the contract event 0x1db26c1308c9fc768c4e6a42a81c12c3fb8eff3bbe56e69fad8e71e7ce441302.
+// WatchDefaultAdminDelayChangeCanceled is a free log subscription operation binding the contract event 0x2b1fa2edafe6f7b9e97c1a9e0c3660e645beb2dcaa2d45bdbf9beaf5472e1ec5.
 //
-// Solidity: event Apr(uint256 aprBps)
-func (_Rebaser *RebaserFilterer) WatchApr(opts *bind.WatchOpts, sink chan<- *RebaserApr) (event.Subscription, error) {
+// Solidity: event DefaultAdminDelayChangeCanceled()
+func (_Rebaser *RebaserFilterer) WatchDefaultAdminDelayChangeCanceled(opts *bind.WatchOpts, sink chan<- *RebaserDefaultAdminDelayChangeCanceled) (event.Subscription, error) {
 
-	logs, sub, err := _Rebaser.contract.WatchLogs(opts, "Apr")
+	logs, sub, err := _Rebaser.contract.WatchLogs(opts, "DefaultAdminDelayChangeCanceled")
 	if err != nil {
 		return nil, err
 	}
@@ -955,8 +1583,8 @@ func (_Rebaser *RebaserFilterer) WatchApr(opts *bind.WatchOpts, sink chan<- *Reb
 			select {
 			case log := <-logs:
 				// New log arrived, parse the event and forward to the user
-				event := new(RebaserApr)
-				if err := _Rebaser.contract.UnpackLog(event, "Apr", log); err != nil {
+				event := new(RebaserDefaultAdminDelayChangeCanceled)
+				if err := _Rebaser.contract.UnpackLog(event, "DefaultAdminDelayChangeCanceled", log); err != nil {
 					return err
 				}
 				event.Raw = log
@@ -977,21 +1605,21 @@ func (_Rebaser *RebaserFilterer) WatchApr(opts *bind.WatchOpts, sink chan<- *Reb
 	}), nil
 }
 
-// ParseApr is a log parse operation binding the contract event 0x1db26c1308c9fc768c4e6a42a81c12c3fb8eff3bbe56e69fad8e71e7ce441302.
+// ParseDefaultAdminDelayChangeCanceled is a log parse operation binding the contract event 0x2b1fa2edafe6f7b9e97c1a9e0c3660e645beb2dcaa2d45bdbf9beaf5472e1ec5.
 //
-// Solidity: event Apr(uint256 aprBps)
-func (_Rebaser *RebaserFilterer) ParseApr(log types.Log) (*RebaserApr, error) {
-	event := new(RebaserApr)
-	if err := _Rebaser.contract.UnpackLog(event, "Apr", log); err != nil {
+// Solidity: event DefaultAdminDelayChangeCanceled()
+func (_Rebaser *RebaserFilterer) ParseDefaultAdminDelayChangeCanceled(log types.Log) (*RebaserDefaultAdminDelayChangeCanceled, error) {
+	event := new(RebaserDefaultAdminDelayChangeCanceled)
+	if err := _Rebaser.contract.UnpackLog(event, "DefaultAdminDelayChangeCanceled", log); err != nil {
 		return nil, err
 	}
 	event.Raw = log
 	return event, nil
 }
 
-// RebaserBurnIterator is returned from FilterBurn and is used to iterate over the raw logs and unpacked data for Burn events raised by the Rebaser contract.
-type RebaserBurnIterator struct {
-	Event *RebaserBurn // Event containing the contract specifics and raw log
+// RebaserDefaultAdminDelayChangeScheduledIterator is returned from FilterDefaultAdminDelayChangeScheduled and is used to iterate over the raw logs and unpacked data for DefaultAdminDelayChangeScheduled events raised by the Rebaser contract.
+type RebaserDefaultAdminDelayChangeScheduledIterator struct {
+	Event *RebaserDefaultAdminDelayChangeScheduled // Event containing the contract specifics and raw log
 
 	contract *bind.BoundContract // Generic contract to use for unpacking event data
 	event    string              // Event name to use for unpacking event data
@@ -1005,7 +1633,7 @@ type RebaserBurnIterator struct {
 // Next advances the iterator to the subsequent event, returning whether there
 // are any more events found. In case of a retrieval or parsing error, false is
 // returned and Error() can be queried for the exact failure.
-func (it *RebaserBurnIterator) Next() bool {
+func (it *RebaserDefaultAdminDelayChangeScheduledIterator) Next() bool {
 	// If the iterator failed, stop iterating
 	if it.fail != nil {
 		return false
@@ -1014,7 +1642,7 @@ func (it *RebaserBurnIterator) Next() bool {
 	if it.done {
 		select {
 		case log := <-it.logs:
-			it.Event = new(RebaserBurn)
+			it.Event = new(RebaserDefaultAdminDelayChangeScheduled)
 			if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
 				it.fail = err
 				return false
@@ -1029,7 +1657,7 @@ func (it *RebaserBurnIterator) Next() bool {
 	// Iterator still in progress, wait for either a data or an error event
 	select {
 	case log := <-it.logs:
-		it.Event = new(RebaserBurn)
+		it.Event = new(RebaserDefaultAdminDelayChangeScheduled)
 		if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
 			it.fail = err
 			return false
@@ -1045,42 +1673,42 @@ func (it *RebaserBurnIterator) Next() bool {
 }
 
 // Error returns any retrieval or parsing error occurred during filtering.
-func (it *RebaserBurnIterator) Error() error {
+func (it *RebaserDefaultAdminDelayChangeScheduledIterator) Error() error {
 	return it.fail
 }
 
 // Close terminates the iteration process, releasing any pending underlying
 // resources.
-func (it *RebaserBurnIterator) Close() error {
+func (it *RebaserDefaultAdminDelayChangeScheduledIterator) Close() error {
 	it.sub.Unsubscribe()
 	return nil
 }
 
-// RebaserBurn represents a Burn event raised by the Rebaser contract.
-type RebaserBurn struct {
-	Amount *big.Int
-	BurnId *big.Int
-	Raw    types.Log // Blockchain specific contextual infos
+// RebaserDefaultAdminDelayChangeScheduled represents a DefaultAdminDelayChangeScheduled event raised by the Rebaser contract.
+type RebaserDefaultAdminDelayChangeScheduled struct {
+	NewDelay       *big.Int
+	EffectSchedule *big.Int
+	Raw            types.Log // Blockchain specific contextual infos
 }
 
-// FilterBurn is a free log retrieval operation binding the contract event 0x410c5c259085cde81fedf70c1aa308ec839373c26e9b7ada6560a2aca0254eb6.
+// FilterDefaultAdminDelayChangeScheduled is a free log retrieval operation binding the contract event 0xf1038c18cf84a56e432fdbfaf746924b7ea511dfe03a6506a0ceba4888788d9b.
 //
-// Solidity: event Burn(uint256 amount, uint256 burn_id)
-func (_Rebaser *RebaserFilterer) FilterBurn(opts *bind.FilterOpts) (*RebaserBurnIterator, error) {
+// Solidity: event DefaultAdminDelayChangeScheduled(uint48 newDelay, uint48 effectSchedule)
+func (_Rebaser *RebaserFilterer) FilterDefaultAdminDelayChangeScheduled(opts *bind.FilterOpts) (*RebaserDefaultAdminDelayChangeScheduledIterator, error) {
 
-	logs, sub, err := _Rebaser.contract.FilterLogs(opts, "Burn")
+	logs, sub, err := _Rebaser.contract.FilterLogs(opts, "DefaultAdminDelayChangeScheduled")
 	if err != nil {
 		return nil, err
 	}
-	return &RebaserBurnIterator{contract: _Rebaser.contract, event: "Burn", logs: logs, sub: sub}, nil
+	return &RebaserDefaultAdminDelayChangeScheduledIterator{contract: _Rebaser.contract, event: "DefaultAdminDelayChangeScheduled", logs: logs, sub: sub}, nil
 }
 
-// WatchBurn is a free log subscription operation binding the contract event 0x410c5c259085cde81fedf70c1aa308ec839373c26e9b7ada6560a2aca0254eb6.
+// WatchDefaultAdminDelayChangeScheduled is a free log subscription operation binding the contract event 0xf1038c18cf84a56e432fdbfaf746924b7ea511dfe03a6506a0ceba4888788d9b.
 //
-// Solidity: event Burn(uint256 amount, uint256 burn_id)
-func (_Rebaser *RebaserFilterer) WatchBurn(opts *bind.WatchOpts, sink chan<- *RebaserBurn) (event.Subscription, error) {
+// Solidity: event DefaultAdminDelayChangeScheduled(uint48 newDelay, uint48 effectSchedule)
+func (_Rebaser *RebaserFilterer) WatchDefaultAdminDelayChangeScheduled(opts *bind.WatchOpts, sink chan<- *RebaserDefaultAdminDelayChangeScheduled) (event.Subscription, error) {
 
-	logs, sub, err := _Rebaser.contract.WatchLogs(opts, "Burn")
+	logs, sub, err := _Rebaser.contract.WatchLogs(opts, "DefaultAdminDelayChangeScheduled")
 	if err != nil {
 		return nil, err
 	}
@@ -1090,8 +1718,8 @@ func (_Rebaser *RebaserFilterer) WatchBurn(opts *bind.WatchOpts, sink chan<- *Re
 			select {
 			case log := <-logs:
 				// New log arrived, parse the event and forward to the user
-				event := new(RebaserBurn)
-				if err := _Rebaser.contract.UnpackLog(event, "Burn", log); err != nil {
+				event := new(RebaserDefaultAdminDelayChangeScheduled)
+				if err := _Rebaser.contract.UnpackLog(event, "DefaultAdminDelayChangeScheduled", log); err != nil {
 					return err
 				}
 				event.Raw = log
@@ -1112,12 +1740,290 @@ func (_Rebaser *RebaserFilterer) WatchBurn(opts *bind.WatchOpts, sink chan<- *Re
 	}), nil
 }
 
-// ParseBurn is a log parse operation binding the contract event 0x410c5c259085cde81fedf70c1aa308ec839373c26e9b7ada6560a2aca0254eb6.
+// ParseDefaultAdminDelayChangeScheduled is a log parse operation binding the contract event 0xf1038c18cf84a56e432fdbfaf746924b7ea511dfe03a6506a0ceba4888788d9b.
 //
-// Solidity: event Burn(uint256 amount, uint256 burn_id)
-func (_Rebaser *RebaserFilterer) ParseBurn(log types.Log) (*RebaserBurn, error) {
-	event := new(RebaserBurn)
-	if err := _Rebaser.contract.UnpackLog(event, "Burn", log); err != nil {
+// Solidity: event DefaultAdminDelayChangeScheduled(uint48 newDelay, uint48 effectSchedule)
+func (_Rebaser *RebaserFilterer) ParseDefaultAdminDelayChangeScheduled(log types.Log) (*RebaserDefaultAdminDelayChangeScheduled, error) {
+	event := new(RebaserDefaultAdminDelayChangeScheduled)
+	if err := _Rebaser.contract.UnpackLog(event, "DefaultAdminDelayChangeScheduled", log); err != nil {
+		return nil, err
+	}
+	event.Raw = log
+	return event, nil
+}
+
+// RebaserDefaultAdminTransferCanceledIterator is returned from FilterDefaultAdminTransferCanceled and is used to iterate over the raw logs and unpacked data for DefaultAdminTransferCanceled events raised by the Rebaser contract.
+type RebaserDefaultAdminTransferCanceledIterator struct {
+	Event *RebaserDefaultAdminTransferCanceled // Event containing the contract specifics and raw log
+
+	contract *bind.BoundContract // Generic contract to use for unpacking event data
+	event    string              // Event name to use for unpacking event data
+
+	logs chan types.Log        // Log channel receiving the found contract events
+	sub  ethereum.Subscription // Subscription for errors, completion and termination
+	done bool                  // Whether the subscription completed delivering logs
+	fail error                 // Occurred error to stop iteration
+}
+
+// Next advances the iterator to the subsequent event, returning whether there
+// are any more events found. In case of a retrieval or parsing error, false is
+// returned and Error() can be queried for the exact failure.
+func (it *RebaserDefaultAdminTransferCanceledIterator) Next() bool {
+	// If the iterator failed, stop iterating
+	if it.fail != nil {
+		return false
+	}
+	// If the iterator completed, deliver directly whatever's available
+	if it.done {
+		select {
+		case log := <-it.logs:
+			it.Event = new(RebaserDefaultAdminTransferCanceled)
+			if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
+				it.fail = err
+				return false
+			}
+			it.Event.Raw = log
+			return true
+
+		default:
+			return false
+		}
+	}
+	// Iterator still in progress, wait for either a data or an error event
+	select {
+	case log := <-it.logs:
+		it.Event = new(RebaserDefaultAdminTransferCanceled)
+		if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
+			it.fail = err
+			return false
+		}
+		it.Event.Raw = log
+		return true
+
+	case err := <-it.sub.Err():
+		it.done = true
+		it.fail = err
+		return it.Next()
+	}
+}
+
+// Error returns any retrieval or parsing error occurred during filtering.
+func (it *RebaserDefaultAdminTransferCanceledIterator) Error() error {
+	return it.fail
+}
+
+// Close terminates the iteration process, releasing any pending underlying
+// resources.
+func (it *RebaserDefaultAdminTransferCanceledIterator) Close() error {
+	it.sub.Unsubscribe()
+	return nil
+}
+
+// RebaserDefaultAdminTransferCanceled represents a DefaultAdminTransferCanceled event raised by the Rebaser contract.
+type RebaserDefaultAdminTransferCanceled struct {
+	Raw types.Log // Blockchain specific contextual infos
+}
+
+// FilterDefaultAdminTransferCanceled is a free log retrieval operation binding the contract event 0x8886ebfc4259abdbc16601dd8fb5678e54878f47b3c34836cfc51154a9605109.
+//
+// Solidity: event DefaultAdminTransferCanceled()
+func (_Rebaser *RebaserFilterer) FilterDefaultAdminTransferCanceled(opts *bind.FilterOpts) (*RebaserDefaultAdminTransferCanceledIterator, error) {
+
+	logs, sub, err := _Rebaser.contract.FilterLogs(opts, "DefaultAdminTransferCanceled")
+	if err != nil {
+		return nil, err
+	}
+	return &RebaserDefaultAdminTransferCanceledIterator{contract: _Rebaser.contract, event: "DefaultAdminTransferCanceled", logs: logs, sub: sub}, nil
+}
+
+// WatchDefaultAdminTransferCanceled is a free log subscription operation binding the contract event 0x8886ebfc4259abdbc16601dd8fb5678e54878f47b3c34836cfc51154a9605109.
+//
+// Solidity: event DefaultAdminTransferCanceled()
+func (_Rebaser *RebaserFilterer) WatchDefaultAdminTransferCanceled(opts *bind.WatchOpts, sink chan<- *RebaserDefaultAdminTransferCanceled) (event.Subscription, error) {
+
+	logs, sub, err := _Rebaser.contract.WatchLogs(opts, "DefaultAdminTransferCanceled")
+	if err != nil {
+		return nil, err
+	}
+	return event.NewSubscription(func(quit <-chan struct{}) error {
+		defer sub.Unsubscribe()
+		for {
+			select {
+			case log := <-logs:
+				// New log arrived, parse the event and forward to the user
+				event := new(RebaserDefaultAdminTransferCanceled)
+				if err := _Rebaser.contract.UnpackLog(event, "DefaultAdminTransferCanceled", log); err != nil {
+					return err
+				}
+				event.Raw = log
+
+				select {
+				case sink <- event:
+				case err := <-sub.Err():
+					return err
+				case <-quit:
+					return nil
+				}
+			case err := <-sub.Err():
+				return err
+			case <-quit:
+				return nil
+			}
+		}
+	}), nil
+}
+
+// ParseDefaultAdminTransferCanceled is a log parse operation binding the contract event 0x8886ebfc4259abdbc16601dd8fb5678e54878f47b3c34836cfc51154a9605109.
+//
+// Solidity: event DefaultAdminTransferCanceled()
+func (_Rebaser *RebaserFilterer) ParseDefaultAdminTransferCanceled(log types.Log) (*RebaserDefaultAdminTransferCanceled, error) {
+	event := new(RebaserDefaultAdminTransferCanceled)
+	if err := _Rebaser.contract.UnpackLog(event, "DefaultAdminTransferCanceled", log); err != nil {
+		return nil, err
+	}
+	event.Raw = log
+	return event, nil
+}
+
+// RebaserDefaultAdminTransferScheduledIterator is returned from FilterDefaultAdminTransferScheduled and is used to iterate over the raw logs and unpacked data for DefaultAdminTransferScheduled events raised by the Rebaser contract.
+type RebaserDefaultAdminTransferScheduledIterator struct {
+	Event *RebaserDefaultAdminTransferScheduled // Event containing the contract specifics and raw log
+
+	contract *bind.BoundContract // Generic contract to use for unpacking event data
+	event    string              // Event name to use for unpacking event data
+
+	logs chan types.Log        // Log channel receiving the found contract events
+	sub  ethereum.Subscription // Subscription for errors, completion and termination
+	done bool                  // Whether the subscription completed delivering logs
+	fail error                 // Occurred error to stop iteration
+}
+
+// Next advances the iterator to the subsequent event, returning whether there
+// are any more events found. In case of a retrieval or parsing error, false is
+// returned and Error() can be queried for the exact failure.
+func (it *RebaserDefaultAdminTransferScheduledIterator) Next() bool {
+	// If the iterator failed, stop iterating
+	if it.fail != nil {
+		return false
+	}
+	// If the iterator completed, deliver directly whatever's available
+	if it.done {
+		select {
+		case log := <-it.logs:
+			it.Event = new(RebaserDefaultAdminTransferScheduled)
+			if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
+				it.fail = err
+				return false
+			}
+			it.Event.Raw = log
+			return true
+
+		default:
+			return false
+		}
+	}
+	// Iterator still in progress, wait for either a data or an error event
+	select {
+	case log := <-it.logs:
+		it.Event = new(RebaserDefaultAdminTransferScheduled)
+		if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
+			it.fail = err
+			return false
+		}
+		it.Event.Raw = log
+		return true
+
+	case err := <-it.sub.Err():
+		it.done = true
+		it.fail = err
+		return it.Next()
+	}
+}
+
+// Error returns any retrieval or parsing error occurred during filtering.
+func (it *RebaserDefaultAdminTransferScheduledIterator) Error() error {
+	return it.fail
+}
+
+// Close terminates the iteration process, releasing any pending underlying
+// resources.
+func (it *RebaserDefaultAdminTransferScheduledIterator) Close() error {
+	it.sub.Unsubscribe()
+	return nil
+}
+
+// RebaserDefaultAdminTransferScheduled represents a DefaultAdminTransferScheduled event raised by the Rebaser contract.
+type RebaserDefaultAdminTransferScheduled struct {
+	NewAdmin       common.Address
+	AcceptSchedule *big.Int
+	Raw            types.Log // Blockchain specific contextual infos
+}
+
+// FilterDefaultAdminTransferScheduled is a free log retrieval operation binding the contract event 0x3377dc44241e779dd06afab5b788a35ca5f3b778836e2990bdb26a2a4b2e5ed6.
+//
+// Solidity: event DefaultAdminTransferScheduled(address indexed newAdmin, uint48 acceptSchedule)
+func (_Rebaser *RebaserFilterer) FilterDefaultAdminTransferScheduled(opts *bind.FilterOpts, newAdmin []common.Address) (*RebaserDefaultAdminTransferScheduledIterator, error) {
+
+	var newAdminRule []interface{}
+	for _, newAdminItem := range newAdmin {
+		newAdminRule = append(newAdminRule, newAdminItem)
+	}
+
+	logs, sub, err := _Rebaser.contract.FilterLogs(opts, "DefaultAdminTransferScheduled", newAdminRule)
+	if err != nil {
+		return nil, err
+	}
+	return &RebaserDefaultAdminTransferScheduledIterator{contract: _Rebaser.contract, event: "DefaultAdminTransferScheduled", logs: logs, sub: sub}, nil
+}
+
+// WatchDefaultAdminTransferScheduled is a free log subscription operation binding the contract event 0x3377dc44241e779dd06afab5b788a35ca5f3b778836e2990bdb26a2a4b2e5ed6.
+//
+// Solidity: event DefaultAdminTransferScheduled(address indexed newAdmin, uint48 acceptSchedule)
+func (_Rebaser *RebaserFilterer) WatchDefaultAdminTransferScheduled(opts *bind.WatchOpts, sink chan<- *RebaserDefaultAdminTransferScheduled, newAdmin []common.Address) (event.Subscription, error) {
+
+	var newAdminRule []interface{}
+	for _, newAdminItem := range newAdmin {
+		newAdminRule = append(newAdminRule, newAdminItem)
+	}
+
+	logs, sub, err := _Rebaser.contract.WatchLogs(opts, "DefaultAdminTransferScheduled", newAdminRule)
+	if err != nil {
+		return nil, err
+	}
+	return event.NewSubscription(func(quit <-chan struct{}) error {
+		defer sub.Unsubscribe()
+		for {
+			select {
+			case log := <-logs:
+				// New log arrived, parse the event and forward to the user
+				event := new(RebaserDefaultAdminTransferScheduled)
+				if err := _Rebaser.contract.UnpackLog(event, "DefaultAdminTransferScheduled", log); err != nil {
+					return err
+				}
+				event.Raw = log
+
+				select {
+				case sink <- event:
+				case err := <-sub.Err():
+					return err
+				case <-quit:
+					return nil
+				}
+			case err := <-sub.Err():
+				return err
+			case <-quit:
+				return nil
+			}
+		}
+	}), nil
+}
+
+// ParseDefaultAdminTransferScheduled is a log parse operation binding the contract event 0x3377dc44241e779dd06afab5b788a35ca5f3b778836e2990bdb26a2a4b2e5ed6.
+//
+// Solidity: event DefaultAdminTransferScheduled(address indexed newAdmin, uint48 acceptSchedule)
+func (_Rebaser *RebaserFilterer) ParseDefaultAdminTransferScheduled(log types.Log) (*RebaserDefaultAdminTransferScheduled, error) {
+	event := new(RebaserDefaultAdminTransferScheduled)
+	if err := _Rebaser.contract.UnpackLog(event, "DefaultAdminTransferScheduled", log); err != nil {
 		return nil, err
 	}
 	event.Raw = log
@@ -1196,12 +2102,13 @@ type RebaserFeeClaim struct {
 	FeeRecipient common.Address
 	Amount       *big.Int
 	ReceivedFlip bool
+	OperatorId   *big.Int
 	Raw          types.Log // Blockchain specific contextual infos
 }
 
-// FilterFeeClaim is a free log retrieval operation binding the contract event 0x0c332e38abae0576b7c5163ef26a76335802d5a728e047c8d304b696e789a641.
+// FilterFeeClaim is a free log retrieval operation binding the contract event 0x170c902c4edcafb19ffe45aca96f240dcab1cc90c1f852ac1b9a8645bc105d07.
 //
-// Solidity: event FeeClaim(address feeRecipient, uint256 amount, bool receivedFlip)
+// Solidity: event FeeClaim(address feeRecipient, uint256 amount, bool receivedFlip, uint256 operatorId)
 func (_Rebaser *RebaserFilterer) FilterFeeClaim(opts *bind.FilterOpts) (*RebaserFeeClaimIterator, error) {
 
 	logs, sub, err := _Rebaser.contract.FilterLogs(opts, "FeeClaim")
@@ -1211,9 +2118,9 @@ func (_Rebaser *RebaserFilterer) FilterFeeClaim(opts *bind.FilterOpts) (*Rebaser
 	return &RebaserFeeClaimIterator{contract: _Rebaser.contract, event: "FeeClaim", logs: logs, sub: sub}, nil
 }
 
-// WatchFeeClaim is a free log subscription operation binding the contract event 0x0c332e38abae0576b7c5163ef26a76335802d5a728e047c8d304b696e789a641.
+// WatchFeeClaim is a free log subscription operation binding the contract event 0x170c902c4edcafb19ffe45aca96f240dcab1cc90c1f852ac1b9a8645bc105d07.
 //
-// Solidity: event FeeClaim(address feeRecipient, uint256 amount, bool receivedFlip)
+// Solidity: event FeeClaim(address feeRecipient, uint256 amount, bool receivedFlip, uint256 operatorId)
 func (_Rebaser *RebaserFilterer) WatchFeeClaim(opts *bind.WatchOpts, sink chan<- *RebaserFeeClaim) (event.Subscription, error) {
 
 	logs, sub, err := _Rebaser.contract.WatchLogs(opts, "FeeClaim")
@@ -1248,12 +2155,149 @@ func (_Rebaser *RebaserFilterer) WatchFeeClaim(opts *bind.WatchOpts, sink chan<-
 	}), nil
 }
 
-// ParseFeeClaim is a log parse operation binding the contract event 0x0c332e38abae0576b7c5163ef26a76335802d5a728e047c8d304b696e789a641.
+// ParseFeeClaim is a log parse operation binding the contract event 0x170c902c4edcafb19ffe45aca96f240dcab1cc90c1f852ac1b9a8645bc105d07.
 //
-// Solidity: event FeeClaim(address feeRecipient, uint256 amount, bool receivedFlip)
+// Solidity: event FeeClaim(address feeRecipient, uint256 amount, bool receivedFlip, uint256 operatorId)
 func (_Rebaser *RebaserFilterer) ParseFeeClaim(log types.Log) (*RebaserFeeClaim, error) {
 	event := new(RebaserFeeClaim)
 	if err := _Rebaser.contract.UnpackLog(event, "FeeClaim", log); err != nil {
+		return nil, err
+	}
+	event.Raw = log
+	return event, nil
+}
+
+// RebaserGovRebaseIterator is returned from FilterGovRebase and is used to iterate over the raw logs and unpacked data for GovRebase events raised by the Rebaser contract.
+type RebaserGovRebaseIterator struct {
+	Event *RebaserGovRebase // Event containing the contract specifics and raw log
+
+	contract *bind.BoundContract // Generic contract to use for unpacking event data
+	event    string              // Event name to use for unpacking event data
+
+	logs chan types.Log        // Log channel receiving the found contract events
+	sub  ethereum.Subscription // Subscription for errors, completion and termination
+	done bool                  // Whether the subscription completed delivering logs
+	fail error                 // Occurred error to stop iteration
+}
+
+// Next advances the iterator to the subsequent event, returning whether there
+// are any more events found. In case of a retrieval or parsing error, false is
+// returned and Error() can be queried for the exact failure.
+func (it *RebaserGovRebaseIterator) Next() bool {
+	// If the iterator failed, stop iterating
+	if it.fail != nil {
+		return false
+	}
+	// If the iterator completed, deliver directly whatever's available
+	if it.done {
+		select {
+		case log := <-it.logs:
+			it.Event = new(RebaserGovRebase)
+			if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
+				it.fail = err
+				return false
+			}
+			it.Event.Raw = log
+			return true
+
+		default:
+			return false
+		}
+	}
+	// Iterator still in progress, wait for either a data or an error event
+	select {
+	case log := <-it.logs:
+		it.Event = new(RebaserGovRebase)
+		if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
+			it.fail = err
+			return false
+		}
+		it.Event.Raw = log
+		return true
+
+	case err := <-it.sub.Err():
+		it.done = true
+		it.fail = err
+		return it.Next()
+	}
+}
+
+// Error returns any retrieval or parsing error occurred during filtering.
+func (it *RebaserGovRebaseIterator) Error() error {
+	return it.fail
+}
+
+// Close terminates the iteration process, releasing any pending underlying
+// resources.
+func (it *RebaserGovRebaseIterator) Close() error {
+	it.sub.Unsubscribe()
+	return nil
+}
+
+// RebaserGovRebase represents a GovRebase event raised by the Rebaser contract.
+type RebaserGovRebase struct {
+	Apr            *big.Int
+	FeeIncrement   *big.Int
+	PreviousSupply *big.Int
+	NewSupply      *big.Int
+	Raw            types.Log // Blockchain specific contextual infos
+}
+
+// FilterGovRebase is a free log retrieval operation binding the contract event 0x5d49d2b8834f9e9959510f77514db5d03311e9615845116fad19aa8b64c572ae.
+//
+// Solidity: event GovRebase(uint256 apr, uint256 feeIncrement, uint256 previousSupply, uint256 newSupply)
+func (_Rebaser *RebaserFilterer) FilterGovRebase(opts *bind.FilterOpts) (*RebaserGovRebaseIterator, error) {
+
+	logs, sub, err := _Rebaser.contract.FilterLogs(opts, "GovRebase")
+	if err != nil {
+		return nil, err
+	}
+	return &RebaserGovRebaseIterator{contract: _Rebaser.contract, event: "GovRebase", logs: logs, sub: sub}, nil
+}
+
+// WatchGovRebase is a free log subscription operation binding the contract event 0x5d49d2b8834f9e9959510f77514db5d03311e9615845116fad19aa8b64c572ae.
+//
+// Solidity: event GovRebase(uint256 apr, uint256 feeIncrement, uint256 previousSupply, uint256 newSupply)
+func (_Rebaser *RebaserFilterer) WatchGovRebase(opts *bind.WatchOpts, sink chan<- *RebaserGovRebase) (event.Subscription, error) {
+
+	logs, sub, err := _Rebaser.contract.WatchLogs(opts, "GovRebase")
+	if err != nil {
+		return nil, err
+	}
+	return event.NewSubscription(func(quit <-chan struct{}) error {
+		defer sub.Unsubscribe()
+		for {
+			select {
+			case log := <-logs:
+				// New log arrived, parse the event and forward to the user
+				event := new(RebaserGovRebase)
+				if err := _Rebaser.contract.UnpackLog(event, "GovRebase", log); err != nil {
+					return err
+				}
+				event.Raw = log
+
+				select {
+				case sink <- event:
+				case err := <-sub.Err():
+					return err
+				case <-quit:
+					return nil
+				}
+			case err := <-sub.Err():
+				return err
+			case <-quit:
+				return nil
+			}
+		}
+	}), nil
+}
+
+// ParseGovRebase is a log parse operation binding the contract event 0x5d49d2b8834f9e9959510f77514db5d03311e9615845116fad19aa8b64c572ae.
+//
+// Solidity: event GovRebase(uint256 apr, uint256 feeIncrement, uint256 previousSupply, uint256 newSupply)
+func (_Rebaser *RebaserFilterer) ParseGovRebase(log types.Log) (*RebaserGovRebase, error) {
+	event := new(RebaserGovRebase)
+	if err := _Rebaser.contract.UnpackLog(event, "GovRebase", log); err != nil {
 		return nil, err
 	}
 	event.Raw = log
@@ -1394,9 +2438,9 @@ func (_Rebaser *RebaserFilterer) ParseInitialized(log types.Log) (*RebaserInitia
 	return event, nil
 }
 
-// RebaserNewGovIterator is returned from FilterNewGov and is used to iterate over the raw logs and unpacked data for NewGov events raised by the Rebaser contract.
-type RebaserNewGovIterator struct {
-	Event *RebaserNewGov // Event containing the contract specifics and raw log
+// RebaserRebaserRebaseIterator is returned from FilterRebaserRebase and is used to iterate over the raw logs and unpacked data for RebaserRebase events raised by the Rebaser contract.
+type RebaserRebaserRebaseIterator struct {
+	Event *RebaserRebaserRebase // Event containing the contract specifics and raw log
 
 	contract *bind.BoundContract // Generic contract to use for unpacking event data
 	event    string              // Event name to use for unpacking event data
@@ -1410,7 +2454,7 @@ type RebaserNewGovIterator struct {
 // Next advances the iterator to the subsequent event, returning whether there
 // are any more events found. In case of a retrieval or parsing error, false is
 // returned and Error() can be queried for the exact failure.
-func (it *RebaserNewGovIterator) Next() bool {
+func (it *RebaserRebaserRebaseIterator) Next() bool {
 	// If the iterator failed, stop iterating
 	if it.fail != nil {
 		return false
@@ -1419,7 +2463,7 @@ func (it *RebaserNewGovIterator) Next() bool {
 	if it.done {
 		select {
 		case log := <-it.logs:
-			it.Event = new(RebaserNewGov)
+			it.Event = new(RebaserRebaserRebase)
 			if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
 				it.fail = err
 				return false
@@ -1434,7 +2478,7 @@ func (it *RebaserNewGovIterator) Next() bool {
 	// Iterator still in progress, wait for either a data or an error event
 	select {
 	case log := <-it.logs:
-		it.Event = new(RebaserNewGov)
+		it.Event = new(RebaserRebaserRebase)
 		if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
 			it.fail = err
 			return false
@@ -1450,42 +2494,44 @@ func (it *RebaserNewGovIterator) Next() bool {
 }
 
 // Error returns any retrieval or parsing error occurred during filtering.
-func (it *RebaserNewGovIterator) Error() error {
+func (it *RebaserRebaserRebaseIterator) Error() error {
 	return it.fail
 }
 
 // Close terminates the iteration process, releasing any pending underlying
 // resources.
-func (it *RebaserNewGovIterator) Close() error {
+func (it *RebaserRebaserRebaseIterator) Close() error {
 	it.sub.Unsubscribe()
 	return nil
 }
 
-// RebaserNewGov represents a NewGov event raised by the Rebaser contract.
-type RebaserNewGov struct {
-	OldGov common.Address
-	NewGov common.Address
-	Raw    types.Log // Blockchain specific contextual infos
+// RebaserRebaserRebase represents a RebaserRebase event raised by the Rebaser contract.
+type RebaserRebaserRebase struct {
+	Apr            *big.Int
+	FeeIncrement   *big.Int
+	PreviousSupply *big.Int
+	NewSupply      *big.Int
+	Raw            types.Log // Blockchain specific contextual infos
 }
 
-// FilterNewGov is a free log retrieval operation binding the contract event 0x1f14cfc03e486d23acee577b07bc0b3b23f4888c91fcdba5e0fef5a2549d5523.
+// FilterRebaserRebase is a free log retrieval operation binding the contract event 0x4bebbc153c41fda68c534243bcaa82e56806356863b729e66205708d51cf5cce.
 //
-// Solidity: event NewGov(address oldGov, address newGov)
-func (_Rebaser *RebaserFilterer) FilterNewGov(opts *bind.FilterOpts) (*RebaserNewGovIterator, error) {
+// Solidity: event RebaserRebase(uint256 apr, uint256 feeIncrement, uint256 previousSupply, uint256 newSupply)
+func (_Rebaser *RebaserFilterer) FilterRebaserRebase(opts *bind.FilterOpts) (*RebaserRebaserRebaseIterator, error) {
 
-	logs, sub, err := _Rebaser.contract.FilterLogs(opts, "NewGov")
+	logs, sub, err := _Rebaser.contract.FilterLogs(opts, "RebaserRebase")
 	if err != nil {
 		return nil, err
 	}
-	return &RebaserNewGovIterator{contract: _Rebaser.contract, event: "NewGov", logs: logs, sub: sub}, nil
+	return &RebaserRebaserRebaseIterator{contract: _Rebaser.contract, event: "RebaserRebase", logs: logs, sub: sub}, nil
 }
 
-// WatchNewGov is a free log subscription operation binding the contract event 0x1f14cfc03e486d23acee577b07bc0b3b23f4888c91fcdba5e0fef5a2549d5523.
+// WatchRebaserRebase is a free log subscription operation binding the contract event 0x4bebbc153c41fda68c534243bcaa82e56806356863b729e66205708d51cf5cce.
 //
-// Solidity: event NewGov(address oldGov, address newGov)
-func (_Rebaser *RebaserFilterer) WatchNewGov(opts *bind.WatchOpts, sink chan<- *RebaserNewGov) (event.Subscription, error) {
+// Solidity: event RebaserRebase(uint256 apr, uint256 feeIncrement, uint256 previousSupply, uint256 newSupply)
+func (_Rebaser *RebaserFilterer) WatchRebaserRebase(opts *bind.WatchOpts, sink chan<- *RebaserRebaserRebase) (event.Subscription, error) {
 
-	logs, sub, err := _Rebaser.contract.WatchLogs(opts, "NewGov")
+	logs, sub, err := _Rebaser.contract.WatchLogs(opts, "RebaserRebase")
 	if err != nil {
 		return nil, err
 	}
@@ -1495,8 +2541,8 @@ func (_Rebaser *RebaserFilterer) WatchNewGov(opts *bind.WatchOpts, sink chan<- *
 			select {
 			case log := <-logs:
 				// New log arrived, parse the event and forward to the user
-				event := new(RebaserNewGov)
-				if err := _Rebaser.contract.UnpackLog(event, "NewGov", log); err != nil {
+				event := new(RebaserRebaserRebase)
+				if err := _Rebaser.contract.UnpackLog(event, "RebaserRebase", log); err != nil {
 					return err
 				}
 				event.Raw = log
@@ -1517,21 +2563,21 @@ func (_Rebaser *RebaserFilterer) WatchNewGov(opts *bind.WatchOpts, sink chan<- *
 	}), nil
 }
 
-// ParseNewGov is a log parse operation binding the contract event 0x1f14cfc03e486d23acee577b07bc0b3b23f4888c91fcdba5e0fef5a2549d5523.
+// ParseRebaserRebase is a log parse operation binding the contract event 0x4bebbc153c41fda68c534243bcaa82e56806356863b729e66205708d51cf5cce.
 //
-// Solidity: event NewGov(address oldGov, address newGov)
-func (_Rebaser *RebaserFilterer) ParseNewGov(log types.Log) (*RebaserNewGov, error) {
-	event := new(RebaserNewGov)
-	if err := _Rebaser.contract.UnpackLog(event, "NewGov", log); err != nil {
+// Solidity: event RebaserRebase(uint256 apr, uint256 feeIncrement, uint256 previousSupply, uint256 newSupply)
+func (_Rebaser *RebaserFilterer) ParseRebaserRebase(log types.Log) (*RebaserRebaserRebase, error) {
+	event := new(RebaserRebaserRebase)
+	if err := _Rebaser.contract.UnpackLog(event, "RebaserRebase", log); err != nil {
 		return nil, err
 	}
 	event.Raw = log
 	return event, nil
 }
 
-// RebaserNewPendingGovIterator is returned from FilterNewPendingGov and is used to iterate over the raw logs and unpacked data for NewPendingGov events raised by the Rebaser contract.
-type RebaserNewPendingGovIterator struct {
-	Event *RebaserNewPendingGov // Event containing the contract specifics and raw log
+// RebaserRoleAdminChangedIterator is returned from FilterRoleAdminChanged and is used to iterate over the raw logs and unpacked data for RoleAdminChanged events raised by the Rebaser contract.
+type RebaserRoleAdminChangedIterator struct {
+	Event *RebaserRoleAdminChanged // Event containing the contract specifics and raw log
 
 	contract *bind.BoundContract // Generic contract to use for unpacking event data
 	event    string              // Event name to use for unpacking event data
@@ -1545,7 +2591,7 @@ type RebaserNewPendingGovIterator struct {
 // Next advances the iterator to the subsequent event, returning whether there
 // are any more events found. In case of a retrieval or parsing error, false is
 // returned and Error() can be queried for the exact failure.
-func (it *RebaserNewPendingGovIterator) Next() bool {
+func (it *RebaserRoleAdminChangedIterator) Next() bool {
 	// If the iterator failed, stop iterating
 	if it.fail != nil {
 		return false
@@ -1554,7 +2600,7 @@ func (it *RebaserNewPendingGovIterator) Next() bool {
 	if it.done {
 		select {
 		case log := <-it.logs:
-			it.Event = new(RebaserNewPendingGov)
+			it.Event = new(RebaserRoleAdminChanged)
 			if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
 				it.fail = err
 				return false
@@ -1569,7 +2615,7 @@ func (it *RebaserNewPendingGovIterator) Next() bool {
 	// Iterator still in progress, wait for either a data or an error event
 	select {
 	case log := <-it.logs:
-		it.Event = new(RebaserNewPendingGov)
+		it.Event = new(RebaserRoleAdminChanged)
 		if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
 			it.fail = err
 			return false
@@ -1585,42 +2631,69 @@ func (it *RebaserNewPendingGovIterator) Next() bool {
 }
 
 // Error returns any retrieval or parsing error occurred during filtering.
-func (it *RebaserNewPendingGovIterator) Error() error {
+func (it *RebaserRoleAdminChangedIterator) Error() error {
 	return it.fail
 }
 
 // Close terminates the iteration process, releasing any pending underlying
 // resources.
-func (it *RebaserNewPendingGovIterator) Close() error {
+func (it *RebaserRoleAdminChangedIterator) Close() error {
 	it.sub.Unsubscribe()
 	return nil
 }
 
-// RebaserNewPendingGov represents a NewPendingGov event raised by the Rebaser contract.
-type RebaserNewPendingGov struct {
-	OldPendingGov common.Address
-	NewPendingGov common.Address
-	Raw           types.Log // Blockchain specific contextual infos
+// RebaserRoleAdminChanged represents a RoleAdminChanged event raised by the Rebaser contract.
+type RebaserRoleAdminChanged struct {
+	Role              [32]byte
+	PreviousAdminRole [32]byte
+	NewAdminRole      [32]byte
+	Raw               types.Log // Blockchain specific contextual infos
 }
 
-// FilterNewPendingGov is a free log retrieval operation binding the contract event 0x6163d5b9efd962645dd649e6e48a61bcb0f9df00997a2398b80d135a9ab0c61e.
+// FilterRoleAdminChanged is a free log retrieval operation binding the contract event 0xbd79b86ffe0ab8e8776151514217cd7cacd52c909f66475c3af44e129f0b00ff.
 //
-// Solidity: event NewPendingGov(address oldPendingGov, address newPendingGov)
-func (_Rebaser *RebaserFilterer) FilterNewPendingGov(opts *bind.FilterOpts) (*RebaserNewPendingGovIterator, error) {
+// Solidity: event RoleAdminChanged(bytes32 indexed role, bytes32 indexed previousAdminRole, bytes32 indexed newAdminRole)
+func (_Rebaser *RebaserFilterer) FilterRoleAdminChanged(opts *bind.FilterOpts, role [][32]byte, previousAdminRole [][32]byte, newAdminRole [][32]byte) (*RebaserRoleAdminChangedIterator, error) {
 
-	logs, sub, err := _Rebaser.contract.FilterLogs(opts, "NewPendingGov")
+	var roleRule []interface{}
+	for _, roleItem := range role {
+		roleRule = append(roleRule, roleItem)
+	}
+	var previousAdminRoleRule []interface{}
+	for _, previousAdminRoleItem := range previousAdminRole {
+		previousAdminRoleRule = append(previousAdminRoleRule, previousAdminRoleItem)
+	}
+	var newAdminRoleRule []interface{}
+	for _, newAdminRoleItem := range newAdminRole {
+		newAdminRoleRule = append(newAdminRoleRule, newAdminRoleItem)
+	}
+
+	logs, sub, err := _Rebaser.contract.FilterLogs(opts, "RoleAdminChanged", roleRule, previousAdminRoleRule, newAdminRoleRule)
 	if err != nil {
 		return nil, err
 	}
-	return &RebaserNewPendingGovIterator{contract: _Rebaser.contract, event: "NewPendingGov", logs: logs, sub: sub}, nil
+	return &RebaserRoleAdminChangedIterator{contract: _Rebaser.contract, event: "RoleAdminChanged", logs: logs, sub: sub}, nil
 }
 
-// WatchNewPendingGov is a free log subscription operation binding the contract event 0x6163d5b9efd962645dd649e6e48a61bcb0f9df00997a2398b80d135a9ab0c61e.
+// WatchRoleAdminChanged is a free log subscription operation binding the contract event 0xbd79b86ffe0ab8e8776151514217cd7cacd52c909f66475c3af44e129f0b00ff.
 //
-// Solidity: event NewPendingGov(address oldPendingGov, address newPendingGov)
-func (_Rebaser *RebaserFilterer) WatchNewPendingGov(opts *bind.WatchOpts, sink chan<- *RebaserNewPendingGov) (event.Subscription, error) {
+// Solidity: event RoleAdminChanged(bytes32 indexed role, bytes32 indexed previousAdminRole, bytes32 indexed newAdminRole)
+func (_Rebaser *RebaserFilterer) WatchRoleAdminChanged(opts *bind.WatchOpts, sink chan<- *RebaserRoleAdminChanged, role [][32]byte, previousAdminRole [][32]byte, newAdminRole [][32]byte) (event.Subscription, error) {
 
-	logs, sub, err := _Rebaser.contract.WatchLogs(opts, "NewPendingGov")
+	var roleRule []interface{}
+	for _, roleItem := range role {
+		roleRule = append(roleRule, roleItem)
+	}
+	var previousAdminRoleRule []interface{}
+	for _, previousAdminRoleItem := range previousAdminRole {
+		previousAdminRoleRule = append(previousAdminRoleRule, previousAdminRoleItem)
+	}
+	var newAdminRoleRule []interface{}
+	for _, newAdminRoleItem := range newAdminRole {
+		newAdminRoleRule = append(newAdminRoleRule, newAdminRoleItem)
+	}
+
+	logs, sub, err := _Rebaser.contract.WatchLogs(opts, "RoleAdminChanged", roleRule, previousAdminRoleRule, newAdminRoleRule)
 	if err != nil {
 		return nil, err
 	}
@@ -1630,8 +2703,8 @@ func (_Rebaser *RebaserFilterer) WatchNewPendingGov(opts *bind.WatchOpts, sink c
 			select {
 			case log := <-logs:
 				// New log arrived, parse the event and forward to the user
-				event := new(RebaserNewPendingGov)
-				if err := _Rebaser.contract.UnpackLog(event, "NewPendingGov", log); err != nil {
+				event := new(RebaserRoleAdminChanged)
+				if err := _Rebaser.contract.UnpackLog(event, "RoleAdminChanged", log); err != nil {
 					return err
 				}
 				event.Raw = log
@@ -1652,12 +2725,336 @@ func (_Rebaser *RebaserFilterer) WatchNewPendingGov(opts *bind.WatchOpts, sink c
 	}), nil
 }
 
-// ParseNewPendingGov is a log parse operation binding the contract event 0x6163d5b9efd962645dd649e6e48a61bcb0f9df00997a2398b80d135a9ab0c61e.
+// ParseRoleAdminChanged is a log parse operation binding the contract event 0xbd79b86ffe0ab8e8776151514217cd7cacd52c909f66475c3af44e129f0b00ff.
 //
-// Solidity: event NewPendingGov(address oldPendingGov, address newPendingGov)
-func (_Rebaser *RebaserFilterer) ParseNewPendingGov(log types.Log) (*RebaserNewPendingGov, error) {
-	event := new(RebaserNewPendingGov)
-	if err := _Rebaser.contract.UnpackLog(event, "NewPendingGov", log); err != nil {
+// Solidity: event RoleAdminChanged(bytes32 indexed role, bytes32 indexed previousAdminRole, bytes32 indexed newAdminRole)
+func (_Rebaser *RebaserFilterer) ParseRoleAdminChanged(log types.Log) (*RebaserRoleAdminChanged, error) {
+	event := new(RebaserRoleAdminChanged)
+	if err := _Rebaser.contract.UnpackLog(event, "RoleAdminChanged", log); err != nil {
+		return nil, err
+	}
+	event.Raw = log
+	return event, nil
+}
+
+// RebaserRoleGrantedIterator is returned from FilterRoleGranted and is used to iterate over the raw logs and unpacked data for RoleGranted events raised by the Rebaser contract.
+type RebaserRoleGrantedIterator struct {
+	Event *RebaserRoleGranted // Event containing the contract specifics and raw log
+
+	contract *bind.BoundContract // Generic contract to use for unpacking event data
+	event    string              // Event name to use for unpacking event data
+
+	logs chan types.Log        // Log channel receiving the found contract events
+	sub  ethereum.Subscription // Subscription for errors, completion and termination
+	done bool                  // Whether the subscription completed delivering logs
+	fail error                 // Occurred error to stop iteration
+}
+
+// Next advances the iterator to the subsequent event, returning whether there
+// are any more events found. In case of a retrieval or parsing error, false is
+// returned and Error() can be queried for the exact failure.
+func (it *RebaserRoleGrantedIterator) Next() bool {
+	// If the iterator failed, stop iterating
+	if it.fail != nil {
+		return false
+	}
+	// If the iterator completed, deliver directly whatever's available
+	if it.done {
+		select {
+		case log := <-it.logs:
+			it.Event = new(RebaserRoleGranted)
+			if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
+				it.fail = err
+				return false
+			}
+			it.Event.Raw = log
+			return true
+
+		default:
+			return false
+		}
+	}
+	// Iterator still in progress, wait for either a data or an error event
+	select {
+	case log := <-it.logs:
+		it.Event = new(RebaserRoleGranted)
+		if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
+			it.fail = err
+			return false
+		}
+		it.Event.Raw = log
+		return true
+
+	case err := <-it.sub.Err():
+		it.done = true
+		it.fail = err
+		return it.Next()
+	}
+}
+
+// Error returns any retrieval or parsing error occurred during filtering.
+func (it *RebaserRoleGrantedIterator) Error() error {
+	return it.fail
+}
+
+// Close terminates the iteration process, releasing any pending underlying
+// resources.
+func (it *RebaserRoleGrantedIterator) Close() error {
+	it.sub.Unsubscribe()
+	return nil
+}
+
+// RebaserRoleGranted represents a RoleGranted event raised by the Rebaser contract.
+type RebaserRoleGranted struct {
+	Role    [32]byte
+	Account common.Address
+	Sender  common.Address
+	Raw     types.Log // Blockchain specific contextual infos
+}
+
+// FilterRoleGranted is a free log retrieval operation binding the contract event 0x2f8788117e7eff1d82e926ec794901d17c78024a50270940304540a733656f0d.
+//
+// Solidity: event RoleGranted(bytes32 indexed role, address indexed account, address indexed sender)
+func (_Rebaser *RebaserFilterer) FilterRoleGranted(opts *bind.FilterOpts, role [][32]byte, account []common.Address, sender []common.Address) (*RebaserRoleGrantedIterator, error) {
+
+	var roleRule []interface{}
+	for _, roleItem := range role {
+		roleRule = append(roleRule, roleItem)
+	}
+	var accountRule []interface{}
+	for _, accountItem := range account {
+		accountRule = append(accountRule, accountItem)
+	}
+	var senderRule []interface{}
+	for _, senderItem := range sender {
+		senderRule = append(senderRule, senderItem)
+	}
+
+	logs, sub, err := _Rebaser.contract.FilterLogs(opts, "RoleGranted", roleRule, accountRule, senderRule)
+	if err != nil {
+		return nil, err
+	}
+	return &RebaserRoleGrantedIterator{contract: _Rebaser.contract, event: "RoleGranted", logs: logs, sub: sub}, nil
+}
+
+// WatchRoleGranted is a free log subscription operation binding the contract event 0x2f8788117e7eff1d82e926ec794901d17c78024a50270940304540a733656f0d.
+//
+// Solidity: event RoleGranted(bytes32 indexed role, address indexed account, address indexed sender)
+func (_Rebaser *RebaserFilterer) WatchRoleGranted(opts *bind.WatchOpts, sink chan<- *RebaserRoleGranted, role [][32]byte, account []common.Address, sender []common.Address) (event.Subscription, error) {
+
+	var roleRule []interface{}
+	for _, roleItem := range role {
+		roleRule = append(roleRule, roleItem)
+	}
+	var accountRule []interface{}
+	for _, accountItem := range account {
+		accountRule = append(accountRule, accountItem)
+	}
+	var senderRule []interface{}
+	for _, senderItem := range sender {
+		senderRule = append(senderRule, senderItem)
+	}
+
+	logs, sub, err := _Rebaser.contract.WatchLogs(opts, "RoleGranted", roleRule, accountRule, senderRule)
+	if err != nil {
+		return nil, err
+	}
+	return event.NewSubscription(func(quit <-chan struct{}) error {
+		defer sub.Unsubscribe()
+		for {
+			select {
+			case log := <-logs:
+				// New log arrived, parse the event and forward to the user
+				event := new(RebaserRoleGranted)
+				if err := _Rebaser.contract.UnpackLog(event, "RoleGranted", log); err != nil {
+					return err
+				}
+				event.Raw = log
+
+				select {
+				case sink <- event:
+				case err := <-sub.Err():
+					return err
+				case <-quit:
+					return nil
+				}
+			case err := <-sub.Err():
+				return err
+			case <-quit:
+				return nil
+			}
+		}
+	}), nil
+}
+
+// ParseRoleGranted is a log parse operation binding the contract event 0x2f8788117e7eff1d82e926ec794901d17c78024a50270940304540a733656f0d.
+//
+// Solidity: event RoleGranted(bytes32 indexed role, address indexed account, address indexed sender)
+func (_Rebaser *RebaserFilterer) ParseRoleGranted(log types.Log) (*RebaserRoleGranted, error) {
+	event := new(RebaserRoleGranted)
+	if err := _Rebaser.contract.UnpackLog(event, "RoleGranted", log); err != nil {
+		return nil, err
+	}
+	event.Raw = log
+	return event, nil
+}
+
+// RebaserRoleRevokedIterator is returned from FilterRoleRevoked and is used to iterate over the raw logs and unpacked data for RoleRevoked events raised by the Rebaser contract.
+type RebaserRoleRevokedIterator struct {
+	Event *RebaserRoleRevoked // Event containing the contract specifics and raw log
+
+	contract *bind.BoundContract // Generic contract to use for unpacking event data
+	event    string              // Event name to use for unpacking event data
+
+	logs chan types.Log        // Log channel receiving the found contract events
+	sub  ethereum.Subscription // Subscription for errors, completion and termination
+	done bool                  // Whether the subscription completed delivering logs
+	fail error                 // Occurred error to stop iteration
+}
+
+// Next advances the iterator to the subsequent event, returning whether there
+// are any more events found. In case of a retrieval or parsing error, false is
+// returned and Error() can be queried for the exact failure.
+func (it *RebaserRoleRevokedIterator) Next() bool {
+	// If the iterator failed, stop iterating
+	if it.fail != nil {
+		return false
+	}
+	// If the iterator completed, deliver directly whatever's available
+	if it.done {
+		select {
+		case log := <-it.logs:
+			it.Event = new(RebaserRoleRevoked)
+			if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
+				it.fail = err
+				return false
+			}
+			it.Event.Raw = log
+			return true
+
+		default:
+			return false
+		}
+	}
+	// Iterator still in progress, wait for either a data or an error event
+	select {
+	case log := <-it.logs:
+		it.Event = new(RebaserRoleRevoked)
+		if err := it.contract.UnpackLog(it.Event, it.event, log); err != nil {
+			it.fail = err
+			return false
+		}
+		it.Event.Raw = log
+		return true
+
+	case err := <-it.sub.Err():
+		it.done = true
+		it.fail = err
+		return it.Next()
+	}
+}
+
+// Error returns any retrieval or parsing error occurred during filtering.
+func (it *RebaserRoleRevokedIterator) Error() error {
+	return it.fail
+}
+
+// Close terminates the iteration process, releasing any pending underlying
+// resources.
+func (it *RebaserRoleRevokedIterator) Close() error {
+	it.sub.Unsubscribe()
+	return nil
+}
+
+// RebaserRoleRevoked represents a RoleRevoked event raised by the Rebaser contract.
+type RebaserRoleRevoked struct {
+	Role    [32]byte
+	Account common.Address
+	Sender  common.Address
+	Raw     types.Log // Blockchain specific contextual infos
+}
+
+// FilterRoleRevoked is a free log retrieval operation binding the contract event 0xf6391f5c32d9c69d2a47ea670b442974b53935d1edc7fd64eb21e047a839171b.
+//
+// Solidity: event RoleRevoked(bytes32 indexed role, address indexed account, address indexed sender)
+func (_Rebaser *RebaserFilterer) FilterRoleRevoked(opts *bind.FilterOpts, role [][32]byte, account []common.Address, sender []common.Address) (*RebaserRoleRevokedIterator, error) {
+
+	var roleRule []interface{}
+	for _, roleItem := range role {
+		roleRule = append(roleRule, roleItem)
+	}
+	var accountRule []interface{}
+	for _, accountItem := range account {
+		accountRule = append(accountRule, accountItem)
+	}
+	var senderRule []interface{}
+	for _, senderItem := range sender {
+		senderRule = append(senderRule, senderItem)
+	}
+
+	logs, sub, err := _Rebaser.contract.FilterLogs(opts, "RoleRevoked", roleRule, accountRule, senderRule)
+	if err != nil {
+		return nil, err
+	}
+	return &RebaserRoleRevokedIterator{contract: _Rebaser.contract, event: "RoleRevoked", logs: logs, sub: sub}, nil
+}
+
+// WatchRoleRevoked is a free log subscription operation binding the contract event 0xf6391f5c32d9c69d2a47ea670b442974b53935d1edc7fd64eb21e047a839171b.
+//
+// Solidity: event RoleRevoked(bytes32 indexed role, address indexed account, address indexed sender)
+func (_Rebaser *RebaserFilterer) WatchRoleRevoked(opts *bind.WatchOpts, sink chan<- *RebaserRoleRevoked, role [][32]byte, account []common.Address, sender []common.Address) (event.Subscription, error) {
+
+	var roleRule []interface{}
+	for _, roleItem := range role {
+		roleRule = append(roleRule, roleItem)
+	}
+	var accountRule []interface{}
+	for _, accountItem := range account {
+		accountRule = append(accountRule, accountItem)
+	}
+	var senderRule []interface{}
+	for _, senderItem := range sender {
+		senderRule = append(senderRule, senderItem)
+	}
+
+	logs, sub, err := _Rebaser.contract.WatchLogs(opts, "RoleRevoked", roleRule, accountRule, senderRule)
+	if err != nil {
+		return nil, err
+	}
+	return event.NewSubscription(func(quit <-chan struct{}) error {
+		defer sub.Unsubscribe()
+		for {
+			select {
+			case log := <-logs:
+				// New log arrived, parse the event and forward to the user
+				event := new(RebaserRoleRevoked)
+				if err := _Rebaser.contract.UnpackLog(event, "RoleRevoked", log); err != nil {
+					return err
+				}
+				event.Raw = log
+
+				select {
+				case sink <- event:
+				case err := <-sub.Err():
+					return err
+				case <-quit:
+					return nil
+				}
+			case err := <-sub.Err():
+				return err
+			case <-quit:
+				return nil
+			}
+		}
+	}), nil
+}
+
+// ParseRoleRevoked is a log parse operation binding the contract event 0xf6391f5c32d9c69d2a47ea670b442974b53935d1edc7fd64eb21e047a839171b.
+//
+// Solidity: event RoleRevoked(bytes32 indexed role, address indexed account, address indexed sender)
+func (_Rebaser *RebaserFilterer) ParseRoleRevoked(log types.Log) (*RebaserRoleRevoked, error) {
+	event := new(RebaserRoleRevoked)
+	if err := _Rebaser.contract.UnpackLog(event, "RoleRevoked", log); err != nil {
 		return nil, err
 	}
 	event.Raw = log
