@@ -7,6 +7,8 @@ import (
 	"math"
 	"math/big"
 
+	"github.com/ethereum/go-ethereum/accounts/abi/bind"
+	"github.com/ethereum/go-ethereum/common"
 	mTypes "github.com/thunderhead-labs/mls/types"
 	"github.com/thunderhead-labs/mls/utils"
 
@@ -15,26 +17,20 @@ import (
 	"github.com/centrifuge/go-substrate-rpc-client/v4/types"
 	substrateTypes "github.com/centrifuge/go-substrate-rpc-client/v4/types"
 
-	"github.com/vedhavyas/go-subkey/v2"
-
-	"gorm.io/gorm"
-
 	"github.com/thunderhead-labs/mls-flip/chainflip/flip"
+	"github.com/thunderhead-labs/mls-flip/contracts/output"
 )
 
 type OracleConfig struct {
-	NodeURL string `json:"node_url"`
+	NodeURL       string `json:"node_url"`
+	OutputAddress string `json:"output_address"`
 }
 
 type Oracle struct {
 	MLS    *mTypes.MLS
 	Node   *gsrpc.SubstrateAPI
 	Config *OracleConfig
-}
-
-type Node struct {
-	gorm.Model
-	Address string `gorm:"not null"`
+	Output *output.Output
 }
 
 func NewOracle(config *OracleConfig) *Oracle {
@@ -49,12 +45,14 @@ func (o *Oracle) Initialize(mls *mTypes.MLS) error {
 		return err
 	}
 
-	o.MLS = mls
-	o.Node = node
-
-	if err := o.MLS.CurrentTx.AutoMigrate(&Node{}); err != nil {
+	output, err := output.NewOutput(common.HexToAddress(o.Config.OutputAddress), o.MLS.NodeAggregator)
+	if err != nil {
 		return err
 	}
+
+	o.MLS = mls
+	o.Node = node
+	o.Output = output
 
 	return nil
 }
@@ -166,9 +164,9 @@ func getMatchingBlock(ctx context.Context, rpc *gsrpc.SubstrateAPI, eth *utils.C
 	}
 }
 
-func (o *Oracle) GetBalances(h uint64) ([]*big.Int, []*substrateTypes.AccountID, error) {
-	var nodes []Node
-	if err := o.MLS.CurrentTx.Find(&nodes).Error; err != nil {
+func (o *Oracle) GetAllBalances(h uint64) ([]*big.Int, [][32]byte, error) {
+	nodes, err := o.Output.GetValidators(&bind.CallOpts{BlockNumber: big.NewInt(int64(h))})
+	if err != nil {
 		return nil, nil, err
 	}
 
@@ -188,35 +186,24 @@ func (o *Oracle) GetBalances(h uint64) ([]*big.Int, []*substrateTypes.AccountID,
 		}
 	}
 
-	addresses := []*substrateTypes.AccountID{}
 	balances := []*big.Int{}
 	for _, node := range nodes {
-		o.MLS.Logger.Info(fmt.Sprintf("Getting balance for node %s", node.Address))
-		_, public, err := subkey.SS58Decode(node.Address)
+		o.MLS.Logger.Info(fmt.Sprintf("Getting balance for node %x", node))
+		account, err := flip.GetAccount(o.Node.RPC.State, hash, node)
 		if err != nil {
 			return nil, nil, err
 		}
 
-		var key32 [32]byte
-		copy(key32[:], public)
-
-		account, err := flip.GetAccount(o.Node.RPC.State, hash, key32)
-		if err != nil {
-			return nil, nil, err
-		}
-
-		o.MLS.Logger.Info(fmt.Sprintf("Node %s has balance %s", node.Address, account.Balance.Int.String()))
+		o.MLS.Logger.Info(fmt.Sprintf("Node %x has balance %s", node, account.Balance.Int.String()))
 
 		balances = append(balances, account.Balance.Int)
-
-		id, err := types.NewAccountID(public)
-		if err != nil {
-			return nil, nil, err
-		}
-
-		addresses = append(addresses, id)
 	}
 
 	o.MLS.Logger.Info(fmt.Sprintf("Got balances for %d nodes", len(nodes)))
-	return balances, addresses, nil
+	return balances, nodes, nil
+}
+
+// needed to complete interfect, unused
+func (o *Oracle) GetBalances(h uint64) (*big.Int, error) {
+	return nil, nil
 }

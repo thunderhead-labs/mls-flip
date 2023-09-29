@@ -126,6 +126,8 @@ func TestGetBalances(t *testing.T) {
 		t.Fatal(err)
 	}
 
+	t.Log(balance.String())
+
 	if balance.Cmp(new(big.Int).Mul(new(big.Int).Exp(big.NewInt(10), big.NewInt(18), nil), big.NewInt(int64(numNodes)))) != 0 {
 		t.Fatal("balance != 3e18", balance)
 	}

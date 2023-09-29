@@ -64,7 +64,7 @@ func (r *Rebaser) Rebase(height uint64) error {
 		return err
 	}
 
-	offChainBalance, err := r.MLS.Oracle.GetBalances(height)
+	balances, addresses, err := r.MLS.Oracle.GetAllBalances(height)
 	if err != nil {
 		return err
 	}
@@ -102,12 +102,10 @@ func (r *Rebaser) Rebase(height uint64) error {
 	}
 	auth.Context = r.MLS.Ctx
 
-	offChainBalance.Add(offChainBalance, pendingMints)
-
-	r.MLS.Logger.Info(fmt.Sprintf("Offchain balance: %s, Epoch %v", offChainBalance.String(), state.Epoch))
+	r.MLS.Logger.Info(fmt.Sprintf("Offchain balance: %s, Epoch %v", balances, state.Epoch))
 
 	auth.GasLimit = GasLimit
-	tx, err := r.RebaserContract.Rebase(auth, big.NewInt(state.Epoch), offChainBalance, true)
+	tx, err := r.RebaserContract.Rebase(auth, big.NewInt(state.Epoch), balances, addresses, true)
 	if err != nil {
 		r.MLS.Logger.Info("Error setting rebase")
 		return err
@@ -129,15 +127,20 @@ func (r *Rebaser) Rebase(height uint64) error {
 	underlying := big.Int(state.Underlying)
 	pendingMints = pendingMints.Div(pendingMints, decimalsInt)
 	pendingBurns = pendingBurns.Div(pendingBurns, decimalsInt)
-	offChainBalance = offChainBalance.Div(offChainBalance, decimalsInt)
+
+	formattedBalances := make([]string, len(balances))
+
+	for i, balance := range balances {
+		formattedBalances[i] = balance.Div(balance, decimalsInt).String()
+	}
 
 	r.MLS.Logger.Send(fmt.Sprintf(`Rebasing with epoch %d
 Underlying: %s
 Pending mints: %s
 Pending burns: %s
-Offchain Balance %s
+Offchain Balance %v
 Height %d
-Tx Hash %s`, state.Epoch, underlying.String(), pendingMints.String(), pendingBurns.String(), offChainBalance.String(), height, tx.Hash().Hex()))
+Tx Hash %s`, state.Epoch, underlying.String(), pendingMints.String(), pendingBurns.String(), formattedBalances, height, tx.Hash().Hex()))
 
 	// wait for transaction to be mined
 	_, err = bind.WaitMined(r.MLS.Ctx, r.MLS.NodeAggregator, tx)

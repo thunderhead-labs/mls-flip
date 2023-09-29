@@ -6,6 +6,7 @@ compile_soldity:
 	# abigen --abi=./contracts/build/__contracts_Rebaser_sol_Rebaser.abi --bin=./contracts/build/__contracts_Rebaser_sol_Rebaser.bin --pkg=rebaser --out=./contracts/rebaser/rebaser.go
 	abigen --abi ./stflip-contracts/abi/RebaserV1.json --bin ./stflip-contracts/abi/RebaserV1.bin --pkg rebaser --out ./contracts/rebaser/rebaser.go
 	abigen --abi ./stflip-contracts/abi/ERC1967Proxy.json --bin ./stflip-contracts/abi/ERC1967Proxy.bin --pkg erc1967proxy --out ./contracts/erc1967proxy/erc1967proxy.go
+	abigen --abi ./stflip-contracts/abi/OutputV1.json --bin ./stflip-contracts/abi/OutputV1.bin --pkg output --out ./contracts/output/output.go
 
 run_tests:
 	go test -v ./types/test
