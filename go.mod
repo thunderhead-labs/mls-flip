@@ -3,13 +3,10 @@ module github.com/thunderhead-labs/mls-flip
 go 1.18
 
 require (
-	github.com/centrifuge/go-substrate-rpc-client/v4 v4.0.14
+	github.com/centrifuge/go-substrate-rpc-client/v4 v4.1.0
 	github.com/ethereum/go-ethereum v1.10.20
-	github.com/jarcoal/httpmock v1.3.0
-	github.com/thunderhead-labs/mls v0.0.0-20230703141511-e6e5f4303cd0
+	github.com/thunderhead-labs/mls v0.0.0-20230930162851-03b71c247d0e
 	github.com/urfave/cli/v2 v2.23.5
-	github.com/vedhavyas/go-subkey/v2 v2.0.0
-	gorm.io/gorm v1.24.2
 )
 
 require (
@@ -17,7 +14,6 @@ require (
 	github.com/VictoriaMetrics/fastcache v1.6.0 // indirect
 	github.com/VividCortex/ewma v1.1.1 // indirect
 	github.com/btcsuite/btcd/btcec/v2 v2.2.0 // indirect
-	github.com/btcsuite/btcd/chaincfg/chainhash v1.0.2 // indirect
 	github.com/cespare/xxhash/v2 v2.1.1 // indirect
 	github.com/cheggaaa/pb/v3 v3.1.0 // indirect
 	github.com/cosmos/go-bip39 v1.0.0 // indirect
@@ -84,4 +80,5 @@ require (
 	golang.org/x/time v0.0.0-20210220033141-f8bda1e9f3ba // indirect
 	gopkg.in/natefinch/npipe.v2 v2.0.0-20160621034901-c1b8fa8bdcce // indirect
 	gorm.io/driver/sqlite v1.4.3 // indirect
+	gorm.io/gorm v1.24.2 // indirect
 )
