@@ -45,7 +45,7 @@ func (o *Oracle) Initialize(mls *mTypes.MLS) error {
 		return err
 	}
 
-	output, err := output.NewOutput(common.HexToAddress(o.Config.OutputAddress), o.MLS.NodeAggregator)
+	output, err := output.NewOutput(common.HexToAddress(o.Config.OutputAddress), mls.NodeAggregator)
 	if err != nil {
 		return err
 	}
@@ -170,8 +170,10 @@ func (o *Oracle) GetAllBalances(h uint64) ([]*big.Int, [][32]byte, error) {
 		return nil, nil, err
 	}
 
+	o.MLS.Logger.Info(fmt.Sprintf("Getting balances for %d nodes", len(nodes)))
+
 	var hash types.Hash
-	if h == 0 {
+	if h < 50 { // for testing
 		hash = types.NewHash([]byte{})
 	} else {
 		chainflipHeight, err := getMatchingBlock(o.MLS.Ctx, o.Node, o.MLS.NodeAggregator, int64(h))

@@ -209,8 +209,8 @@ github.com/syndtr/goleveldb v1.0.1-0.20220614013038-64ee5596c38a h1:1ur3QoCqvE5f
 github.com/syndtr/goleveldb v1.0.1-0.20220614013038-64ee5596c38a/go.mod h1:RRCYJbIwD5jmqPI9XoAFR0OcDxqUctll6zUj/+B4S48=
 github.com/technoweenie/multipartstreamer v1.0.1 h1:XRztA5MXiR1TIRHxH2uNxXxaIkKQDeX7m2XsSOlQEnM=
 github.com/technoweenie/multipartstreamer v1.0.1/go.mod h1:jNVxdtShOxzAsukZwTSw6MDx5eUJoiEBsSvzDU9uzog=
-github.com/thunderhead-labs/mls v0.0.0-20230925004749-d62c29d7bd79 h1:mLDGV8gheKRXl4lGMh4+3PbST4xLoMUCq8E+yDxtZrE=
-github.com/thunderhead-labs/mls v0.0.0-20230925004749-d62c29d7bd79/go.mod h1:7W60mlxeu3wPub1bsww0X+fndV7o8vNwEhTM6YD65c8=
+github.com/thunderhead-labs/mls v0.0.0-20230930162851-03b71c247d0e h1:YlVfn2q1QgzDY0MeNW0ycH7HIDDB2BmXF5izrg7D0zY=
+github.com/thunderhead-labs/mls v0.0.0-20230930162851-03b71c247d0e/go.mod h1:7W60mlxeu3wPub1bsww0X+fndV7o8vNwEhTM6YD65c8=
 github.com/tklauser/go-sysconf v0.3.11 h1:89WgdJhk5SNwJfu+GKyYveZ4IaJ7xAkecBo+KdJV0CM=
 github.com/tklauser/go-sysconf v0.3.11/go.mod h1:GqXfhXY3kiPa0nAXPDIQIWzJbMCB7AmcWpGR8lSZfqI=
 github.com/tklauser/numcpus v0.6.0 h1:kebhY2Qt+3U6RNK7UqpYNA+tJ23IBEGKkB7JQBfDYms=

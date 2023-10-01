@@ -1,6 +1,7 @@
 package types
 
 import (
+	"context"
 	"encoding/json"
 	"fmt"
 	"io/ioutil"
@@ -8,12 +9,14 @@ import (
 	"net/http"
 	"testing"
 
+	"github.com/ethereum/go-ethereum/accounts/abi/bind"
 	"github.com/thunderhead-labs/mls/test"
 
 	"github.com/centrifuge/go-substrate-rpc-client/v4/types"
 	codec "github.com/centrifuge/go-substrate-rpc-client/v4/types/codec"
 
 	types1 "github.com/thunderhead-labs/mls-flip/chainflip/types"
+	"github.com/thunderhead-labs/mls-flip/contracts/testoutput"
 )
 
 type response struct {
@@ -87,6 +90,24 @@ func TestGetBalances(t *testing.T) {
 		t.Fatal(err)
 	}
 
+	addresses := make([][32]byte, 3)
+
+	// generate addresses with 3 byteaddresses (e.g. 0x00000000000000)
+	for i := 0; i < 3; i++ {
+		a := [32]byte{byte(i), 0, 0, 0, 0, 0, 0, 0, 0, 0}
+		addresses[i] = a
+	}
+
+	o, tx, _, err := testoutput.DeployTestoutput(auth, m.NodeAggregator, addresses)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	_, err = bind.WaitDeployed(m.Ctx, m.NodeAggregator, tx)
+	if err != nil {
+		t.Fatal(err)
+	}
+
 	err = CreateNode(*big.NewInt(1e18), "http://localhost", 8080)
 	if err != nil {
 		t.Fatal(err)
@@ -97,7 +118,8 @@ func TestGetBalances(t *testing.T) {
 	m.CurrentTx = m.DB.Begin()
 
 	oracle := NewOracle(&OracleConfig{
-		NodeURL: "http://localhost:8080",
+		NodeURL:       "http://localhost:8080",
+		OutputAddress: o.Hex(),
 	})
 
 	m.Oracle = oracle
@@ -106,29 +128,23 @@ func TestGetBalances(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	m.Config.RewardShare = 0.5
-
-	numNodes := 3
-
-	nodes := make([]Node, numNodes)
-	for i := 0; i < numNodes; i++ {
-		nodes[i] = Node{
-			Address: "cFHsUq1uK5opJudRDczhdPVj6LGoVTqYsfj71tbHfKsTB15js",
-		}
-	}
-
-	if err := m.CurrentTx.Create(&nodes).Error; err != nil {
-		t.Fatal(err)
-	}
-
-	balance, err := oracle.GetBalances(0)
+	height, err := m.NodeAggregator.BlockNumber(context.Background())
 	if err != nil {
 		t.Fatal(err)
 	}
 
-	t.Log(balance.String())
+	balances, addresses_, err := oracle.GetAllBalances(height)
+	if err != nil {
+		t.Fatal(err)
+	}
 
-	if balance.Cmp(new(big.Int).Mul(new(big.Int).Exp(big.NewInt(10), big.NewInt(18), nil), big.NewInt(int64(numNodes)))) != 0 {
-		t.Fatal("balance != 3e18", balance)
+	for i, address := range addresses_ {
+		if address != addresses[i] {
+			t.Fatal("addresses don't match")
+		}
+
+		if balances[i].String() != big.NewInt(1e18).String() {
+			t.Fatal("balances don't match")
+		}
 	}
 }
