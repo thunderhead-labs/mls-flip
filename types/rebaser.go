@@ -80,7 +80,9 @@ func (r *Rebaser) Rebase(height uint64) error {
 		return err
 	}
 
+	r.MLS.Logger.Send(fmt.Sprintf(`Rebasing with epoch %d, need machine confirmation`, state.Epoch))
 	r.MLS.Logger.Info(fmt.Sprintf("Offchain balance: %s, addresses: %s, Epoch %v", balancesJSON, addressesJSON, state.Epoch))
+	r.MLS.Logger.Info(fmt.Sprintf("Press enter to proceed"))
 
 	// make sure transaction can be sent
 	fmt.Scanf("Press enter to continue\n")
