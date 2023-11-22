@@ -1,6 +1,7 @@
 package types
 
 import (
+	"encoding/hex"
 	"encoding/json"
 	"fmt"
 	"math/big"
@@ -68,7 +69,12 @@ func (r *Rebaser) Rebase(height uint64) error {
 		return err
 	}
 
-	addressesJSON, err := json.Marshal(addresses)
+	hexAddresses := make([]string, len(addresses))
+	for i, address := range addresses {
+		hexAddresses[i] = hex.EncodeToString(address[:])
+	}
+
+	addressesJSON, err := json.Marshal(hexAddresses)
 	if err != nil {
 		r.MLS.Logger.Info("Error marshalling addresses")
 		return err
