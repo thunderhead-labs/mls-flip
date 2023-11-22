@@ -156,7 +156,9 @@ func start(configPath string) {
 
 	fmt.Println("Enter rebaser encryption key: ")
 	var rebaserKey string
+	fmt.Println("\033[8m")
 	fmt.Scanln(&rebaserKey)
+	fmt.Println("\033[28m")
 
 	decrypted, err := decrypt(config.MLSConfig.RebaserPK, rebaserKey)
 	if err != nil {
