@@ -1,6 +1,7 @@
 package types
 
 import (
+	"encoding/json"
 	"fmt"
 	"math/big"
 
@@ -61,7 +62,22 @@ func (r *Rebaser) Rebase(height uint64) error {
 	}
 	auth.Context = r.MLS.Ctx
 
-	r.MLS.Logger.Info(fmt.Sprintf("Offchain balance: %s, addresses: %s, Epoch %v", balances, addresses, state.Epoch))
+	balancesJSON, err := json.Marshal(balances)
+	if err != nil {
+		r.MLS.Logger.Info("Error marshalling balances")
+		return err
+	}
+
+	addressesJSON, err := json.Marshal(addresses)
+	if err != nil {
+		r.MLS.Logger.Info("Error marshalling addresses")
+		return err
+	}
+
+	r.MLS.Logger.Info(fmt.Sprintf("Offchain balance: %s, addresses: %s, Epoch %v", balancesJSON, addressesJSON, state.Epoch))
+
+	// make sure transaction can be sent
+	fmt.Scanf("Press enter to continue\n")
 
 	auth.GasLimit = GasLimit
 	tx, err := r.RebaserContract.Rebase(auth, big.NewInt(state.Epoch), balances, addresses, true)
