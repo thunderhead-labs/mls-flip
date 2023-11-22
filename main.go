@@ -163,8 +163,6 @@ func start(configPath string) {
 		log.Fatal(err)
 	}
 
-	fmt.Println(decrypted)
-
 	config.MLSConfig.RebaserPK = decrypted
 
 	minter := types.NewMinter(config.MinterConfig)
