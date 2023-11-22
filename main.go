@@ -2,12 +2,16 @@ package main
 
 import (
 	"context"
+	"crypto/aes"
+	"crypto/cipher"
+	"crypto/rand"
 	"database/sql"
+	"encoding/hex"
 	"encoding/json"
-	"io/ioutil"
+	"fmt"
+	"io"
 	"log"
 	"os"
-	"strings"
 
 	mTypes "github.com/thunderhead-labs/mls/types"
 	"github.com/thunderhead-labs/mls/utils"
@@ -82,84 +86,50 @@ func main() {
 				Usage: "utility commands",
 				Subcommands: []*cli.Command{
 					{
-						Name:  "import-holders",
-						Usage: "import holders from a txt file",
+						Name:  "encrypt",
+						Usage: "encrypt a string",
 						Flags: []cli.Flag{
 							&cli.StringFlag{
-								Name:  "file",
-								Value: "holders.txt",
-								Usage: "path to the file containing the holders",
+								Name:  "key",
+								Usage: "key to use for encryption",
+							},
+							&cli.StringFlag{
+								Name:  "value",
+								Usage: "value to encrypt",
 							},
 						},
 						Action: func(c *cli.Context) error {
-							configPath := c.String("config")
-							filePath := c.String("file")
-
-							// read file and split by newlines, create a slice of addresses
-							file, err := ioutil.ReadFile(filePath)
+							key := c.String("key")
+							value := c.String("value")
+							encrypted, err := encrypt(value, key)
 							if err != nil {
 								return err
 							}
-
-							db, err := loadDatabase(configPath)
-							if err != nil {
-								return err
-							}
-
-							addresses := strings.Split(string(file), "\n")
-
-							for _, address := range addresses {
-								if address == "" {
-									continue
-								}
-								// insert into the database
-								_, err := db.Exec("INSERT INTO holders (address) VALUES (?)", address)
-								if err != nil {
-									return err
-								}
-							}
-
+							fmt.Println(encrypted)
 							return nil
 						},
 					},
 					{
-						Name:  "import-nodes",
-						Usage: "import nodes from a txt file",
+						Name:  "decrypt",
+						Usage: "decrypt a string",
 						Flags: []cli.Flag{
 							&cli.StringFlag{
-								Name:  "file",
-								Value: "nodes.txt",
-								Usage: "path to the file containing the nodes",
+								Name:  "key",
+								Usage: "key to use for encryption",
+							},
+							&cli.StringFlag{
+								Name:  "value",
+								Usage: "value to encrypt",
 							},
 						},
 						Action: func(c *cli.Context) error {
-							configPath := c.String("config")
-							filePath := c.String("file")
-
-							// read file and split by newlines, create a slice of addresses
-							file, err := ioutil.ReadFile(filePath)
+							key := c.String("key")
+							value := c.String("value")
+							decrypted, err := decrypt(value, key)
 							if err != nil {
 								return err
 							}
-
-							db, err := loadDatabase(configPath)
-							if err != nil {
-								return err
-							}
-
-							addresses := strings.Split(string(file), "\n")
-
-							for _, address := range addresses {
-								if address == "" {
-									continue
-								}
-								// insert into the database
-								_, err := db.Exec("INSERT INTO nodes (address) VALUES (?)", address)
-								if err != nil {
-									return err
-								}
-							}
-
+							fmt.Println(decrypted)
 							return nil
 						},
 					},
@@ -183,6 +153,19 @@ func start(configPath string) {
 	if err != nil {
 		log.Fatal(err)
 	}
+
+	fmt.Println("Enter rebaser encryption key: ")
+	var rebaserKey string
+	fmt.Scanln(&rebaserKey)
+
+	decrypted, err := decrypt(config.MLSConfig.RebaserPK, rebaserKey)
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	fmt.Println(decrypted)
+
+	config.MLSConfig.RebaserPK = decrypted
 
 	minter := types.NewMinter(config.MinterConfig)
 	burner := types.NewBurner(config.BurnerConfig)
@@ -247,4 +230,55 @@ func loadDatabase(configPath string) (*sql.DB, error) {
 	}
 
 	return db, nil
+}
+
+func encrypt(stringToEncrypt string, keyString string) (encryptedString string, err error) {
+	key := []byte(keyString)
+	plaintext := []byte(stringToEncrypt)
+
+	block, err := aes.NewCipher(key)
+	if err != nil {
+		return
+	}
+
+	aesGCM, err := cipher.NewGCM(block)
+	if err != nil {
+		return
+	}
+
+	nonce := make([]byte, aesGCM.NonceSize())
+	if _, err = io.ReadFull(rand.Reader, nonce); err != nil {
+		return
+	}
+
+	ciphertext := aesGCM.Seal(nonce, nonce, plaintext, nil)
+	encryptedString = hex.EncodeToString(ciphertext)
+	return
+}
+
+// decrypt from base64 to decrypted string
+func decrypt(encryptedString string, keyString string) (decryptedString string, err error) {
+	key := []byte(keyString)
+	enc, _ := hex.DecodeString(encryptedString)
+
+	block, err := aes.NewCipher(key)
+	if err != nil {
+		return
+	}
+
+	aesGCM, err := cipher.NewGCM(block)
+	if err != nil {
+		return
+	}
+
+	nonceSize := aesGCM.NonceSize()
+	nonce, ciphertext := enc[:nonceSize], enc[nonceSize:]
+
+	plaintext, err := aesGCM.Open(nil, nonce, ciphertext, nil)
+	if err != nil {
+		return
+	}
+
+	decryptedString = string(plaintext)
+	return
 }
