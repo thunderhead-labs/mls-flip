@@ -15,6 +15,7 @@ import (
 
 	mTypes "github.com/thunderhead-labs/mls/types"
 	"github.com/thunderhead-labs/mls/utils"
+	"golang.org/x/crypto/ssh/terminal"
 
 	"github.com/thunderhead-labs/mls-flip/types"
 
@@ -155,12 +156,12 @@ func start(configPath string) {
 	}
 
 	fmt.Println("Enter rebaser encryption key: ")
-	var rebaserKey string
-	fmt.Println("\033[8m")
-	fmt.Scanln(&rebaserKey)
-	fmt.Println("\033[28m")
+	rebaserKey, err := terminal.ReadPassword(0)
+	if err != nil {
+		log.Fatal(err)
+	}
 
-	decrypted, err := decrypt(config.MLSConfig.RebaserPK, rebaserKey)
+	decrypted, err := decrypt(config.MLSConfig.RebaserPK, string(rebaserKey))
 	if err != nil {
 		log.Fatal(err)
 	}
