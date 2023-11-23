@@ -18,19 +18,22 @@ import (
 	substrateTypes "github.com/centrifuge/go-substrate-rpc-client/v4/types"
 
 	"github.com/thunderhead-labs/mls-flip/chainflip/flip"
+	"github.com/thunderhead-labs/mls-flip/contracts/gateway"
 	"github.com/thunderhead-labs/mls-flip/contracts/output"
 )
 
 type OracleConfig struct {
-	NodeURL       string `json:"node_url"`
-	OutputAddress string `json:"output_address"`
+	NodeURL        string `json:"node_url"`
+	OutputAddress  string `json:"output_address"`
+	GatewayAddress string `json:"gateway_address"`
 }
 
 type Oracle struct {
-	MLS    *mTypes.MLS
-	Node   *gsrpc.SubstrateAPI
-	Config *OracleConfig
-	Output *output.Output
+	MLS     *mTypes.MLS
+	Node    *gsrpc.SubstrateAPI
+	Config  *OracleConfig
+	Output  *output.Output
+	Gateway *gateway.Gateway
 }
 
 func NewOracle(config *OracleConfig) *Oracle {
@@ -50,9 +53,15 @@ func (o *Oracle) Initialize(mls *mTypes.MLS) error {
 		return err
 	}
 
+	gateway, err := gateway.NewGateway(common.HexToAddress(o.Config.GatewayAddress), mls.NodeAggregator)
+	if err != nil {
+		return err
+	}
+
 	o.MLS = mls
 	o.Node = node
 	o.Output = output
+	o.Gateway = gateway
 
 	return nil
 }
@@ -197,8 +206,20 @@ func (o *Oracle) GetAllBalances(h uint64) ([]*big.Int, [][32]byte, error) {
 		}
 
 		o.MLS.Logger.Info(fmt.Sprintf("Node %x has balance %s", node, account.Balance.Int.String()))
+		balance := account.Balance.Int
 
-		balances = append(balances, account.Balance.Int)
+		o.MLS.Logger.Info(fmt.Sprintf("Getting pending redemption for node %x", node))
+
+		pendingRedemption, err := o.Gateway.GetPendingRedemption(&bind.CallOpts{BlockNumber: big.NewInt(int64(h))}, node)
+		if err != nil {
+			return nil, nil, err
+		}
+
+		o.MLS.Logger.Info(fmt.Sprintf("Node %x has pending redemption %s", node, pendingRedemption.Amount.String()))
+
+		balance.Add(balance, pendingRedemption.Amount)
+
+		balances = append(balances, balance)
 	}
 
 	o.MLS.Logger.Info(fmt.Sprintf("Got balances for %d nodes", len(nodes)))

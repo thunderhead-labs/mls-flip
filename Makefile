@@ -8,6 +8,7 @@ compile_soldity:
 	abigen --abi ./stflip-contracts/abi/OutputV1.json --bin ./stflip-contracts/abi/OutputV1.bin --pkg output --out ./contracts/output/output.go
 	abigen --abi ./contracts/build/__contracts_TestRebaser_sol_Rebaser.abi --bin ./contracts/build/__contracts_TestRebaser_sol_Rebaser.bin --pkg testrebaser --out ./contracts/testrebaser/testrebaser.go
 	abigen --abi ./contracts/build/__contracts_TestOutput_sol_Output.abi --bin ./contracts/build/__contracts_TestOutput_sol_Output.bin --pkg testoutput --out ./contracts/testoutput/testoutput.go
+	abigen --abi ./contracts/gateway.abi --pkg gateway --out ./contracts/gateway/gateway.go
 
 run_tests:
 	go test -v ./types/test
