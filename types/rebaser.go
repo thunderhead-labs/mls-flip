@@ -18,6 +18,7 @@ const GasLimit = 500000
 
 type RebaserConfig struct {
 	RebaserAddress string `json:"rebaser_address"`
+	Automatic      bool   `json:"automatic"`
 }
 
 type Rebaser struct {
@@ -82,10 +83,13 @@ func (r *Rebaser) Rebase(height uint64) error {
 
 	r.MLS.Logger.Send(fmt.Sprintf(`Rebasing with epoch %d, addresses %s, balances %s, need machine confirmation`, state.Epoch, addressesJSON, balancesJSON))
 	r.MLS.Logger.Info(fmt.Sprintf("Offchain balance: %s, addresses: %s, Epoch %v", balancesJSON, addressesJSON, state.Epoch))
-	r.MLS.Logger.Info(fmt.Sprintf("Press enter to proceed"))
 
-	// make sure transaction can be sent
-	fmt.Scanf("Press enter to continue\n")
+	if !r.Config.Automatic {
+		r.MLS.Logger.Info(fmt.Sprintf("Press enter to proceed"))
+
+		// make sure transaction can be sent
+		fmt.Scanf("Press enter to continue\n")
+	}
 
 	auth.GasLimit = GasLimit
 	tx, err := r.RebaserContract.Rebase(auth, big.NewInt(state.Epoch), balances, addresses, true)
