@@ -5,7 +5,7 @@ go 1.18
 require (
 	github.com/centrifuge/go-substrate-rpc-client/v4 v4.1.0
 	github.com/ethereum/go-ethereum v1.10.20
-	github.com/thunderhead-labs/mls v0.0.0-20231122212254-66dcaf402462
+	github.com/thunderhead-labs/mls v0.0.0-20231222035516-cafe9152b931
 	github.com/urfave/cli/v2 v2.23.5
 )
 

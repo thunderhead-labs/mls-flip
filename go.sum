@@ -213,6 +213,8 @@ github.com/thunderhead-labs/mls v0.0.0-20230930162851-03b71c247d0e h1:YlVfn2q1Qg
 github.com/thunderhead-labs/mls v0.0.0-20230930162851-03b71c247d0e/go.mod h1:7W60mlxeu3wPub1bsww0X+fndV7o8vNwEhTM6YD65c8=
 github.com/thunderhead-labs/mls v0.0.0-20231122212254-66dcaf402462 h1:H3gpFmCfF0HtYyV/CN1hJrzTFeGCT9qP3OBg0C1kX/I=
 github.com/thunderhead-labs/mls v0.0.0-20231122212254-66dcaf402462/go.mod h1:7W60mlxeu3wPub1bsww0X+fndV7o8vNwEhTM6YD65c8=
+github.com/thunderhead-labs/mls v0.0.0-20231222035516-cafe9152b931 h1:W0MG5fsW0ROClRNjmgVMQSFRAZzTFinalIaHiMHmfHg=
+github.com/thunderhead-labs/mls v0.0.0-20231222035516-cafe9152b931/go.mod h1:7W60mlxeu3wPub1bsww0X+fndV7o8vNwEhTM6YD65c8=
 github.com/tklauser/go-sysconf v0.3.11 h1:89WgdJhk5SNwJfu+GKyYveZ4IaJ7xAkecBo+KdJV0CM=
 github.com/tklauser/go-sysconf v0.3.11/go.mod h1:GqXfhXY3kiPa0nAXPDIQIWzJbMCB7AmcWpGR8lSZfqI=
 github.com/tklauser/numcpus v0.6.0 h1:kebhY2Qt+3U6RNK7UqpYNA+tJ23IBEGKkB7JQBfDYms=
